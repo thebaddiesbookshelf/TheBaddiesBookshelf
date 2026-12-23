@@ -65,3 +65,6 @@ Completion reward per annual challenge: 150,000 Bookmarks, 20 Charms and 10 Trin
 ## Go / no-go
 
 Do not represent the above open items as finished. Resolve launch-critical failures (auth, privacy, preservation, BRL cutover, unauthorized writes, inaccessible core paths) before publishing. Explicitly approve any intentionally deferred noncritical functionality, disable misleading controls, and document the later owner and next action.
+
+## Latest Checkpoint
+Discord sign-in and TBB Media Player implemented. Remaining: audiobook playback testing, BRL cutoff verification, desktop/mobile/PWA testing, production backup and deployment review. Deferred: activity redesigns, Bingo, Discord bot integrations, remote notifications and Book Chain URL.

@@ -76,3 +76,6 @@ Only after every launch-critical checkbox passes or a noncritical item has an ex
 7. Announce only the features verified live, with install tutorial and admin handoff. Keep monitoring authentication, booking/logging failures, player failures and access issues.
 
 The current deployed site, actual database state, and complete Phases 01–05 source archive have not been independently inspected in this pass. No live migrations, release actions, backups or account changes were performed.
+
+## Phase 10D Update
+All 14 migrations completed. Discord OAuth and manual linking configured. Before User Created hook active using public.tbb_block_discord_signup(jsonb). Five redirect URLs configured. Email registration allowed; new Discord account creation blocked.
