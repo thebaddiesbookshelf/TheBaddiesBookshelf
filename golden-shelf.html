@@ -142,10 +142,14 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible 
   .hero {padding:22px 8px}
 }
 </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
 </head>
 <body>
+<tbb-site-nav></tbb-site-nav>
+
 <main class="wrap">
-<nav>
+<nav data-tbb-legacy-nav>
 <a href="home.html">← TBB Home</a>
 <a href="member.html">💋 My Vanity™</a>
 <a href="commons.html">💬 The Commons™</a>
@@ -1358,3 +1362,4 @@ await init();
 <script src="js/back-to-top.js" defer></script>
 </body>
 </html>
+

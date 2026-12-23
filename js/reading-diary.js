@@ -1,3 +1,4 @@
+import {createCollectionPager} from './bookshelf-pager.js';
 
 /* ==========================================
    TBB 2.0 — READING DIARY™
@@ -403,7 +404,7 @@ async function loadDiaryBooks() {
   for (let start = 0; ; start += 500) {
     const { data, error } = await db
       .from(BOOKS_TABLE)
-      .select("id,book_id,community_book_id")
+      .select("id,book_id,community_book_id,personal_book_id")
       .eq("user_id", diaryUser.id)
       .order("id")
       .range(start, start + 499);
@@ -425,14 +426,15 @@ async function loadDiaryBooks() {
     )
   ];
 
+  const personalIds=[...new Set(records.map(b=>b.personal_book_id).filter(Boolean))];
+
   async function fetchTitles(table, ids) {
     const titles = new Map();
 
     for (let start = 0; start < ids.length; start += 100) {
-      const { data, error } = await db
-        .from(table)
-        .select("id,title,author")
-        .in("id", ids.slice(start, start + 100));
+      let query=db.from(table).select("id,title,author").in("id",ids.slice(start,start+100));
+      if(table==="tbb_personal_books")query=query.eq("user_id",diaryUser.id);
+      const {data,error}=await query;
 
       if (error) throw error;
 
@@ -444,15 +446,14 @@ async function loadDiaryBooks() {
     return titles;
   }
 
-  const [official, community] = await Promise.all([
+  const [official, community, personal] = await Promise.all([
     fetchTitles("tbb_books", officialIds),
-    fetchTitles("tbb_community_books", communityIds)
+    fetchTitles("tbb_community_books", communityIds),
+    fetchTitles("tbb_personal_books",personalIds)
   ]);
 
   diaryBooks = records.map(record => {
-    const book = record.community_book_id
-      ? community.get(record.community_book_id)
-      : official.get(record.book_id);
+    const book=record.personal_book_id?personal.get(record.personal_book_id):record.community_book_id?community.get(record.community_book_id):official.get(record.book_id);
 
     return {
       id: record.id,
@@ -549,6 +550,7 @@ function renderDiaryStats() {
    DIARY COLLECTION
    ========================================== */
 
+const workspacePager=createCollectionPager("diaryEntries",renderDiaryEntries,{size:9,label:"Diary entries"});
 function renderDiaryEntries() {
   const container = $("diaryEntries");
 
@@ -586,6 +588,7 @@ function renderDiaryEntries() {
 
   container.replaceChildren();
 
+  const visible=workspacePager.slice(filtered,JSON.stringify([query,type,visibility]));
   if (!filtered.length) {
     container.appendChild(
       createNode(
@@ -599,7 +602,7 @@ function renderDiaryEntries() {
     return;
   }
 
-  for (const entry of filtered) {
+  for (const entry of visible) {
     const card = createNode(
       "article",
       "diary-entry-card"
@@ -1218,3 +1221,4 @@ initReadingDiary();
 /* ==========================================
    END — READING DIARY™ STEP 2E
    ========================================== */
+

@@ -746,11 +746,16 @@ input:focus,textarea:focus,button:focus-visible {
 
 /* END VANITY™ PROFILE PICTURE CROP EDITOR */
 </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
+<link rel="stylesheet" href="css/workspaces.css">
 </head>
-<body>
+<body data-tbb-workspace="vanity">
+<tbb-site-nav></tbb-site-nav>
+
 <main class="shell">
 
-<header class="topbar">
+<header data-tbb-legacy-nav class="topbar">
   <div class="brand">TBB ✦ THE BADDIES BOOKSHELF</div>
   <div class="actions">
     <a class="btn" href="home.html">Library Home</a>
@@ -799,6 +804,12 @@ input:focus,textarea:focus,button:focus-visible {
 <!-- END FEATURED SOCIAL LINKS -->
 
 <p id="message" class="notice" role="status" aria-live="polite"></p>
+<section class="section panel" id="discordConnection" aria-labelledby="discordConnectionTitle">
+  <h2 id="discordConnectionTitle">Discord Account</h2>
+  <p class="muted">Link Discord to your existing TBB account — no new account needed.</p>
+  <button class="btn" id="connectDiscord" type="button" disabled>Connect Discord</button>
+  <p id="discordLinkStatus" class="muted" role="status" aria-live="polite">Checking your connection…</p>
+</section>
 
 <section class="section" id="libraryCard">
   <div class="section-head">
@@ -1612,6 +1623,8 @@ input:focus,textarea:focus,button:focus-visible {
 
 <script type="module">
 import { db, requireAccess, logout } from "./js/auth.js";
+import { mountVanityWorkspace } from "./js/workspaces.js";
+import { initializeDiscordLink } from "./js/discord-link.js";
 import { loadVanityDiary } from "./js/vanity-diary.js";
 import { loadVanityQuotes } from "./js/vanity-quotes.js";
 import {loadVanityWriting} from "./js/vanity-writing.js";
@@ -1990,14 +2003,13 @@ function updateCard() {
 
 function applyTheme(name) {
   const theme = themes[name] || themes.romi;
-  const root = document.documentElement;
-
-  root.style.setProperty("--accent", theme.accent);
-  root.style.setProperty("--light", theme.light);
-  root.style.setProperty("--bg", theme.bg);
-  root.style.setProperty("--surface", theme.surface);
-  root.style.setProperty("--alt", theme.alt);
-  root.style.setProperty("--border", theme.border);
+  // Era colors are personal accents, not the entire Vanity interface.
+  const themed = document.querySelectorAll(".preview, .vanity-profile-tile, #baddieEra");
+  for (const root of themed) {
+    for (const key of ["accent","light","bg","surface","alt","border"]) {
+      root.style.setProperty("--" + key, theme[key]);
+    }
+  }
 
   $("currentTheme").textContent = theme.label;
 
@@ -2587,6 +2599,8 @@ async function init() {
     if (!access) return;
 
     currentUser = access.user;
+    mountVanityWorkspace();
+    void initializeDiscordLink(currentUser.id);
     void refreshMailBadge();
     
 // ==========================================
@@ -2711,3 +2725,4 @@ init();
 <script type="module" src="js/writing-reader-bootstrap.js"></script>
 </body>
 </html>
+

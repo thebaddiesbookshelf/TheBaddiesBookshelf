@@ -1,3 +1,4 @@
+import {createCollectionPager} from './bookshelf-pager.js';
 
 /* ==========================================
    TBB 2.0 — QUOTE VAULT™
@@ -95,70 +96,24 @@ function formatDate(value) {
 async function loadLibraryBooks() {
   if (!currentUser) return;
 
-  const { data: shelfRows, error: shelfError } =
-    await db
-      .from(BOOKSHELF_TABLE)
-      .select("id,book_id,community_book_id")
-      .eq("user_id", currentUser.id)
-      .order("created_at", { ascending: false });
-
-  if (shelfError) throw shelfError;
-
-  const catalogIds = [
-    ...new Set(
-      (shelfRows || [])
-        .map(row => row.book_id)
-        .filter(Boolean)
-    )
-  ];
-
-  const communityIds = [
-    ...new Set(
-      (shelfRows || [])
-        .map(row => row.community_book_id)
-        .filter(Boolean)
-    )
-  ];
-
-  const catalogMap = new Map();
-  const communityMap = new Map();
-
-  for (let i = 0; i < catalogIds.length; i += 100) {
-    const { data, error } = await db
-      .from(CATALOG_TABLE)
-      .select("id,title,author")
-      .in("id", catalogIds.slice(i, i + 100));
-
-    if (error) throw error;
-
-    for (const book of data || []) {
-      catalogMap.set(book.id, book);
-    }
+  const shelfRows=[];
+  for(let offset=0;;offset+=500){
+    const {data,error}=await db.from(BOOKSHELF_TABLE).select("id,book_id,community_book_id,personal_book_id").eq("user_id",currentUser.id).order("created_at",{ascending:false}).order("id",{ascending:false}).range(offset,offset+499);
+    if(error)throw error;shelfRows.push(...(data||[]));if(!data||data.length<500)break;
   }
-
-  for (let i = 0; i < communityIds.length; i += 100) {
-    const { data, error } = await db
-      .from(COMMUNITY_TABLE)
-      .select("id,title,author")
-      .in("id", communityIds.slice(i, i + 100));
-
-    if (error) throw error;
-
-    for (const book of data || []) {
-      communityMap.set(book.id, book);
+  async function lookup(table,col){
+    const ids=[...new Set(shelfRows.map(r=>r[col]).filter(Boolean))],map=new Map();
+    for(let offset=0;offset<ids.length;offset+=100){
+      let query=db.from(table).select("id,title,author").in("id",ids.slice(offset,offset+100));
+      if(table==='tbb_personal_books')query=query.eq('user_id',currentUser.id);
+      const {data,error}=await query;if(error)throw error;for(const book of data||[])map.set(book.id,book);
     }
+    return map;
   }
-
-  libraryBooks = (shelfRows || []).map(row => {
-    const book = row.community_book_id
-      ? communityMap.get(row.community_book_id)
-      : catalogMap.get(row.book_id);
-
-    return {
-      id: row.id,
-      title: book?.title || "Untitled Book",
-      author: book?.author || ""
-    };
+  const [catalogMap,communityMap,personalMap]=await Promise.all([lookup(CATALOG_TABLE,'book_id'),lookup(COMMUNITY_TABLE,'community_book_id'),lookup('tbb_personal_books','personal_book_id')]);
+  libraryBooks=shelfRows.map(row=>{
+    const book=row.personal_book_id?personalMap.get(row.personal_book_id):row.community_book_id?communityMap.get(row.community_book_id):catalogMap.get(row.book_id);
+    return {id:row.id,title:book?.title||'Untitled Book',author:book?.author||''};
   });
 
   libraryBooks.sort((a, b) =>
@@ -214,7 +169,7 @@ function populateBookSelectors() {
       );
     }
 
-    filter.value = selected || "all";
+    filter.value = [...filter.options].some(o=>o.value===selected)?selected:"all";
   }
 }
 
@@ -282,6 +237,7 @@ function updateStatistics() {
    RENDER QUOTES
    ========================================== */
 
+const workspacePager=createCollectionPager("quoteVaultEntries",renderQuotes,{size:9,label:"Quotes"});
 function renderQuotes() {
   const container = $("quoteVaultEntries");
   if (!container) return;
@@ -330,6 +286,7 @@ function renderQuotes() {
 
   container.replaceChildren();
 
+  const visible=workspacePager.slice(filtered,JSON.stringify([search,bookFilter,visibilityFilter]));
   if (!filtered.length) {
     showEmpty(
       quotes.length
@@ -340,7 +297,7 @@ function renderQuotes() {
     return;
   }
 
-  for (const quote of filtered) {
+  for (const quote of visible) {
     const book = bookMap.get(
       quote.bookshelf_entry_id
     );
@@ -724,7 +681,10 @@ async function deleteQuote() {
 function attachEvents() {
   $("createQuoteButton")?.addEventListener(
     "click",
-    () => openQuoteEditor()
+    async () => {
+      try { await loadLibraryBooks(); renderQuotes(); openQuoteEditor(); }
+      catch(error){ console.error(error); window.alert("Could not load your library. Please try again."); }
+    }
   );
 
   $("cancelQuoteEditor")?.addEventListener(
@@ -815,3 +775,4 @@ if (document.readyState === "loading") {
 /* ==========================================
    END — QUOTE VAULT™
    ========================================== */
+

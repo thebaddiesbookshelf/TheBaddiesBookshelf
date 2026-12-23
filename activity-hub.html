@@ -156,11 +156,15 @@ p {line-height:1.65}
   .card {padding:20px}
 }
 </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
 </head>
 
 <body>
+<tbb-site-nav></tbb-site-nav>
+
 <main id="app" hidden>
-  <header class="topbar">
+  <header data-tbb-legacy-nav class="topbar">
     <div class="brand">TBB ✦ THE BADDIES BOOKSHELF</div>
     <a class="back" href="member.html">← Back to The Vanity™</a>
   </header>
@@ -404,3 +408,4 @@ async function loadActivities() {
 </script>
 </body>
 </html>
+

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-native-storyline>
 
 <head>
     <meta charset="utf-8">
@@ -470,15 +470,33 @@
             }
         }
     </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
+<link rel="stylesheet" href="css/social-feature.css">
+<link rel="stylesheet" href="css/storyline-page.css">
+<script src="js/social-bridge.js"></script>
 </head>
 
-<body>
-    <header class="topbar">
+<body data-social-feature="commons">
+<tbb-site-nav></tbb-site-nav>
+
+    <header data-tbb-legacy-nav class="topbar">
         <a class="brand" href="home.html">THE BADDIES <span>BOOKSHELF</span> ♕</a>
         <nav class="nav" aria-label="Site navigation"><a href="home.html">Home</a><a href="library.html">Bookshelf</a><a
                 href="login.html">My Account</a><button id="signout" type="button" hidden>Sign Out</button></nav>
     </header>
-    <main class="page">
+    <header class="storyline-header" aria-label="My Storyline">
+  <div class="storyline-heading">
+    <h1>My Storyline™</h1>
+    <a class="storyline-circle-link" href="inner-circle.html#besties">The Inner Circle™</a>
+  </div>
+  <nav class="storyline-tabs" aria-label="My Storyline sections">
+    <a href="baddie-profile.html">My Storyline</a>
+    <a href="cover-story.html">Cover Story</a>
+    <a href="commons.html" aria-current="page">Commons</a>
+  </nav>
+</header>
+<main class="page">
         <section class="hero">
             <div class="eyebrow">✦ Your Bookish Group Chat ✦</div>
             <h1>The <em>Commons™</em></h1>
@@ -513,8 +531,7 @@
     </main>
     <footer>✦ The Baddies Bookshelf · For readers, by readers ✦</footer>
     <script type="module">
-        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-        const db = createClient('https://rmfmdetdykwfxxfzamhj.supabase.co', 'sb_publishable_6UBKZvkvkyPNACqDDNRjNQ_wlgy-Jr2');
+        import { db } from './js/auth.js';
         const $ = id => document.getElementById(id);
         const ROOM = {
             baddie_central: { name: '💖 Baddie Central™', subtitle: 'The main lounge for verified adult Baddies.' },
@@ -783,7 +800,10 @@
         }
         await init();
     </script>
-    <script src="js/back-to-top.js" defer></script>
+<button class="storyline-back-top" id="storylineBackTop" type="button" aria-label="Back to top" title="Back to top">
+  <span class="storyline-up" aria-hidden="true">↑</span><span class="storyline-sparkle" aria-hidden="true">✦</span>
+</button>
+<script src="js/storyline-page.js" defer></script>
 </body>
 
 </html>

@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-native-storyline>
 
 <head>
   <meta charset="utf-8">
@@ -428,11 +428,18 @@
 }
 
   </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
+<link rel="stylesheet" href="css/social-feature.css">
+<link rel="stylesheet" href="css/storyline-page.css">
+<script src="js/social-bridge.js"></script>
 </head>
 
-<body>
+<body data-social-feature="cover-story">
+<tbb-site-nav></tbb-site-nav>
 
-  <header class="topbar">
+
+  <header data-tbb-legacy-nav class="topbar">
     <a class="brand" href="home.html">
       THE BADDIES <span>BOOKSHELF</span> ♕
     </a>
@@ -447,7 +454,18 @@
     </nav>
   </header>
 
-  <main class="page">
+  <header class="storyline-header" aria-label="My Storyline">
+  <div class="storyline-heading">
+    <h1>My Storyline™</h1>
+    <a class="storyline-circle-link" href="inner-circle.html#besties">The Inner Circle™</a>
+  </div>
+  <nav class="storyline-tabs" aria-label="My Storyline sections">
+    <a href="baddie-profile.html">My Storyline</a>
+    <a href="cover-story.html" aria-current="page">Cover Story</a>
+    <a href="commons.html">Commons</a>
+  </nav>
+</header>
+<main class="page">
 
     <section class="hero">
       <div class="eyebrow">✦ The Baddie Social Edit ✦</div>
@@ -1785,7 +1803,10 @@ item.append(replyButton);
 
   </script>
 
-  <script src="js/back-to-top.js" defer></script>
-
+<button class="storyline-back-top" id="storylineBackTop" type="button" aria-label="Back to top" title="Back to top">
+  <span class="storyline-up" aria-hidden="true">↑</span><span class="storyline-sparkle" aria-hidden="true">✦</span>
+</button>
+<script src="js/storyline-page.js" defer></script>
 </body>
 </html>
+

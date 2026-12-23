@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Storyline™ | The Baddies Bookshelf</title>
+<link rel="stylesheet" href="css/site-navigation.css"><link rel="stylesheet" href="css/social-workspace.css">
+<script type="module">
+import {workspaceTab} from './js/social-routes.js';
+// Preserve existing Storyline bookmarks and member-specific profile links.
+const [tab,,page]=workspaceTab('storyline',location.hash);
+const query=new URLSearchParams();
+const member=new URLSearchParams(location.search).get('user');
+if(tab==='profile'&&member)query.set('user',member);
+location.replace(page+(query.size?'?'+query:''));
+</script>
+<script type="module" src="js/site-navigation.js"></script>
+</head>
+<body data-social-workspace="storyline">
+<tbb-site-nav></tbb-site-nav>
+<main class="social-shell"><header class="social-header"><div class="social-title-row"><h1>My Storyline™</h1></div>
+<nav class="social-tabs" aria-label="My Storyline sections">
+<a href="baddie-profile.html">My Storyline</a><a href="cover-story.html">Cover Story</a><a href="commons.html">Commons</a>
+</nav></header><p class="social-status">Opening your Storyline…</p></main>
+</body></html>

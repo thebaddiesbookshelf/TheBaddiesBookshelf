@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const source=await readFile(new URL('../js/vault-tags-model.js',import.meta.url),'utf8');
+const {tagValue,resolveTagFilter,assignedTagMatches}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const aliases=new Map([['romance','r'],['fantasy','f'],['classic',null],['erotica','e']]);
+const tags=new Map([['r',{name:'Romantic Reads'}],['f',{name:'Fantasy'}]]);
+const assignments=new Map([['1',['r','f']],['2',['f']],['3',[]]]);
+assert.equal(resolveTagFilter('romance',aliases,tags,true),tagValue('r'));
+assert.equal(resolveTagFilter('classic',aliases,tags,true),'all');
+assert.equal(resolveTagFilter('erotica',aliases,tags,true),'all');
+assert.equal(resolveTagFilter('18plus',aliases,tags,true),'18plus');
+assert.equal(resolveTagFilter('romance',aliases,tags,false),'romance');
+assert.equal(resolveTagFilter('unknown',aliases,tags,true),'all');
+assert.deepEqual([1,2,3].filter(id=>assignedTagMatches(id,tagValue('r'),assignments)),[1]);
+assert.deepEqual([1,2,3].filter(id=>assignedTagMatches(id,'all',assignments)),[1,2,3]);
+assert.deepEqual([1,2,3].filter(id=>assignedTagMatches(id,tagValue('f'),assignments)),[1,2]);
+console.log('PASS: unified IDs, old genre URLs, rename stability, missing/deleted/restricted fallback, assignment-based filters.');

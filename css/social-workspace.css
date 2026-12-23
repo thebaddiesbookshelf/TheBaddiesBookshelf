@@ -1,0 +1,18 @@
+:root{color-scheme:dark;--social-bg:#17101d;--social-card:#25192c;--social-border:#68445f;--social-accent:#f77fbc;--social-text:#fff2f9;--social-muted:#d5bbcc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#362038 0,transparent 50%),var(--social-bg);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--social-text);min-height:100vh}
+.social-shell{width:min(1320px,96%);margin:auto;padding:14px 0}
+.social-header{display:grid;gap:10px}
+.social-title-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.social-title-row h1{font-size:clamp(24px,3vw,34px);margin:0;letter-spacing:-.5px;color:var(--social-accent)}
+.social-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.social-actions a{font-size:13px;text-decoration:none;color:var(--social-text);border:1px solid var(--social-border);border-radius:8px;padding:8px 11px;background:var(--social-card)}
+.social-tabs{display:flex;align-items:center;gap:5px;flex-wrap:wrap;border:1px solid var(--social-border);border-radius:12px;padding:5px;background:var(--social-card)}
+.social-tabs a{display:flex;justify-content:center;align-items:center;gap:6px;text-decoration:none;color:var(--social-muted);padding:10px 14px;border:1px solid transparent;border-radius:8px;font-size:14px;font-weight:650;flex:1;min-height:42px;text-align:center}
+.social-tabs a:hover,.social-actions a:hover{background:#40253d;color:#fff}
+.social-tabs a[aria-current]{color:#ffd0ea;background:#59304e;border-color:var(--social-accent)}
+.social-badge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#b1367b;color:#fff;font-size:11px;line-height:1}
+[hidden]{display:none!important}.social-status{font-size:13px;color:var(--social-muted);margin:7px 0}
+.social-frame-container{margin-top:10px;min-width:0;border:1px solid var(--social-border);border-radius:14px;overflow:hidden;background:#17101d}
+.social-frame{display:block;width:100%;height:600px;border:0;background:#17101d}
+.social-shell a:focus-visible{outline:2px solid #ffb5da;outline-offset:2px}
+@media(max-width:700px){.social-shell{width:96%;padding-top:10px}.social-title-row h1{font-size:25px}.social-actions a{font-size:11px;padding:7px 8px}.social-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.social-tabs a{min-width:0;font-size:12px;padding:8px 3px;line-height:1.25}.social-frame-container{border-radius:10px;margin-top:8px}}

@@ -1,0 +1,88 @@
+/* Phase 05: compact social workspaces. Existing theme variables stay in use. */
+body[data-social-feature] [hidden]{display:none!important}
+html[data-tbb-social-frame] tbb-site-nav,html[data-tbb-social-frame] [data-tbb-legacy-nav],html[data-tbb-social-frame] .hero,html[data-tbb-social-frame] #circleLocalNav,html[data-tbb-social-frame] #mailLocalNav,html[data-tbb-social-frame] .friends-footer{display:none!important}
+html[data-tbb-social-frame] .page,html[data-tbb-social-frame] .shell,html[data-tbb-social-frame] .friends-shell{width:min(100%,1180px);max-width:1180px;padding:12px 16px 20px;margin:0 auto}
+html[data-tbb-social-frame][data-social-feature="cover-story"] .layout{grid-template-columns:minmax(0,1fr);max-width:900px;margin:0 auto}
+html[data-tbb-social-frame][data-social-feature="cover-story"] .layout>.sidebar{display:none}
+html[data-tbb-social-frame] .friends-hero{padding:12px;margin:0 0 12px}
+html[data-tbb-social-frame] .friends-hero-content,html[data-tbb-social-frame] .friends-eyebrow{display:none}
+html[data-tbb-social-frame] .friends-stats{margin:0;gap:8px}
+html[data-tbb-social-frame] .friends-stat{padding:10px}
+html[data-tbb-social-frame] .friends-section{margin:12px 0}
+html[data-tbb-social-frame] .friends-section-head{margin-bottom:9px}
+html[data-tbb-social-frame] .friends-kicker{display:none}
+html[data-tbb-social-frame] .friends-panel{padding:14px}
+body[data-social-feature="friends"] .friend-card{padding:12px;gap:8px}
+body[data-social-feature="friends"] .friend-avatar{width:40px;height:40px}
+body[data-social-feature="friends"] .friends-grid{grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:9px}
+body[data-social-feature="friends"] .friend-notification{padding:10px 12px;gap:10px}
+.friend-profile-link{color:inherit;text-decoration:none}.friend-profile-link:hover{text-decoration:underline}
+.social-toolbar,.social-local-nav,.library-card-tabbar,.social-pager{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.social-toolbar{justify-content:space-between;margin:9px 0}
+.social-local-nav{margin:8px 0}
+.social-local-nav a,.social-local-nav button,.social-page-button,.library-card-tabbar button{font:inherit;font-size:13px;color:inherit;background:var(--alt,var(--panel,#2f2033));border:1px solid var(--border,var(--line,#704565));border-radius:9px;padding:8px 12px;text-decoration:none;cursor:pointer}
+.social-local-nav button[aria-pressed=true],.library-card-tabbar button[aria-pressed=true]{background:var(--accent,var(--pink,#a32b78));color:#190d1a;border-color:var(--light,#ffa8d6);font-weight:700}
+.social-pager{justify-content:center;margin:12px 0;font-size:12px}
+.social-page-button:disabled{opacity:.4;cursor:default}
+.social-toolbar select{padding:7px;max-width:100%;color:inherit;background:var(--panel,#2f2033);border:1px solid var(--border,#79506f);border-radius:7px}
+body[data-social-feature="baddie-directory"] .hero{padding:24px 28px;margin-bottom:16px}
+body[data-social-feature="baddie-directory"] .hero h1{font-size:clamp(26px,5vw,42px)}
+body[data-social-feature="baddie-directory"] .grid{grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:12px}
+body[data-social-feature="baddie-directory"] .member-card{padding:15px}
+body[data-social-feature="baddie-directory"] .member-card .avatar{width:70px;height:70px}
+body[data-social-feature="baddie-directory"] .modal{width:min(860px,100%);max-height:min(94vh,850px);padding:16px 22px;border-radius:16px}
+.library-card-identity{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.library-card-identity .modal-avatar{width:68px;height:68px;margin:0;font-size:26px;flex-shrink:0}
+.library-card-identity h2,.library-card-identity .handle{text-align:left!important;margin:0}
+.library-card-identity>a{margin-left:auto}
+.library-card-tabbar{margin:14px 0 10px}
+.library-card-tabbar button{flex:1;white-space:normal;min-width:85px}
+.card-about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card-about-grid>.section{margin:0!important;padding:12px!important}
+.card-about-grid>.section:first-child{grid-column:1/-1}
+#directoryFriendSection{padding:10px;margin-top:12px}
+#directoryFriendSection .modal-actions{margin-top:6px}
+#profileOverlay #requestStatus{margin:6px 0;font-size:12px}
+#profileOverlay .modal-actions{margin-top:8px}
+.directory-mutual-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+.directory-mutual-card{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid var(--border,var(--line,#69465d));border-radius:10px;background:var(--alt,var(--panel,#2e2032));color:inherit;min-width:0;text-decoration:none;overflow-wrap:anywhere}
+.directory-mutual-icon{flex-shrink:0}.directory-mutual-handle{font-size:12px;color:var(--muted,#d8bbce)}
+.directory-mutual-card:hover{border-color:var(--light,#ffb5da)}
+body[data-social-feature="baddie-profile"] .banner{height:clamp(130px,22vw,210px)}
+body[data-social-feature="baddie-profile"] .profile-info{padding-bottom:14px}
+body[data-social-feature="baddie-profile"] .profile-info .avatar{width:94px;height:94px;margin-top:-47px}
+body[data-social-feature="baddie-profile"] #profileBio{max-height:8em;overflow:auto}
+body[data-social-feature="baddie-profile"] .tabs{gap:6px;flex-wrap:wrap;margin:12px 0}
+body[data-social-feature="baddie-profile"] .tab{padding:10px;flex:1 1 105px}
+body[data-social-feature="baddie-profile"] .panel{padding:14px}
+html[data-tbb-social-frame] .profile-composer{padding:14px}
+html[data-tbb-social-frame] #postBody,html[data-tbb-social-frame] #profilePostBody{min-height:80px}
+html[data-tbb-social-frame] .post img,html[data-tbb-social-frame] .story-photo,html[data-tbb-social-frame] .post-media img{max-height:460px;object-fit:contain}
+html[data-mail-view="settings"] .mail-layout,html[data-mail-view="mail"] .settings{display:none!important}
+body[data-social-feature="vanity-mail"] .mail-layout{width:100%;grid-template-columns:minmax(220px,30%) minmax(0,1fr);gap:12px}
+body[data-social-feature="vanity-mail"] .setting-row{display:flex;align-items:flex-start;justify-content:flex-start;gap:12px}
+body[data-social-feature="vanity-mail"] .setting-row input{width:auto;min-width:0;flex:0 0 auto;margin:5px 0 0}
+body[data-social-feature="vanity-mail"] .setting-row label{flex:1}
+body[data-social-feature="vanity-mail"] .messages{min-height:180px;max-height:50vh}
+body[data-social-feature="vanity-mail"] .list{max-height:60vh;overflow-y:auto}
+#mobileInboxBack{display:none}
+@media(max-width:700px){
+ html[data-tbb-social-frame] .page,html[data-tbb-social-frame] .shell,html[data-tbb-social-frame] .friends-shell{padding:9px}
+ .card-about-grid{grid-template-columns:1fr}
+ .directory-mutual-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body[data-social-feature="baddie-directory"] .modal{padding:12px;max-height:95vh}
+ body[data-social-feature="baddie-directory"] .overlay{padding:8px}
+ .library-card-identity>a{margin-left:0}
+ .library-card-tabbar button{min-width:72px;padding:7px;font-size:12px}
+ body[data-social-feature="vanity-mail"] .mail-layout{grid-template-columns:1fr}
+ html:not([data-mail-chat]) body[data-social-feature="vanity-mail"] .chat{display:none}
+ html[data-mail-chat="open"] body[data-social-feature="vanity-mail"] .mail-layout>aside{display:none}
+ html[data-mail-chat="open"] #mobileInboxBack{display:block;align-self:flex-start;margin:0 0 8px}
+ body[data-social-feature="vanity-mail"] .chat{min-height:0}
+ body[data-social-feature="vanity-mail"] .messages{max-height:54vh}
+ html[data-tbb-social-frame] .friends-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:375px){.directory-mutual-list{grid-template-columns:1fr!important}}
+body[data-social-feature="baddie-directory"] .overlay{z-index:200}
+html[data-tbb-social-frame] body[data-social-feature="vanity-mail"] .mail-layout{min-height:0}
+html[data-tbb-social-frame] body[data-social-feature="vanity-mail"] .chat{min-height:0}

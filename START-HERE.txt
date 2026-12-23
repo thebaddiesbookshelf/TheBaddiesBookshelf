@@ -1,0 +1,18 @@
+TBB 2027 | PHASE 05B — STORYLINE SCROLL FIX
+
+Install AFTER Phase 05. This update is only for My Storyline, Cover Story and Commons.
+Copy the four HTML files into the website root.
+Merge the css and js folders into your existing folders, replacing only js/social-bridge.js and adding css/storyline-page.css and js/storyline-page.js.
+Do not remove any other files or earlier Phase 05 files. The tests folder and START-HERE.txt do not need to be published.
+
+Changes:
+- All three social tabs now open their own full-length page, with identical tabs above them. No embedded scrolling panel and no redundant Open full page button.
+- Profile bio displays fully; existing cards, feeds, room choices, privacy options and original controls are preserved.
+- A fixed gradient pink circular back-to-top arrow appears in the bottom-left corner on all three pages, including mobile.
+- Existing my-storyline.html bookmarks and profile links continue to work through a redirect; the browser URL changes to the selected feature page.
+- The Inner Circle is unchanged; its workspace, tabs, message layout, CSS and scripts remain as previously installed. The shared bridge only exempts the three newly marked native pages from the old Storyline redirect.
+- The existing global nav and logo are untouched.
+- No new Supabase SQL, migration or data changes.
+
+Checks performed: syntax and structural tests, old HTML IDs and inline handlers confirmed unchanged, routing and button behavior tested with mocked window/document.
+Not yet tested against the deployed website or using real member data. After installing, verify: switch each tab, scroll naturally, full bio, back-to-top from bottom, cover photo editor, existing post/privacy actions, Commons room permission behavior and Inner Circle unchanged. Test desktop and mobile.

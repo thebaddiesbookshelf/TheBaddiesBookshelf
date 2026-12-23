@@ -4,15 +4,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Bookshelf™ | TBB 2.0</title>
+  <title>My Bookshelf™ | The Baddies Bookshelf</title>
   <link rel="stylesheet" href="css/auth.css">
   <link rel="stylesheet" href="css/bookshelf.css">
+<link rel="stylesheet" href="css/site-navigation.css">
+  <link rel="stylesheet" href="css/bookshelf-workspace.css">
+<script type="module" src="js/site-navigation.js"></script>
 </head>
 <body>
+<tbb-site-nav></tbb-site-nav>
+
 <main class="bookshelf-shell">
 
   <!-- TOP NAVIGATION -->
-  <header class="bookshelf-topbar">
+  <header data-tbb-legacy-nav class="bookshelf-topbar">
     <div class="bookshelf-brand">TBB ✦ 2.0</div>
     <nav class="bookshelf-nav" aria-label="Bookshelf navigation">
       <a href="member.html">💋 The Vanity™</a>
@@ -23,26 +28,34 @@
 
   <!-- BOOKSHELF HERO -->
   <section class="bookshelf-hero">
-    <p class="bookshelf-eyebrow">THE BADDIES BOOKSHELF PRESENTS</p>
-    <h1>The Bookshelf™</h1>
-    <p class="bookshelf-subtitle">
-      Your stories. Your shelves. Your whole bookish universe.
-    </p>
+    <h1>My Bookshelf™</h1>
     <div class="bookshelf-hero-meta">
       <span id="bookshelfOwner">Loading your Bookshelf...</span>
       <span id="bookshelfTheme">🎀 Your Baddie Era</span>
     </div>
   </section>
 
-  <!-- STATUS MESSAGES -->
-  <p id="message" class="bookshelf-notice"
-     role="status" aria-live="polite"></p>
-
+  <div class="shelf-workspace">
+    <nav class="shelf-sidebar" aria-label="My Bookshelf sections">
+      <a href="#overview" data-shelf-nav="overview" aria-current="page">✦ Overview</a>
+      <a href="#myLibrary" data-shelf-nav="myLibrary">📚 My Library</a>
+      <a href="#customShelves" data-shelf-nav="customShelves">▤ Custom Shelves</a>
+      <a href="#bookTags" data-shelf-nav="bookTags">🏷 My Book Tags</a>
+      <a href="#readingDiary" data-shelf-nav="journal">✎ Literary Journal</a>
+      <a href="#readingGoals" data-shelf-nav="readingGoals">🏆 Reading Goals</a>
+      <a href="library.html" class="shelf-vault-link">Explore Book Vault ↗</a>
+    </nav>
+    <div class="shelf-workspace-content">
+      <p id="message" class="bookshelf-notice" role="status" aria-live="polite"></p>
+      <nav class="shelf-journal-nav" id="shelfJournalNav" aria-label="Literary Journal sections" hidden>
+        <a href="#readingDiary" data-shelf-journal="readingDiary">Reading Diary</a>
+        <a href="#quoteVault" data-shelf-journal="quoteVault">Quote Vault</a>
+        <a href="#writingStudio" data-shelf-journal="writingStudio">Writing Studio</a>
+      </nav>
   <!-- READING DASHBOARD -->
-  <section class="bookshelf-section">
+  <section class="bookshelf-section shelf-panel" id="overview" data-shelf-panel>
     <div class="bookshelf-section-heading">
-      <h2>📚 My Reading Universe</h2>
-      <span>THE COLLECTION</span>
+      <h2>My Reading Universe</h2>
     </div>
     <div class="bookshelf-stats">
       <article class="bookshelf-stat">
@@ -62,190 +75,50 @@
         <span>Custom Shelves</span>
       </article>
     </div>
-  </section>
-
-  <!-- FEATURE NAVIGATION -->
-  <section class="bookshelf-section">
-    <div class="bookshelf-section-heading">
-      <h2>💗 My Bookish Spaces</h2>
-      <span>EXPLORE</span>
+    <div class="shelf-overview-columns">
+      <section class="shelf-soft-card">
+        <div class="shelf-card-heading"><h3>Currently reading</h3><a href="#myLibrary" data-library-status="currently_reading">View all →</a></div>
+        <div id="shelfNowReading" aria-live="polite"><p class="library-helper">Loading your books…</p></div>
+      </section>
+      <section class="shelf-soft-card">
+        <div class="shelf-card-heading"><h3>Reading goals</h3><a href="#readingGoals">Manage →</a></div>
+        <div id="shelfOverviewGoal"><p class="library-helper">Set your reading goals and track your progress.</p></div>
+      </section>
     </div>
-    <div class="bookshelf-feature-grid">
-      <article class="bookshelf-feature">
-        <div class="feature-icon">📖</div>
-        <h3>My Library</h3>
-        <p>Track what you're reading, what you've finished, and what's next.</p>
-        <a href="#myLibrary">Open My Library ✦</a>
-      </article>
-      <article class="bookshelf-feature">
-        <div class="feature-icon">🎀</div>
-        <h3>Custom Shelves</h3>
-        <p>Build unlimited personalized shelves for every reading mood.</p>
-        <a href="#customShelves">Explore My Shelves ✦</a>
-      </article>
-      <article class="bookshelf-feature">
-        <div class="feature-icon">🏷️</div>
-        <h3>My Book Tags™</h3>
-        <p>Create your own colorful labels for every bookish obsession.</p>
-        <a href="#bookTags">Explore My Tags ✦</a>
-      </article>
-      <article class="bookshelf-feature">
-        <div class="feature-icon">✍🏽</div>
-        <h3>Reading Diary™</h3>
-        <p>
-          Your thoughts, your fictional heartbreaks, your reading memories.
-          Every story deserves a little ink.
-        </p>
-        <a href="#readingDiary">Open My Diary ✦</a>
-      </article>
-      <article class="bookshelf-feature">
-        <div class="feature-icon">💌</div>
-        <h3>Quote Vault™</h3>
-        <p>Save the lines that made you feel absolutely everything.</p>
-        <a href="#quoteVault">Open My Vault ✦</a>
-      </article>
-      
-      <article class="bookshelf-feature">
-        <div class="feature-icon">🖋️</div>
-        <h3>Baddie Writing Studio™</h3>
-        <p>
-          Your imagination deserves its own spotlight.
-          Write stories, poetry, letters, and everything in between.
-        </p>
-        <a href="#writingStudio">Enter My Writing Studio ✦</a>
-      </article>
-
-      <article class="bookshelf-feature">
-        <div class="feature-icon">🏆</div>
-        <h3>Reading Goals</h3>
-        <p>Track your reading progress, sessions, and personal milestones.</p>
-        <span>Coming next ✦</span>
-      </article>
+    <div class="shelf-quick-actions">
+      <a href="#myLibrary" class="library-action-btn">Open My Library</a>
+      <a href="#readingDiary" class="library-action-btn library-secondary-btn">Open Literary Journal</a>
+      <a href="library.html" class="library-action-btn library-secondary-btn">View Full Book Vault ↗</a>
     </div>
   </section>
 
   <!-- MY LIBRARY™ -->
-  <section class="bookshelf-section" id="myLibrary">
-    <div class="bookshelf-section-heading">
-      <h2>💋 My Library™</h2>
-      <span>MY PERSONAL COLLECTION</span>
+  <section class="bookshelf-section" id="myLibrary" data-shelf-panel hidden>
+    <div class="bookshelf-section-heading shelf-library-heading">
+      <h2>My Library™</h2>
     </div>
-
-    <div class="library-toolbar">
-      <div class="library-search">
-        <label for="bookSearch">Find Your Next Obsession 📚</label>
-        <input id="bookSearch" type="search" maxlength="150"
-               placeholder="Search by book title or author..."
-               autocomplete="off">
+    <div class="shelf-catalog-bar">
+      <div class="shelf-card-heading">
+        <h3>Find Your Next Obsession</h3>
+        <a href="library.html" class="library-action-btn library-secondary-btn shelf-full-vault">View Full Book Vault ↗</a>
       </div>
-      <div class="library-search-actions">
-        <button class="library-action-btn" id="searchCatalog" type="button">
-          Search Catalog 💗
-        </button>
-        <button class="library-action-btn library-secondary-btn"
-                id="openCommunityBookForm" type="button">
-          Add My Own Book 🎀
-        </button>
-        <div
-  id="goodreadsImportSection"
-  style="margin-top:16px;"
->
-  <button
-    id="openGoodreadsImport"
-    type="button"
-  >
-    📚 Import from Goodreads™
-  </button>
-</div>
-
-<dialog id="goodreadsImportDialog">
-  <div style="padding:24px;max-width:680px;">
-    <h2>📚 Goodreads Import™</h2>
-
-    <p class="library-helper">
-      Bring your reading history to My Bookshelf™!
-      Your imported books stay personal and will
-      not be added to the community catalog.
-    </p>
-
-    <label for="goodreadsCsvFile">
-      💗 Choose Your Goodreads CSV
-    </label>
-
-    <input
-      id="goodreadsCsvFile"
-      type="file"
-      accept=".csv,text/csv"
-      style="display:block;width:100%;margin:12px 0;"
-    >
-
-    <p
-      id="goodreadsImportSummary"
-      class="library-helper"
-      aria-live="polite"
-    >
-      No file selected yet.
-    </p>
-
-    <div
-      id="goodreadsImportPreview"
-      style="
-        max-height:350px;
-        overflow:auto;
-        margin:16px 0;
-      "
-    ></div>
-
-    <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <button
-        id="goodreadsConfirmImport"
-        type="button"
-        disabled
-      >
-        Import My Books 💗
-      </button>
-
-      <button
-        id="closeGoodreadsImport"
-        type="button"
-      >
-        Cancel
-      </button>
-    </div>
-  </div>
-</dialog>
+      <div class="shelf-catalog-search">
+        <label class="shelf-sr-only" for="bookSearch">Search the TBB catalog</label>
+        <input id="bookSearch" type="search" maxlength="150" placeholder="Search the TBB catalog by title or author…" autocomplete="off">
+        <button class="library-action-btn" id="searchCatalog" type="button">Search Catalog</button>
       </div>
+      <p class="library-helper">Search to add books to My Library. Visit the full Book Vault to read, download, or listen.</p>
     </div>
-
-    <p class="library-helper">
-      Search the TBB catalog to add books to your personal collection.
-    </p>
-    <!-- ==========================================
-     FIND YOUR NEXT OBSESSION™
-     TBB CATALOG SEARCH RESULTS
-     ========================================== -->
-
-<div id="catalogResults"
-     class="library-book-grid"
-     aria-live="polite"></div>
-
+    <div class="shelf-personal-actions">
+      <button class="library-action-btn library-secondary-btn" id="openCommunityBookForm" type="button">+ Add My Own Book</button>
+      <div id="goodreadsImportSection"><button id="openGoodreadsImport" class="library-action-btn library-secondary-btn" type="button">Import from Goodreads</button></div>
+    </div>
     <div class="library-collection-heading">
-      <h3>🎀 My Book Collection</h3>
-      <!-- MY BOOK COLLECTION™ — PERSONAL SEARCH -->
-<label for="myCollectionSearch">
-  🔎 Search My Books
-  <input
-    id="myCollectionSearch"
-    type="search"
-    maxlength="150"
-    placeholder="Find a title or author..."
-    autocomplete="off"
-    aria-controls="myBookCollection"
-    style="width:100%;min-width:180px;"
-  >
-</label>
-      <label for="libraryStatusFilter">
-        Filter:
+      <h3>My Collection</h3>
+      <label for="myCollectionSearch">Search My Books
+        <input id="myCollectionSearch" type="search" maxlength="150" placeholder="Title or author…" autocomplete="off" aria-controls="myBookCollection">
+      </label>
+      <label for="libraryStatusFilter">Status
         <select id="libraryStatusFilter">
           <option value="all">All Books</option>
           <option value="want_to_read">Want to Read</option>
@@ -256,206 +129,38 @@
         </select>
       </label>
       <label for="libraryTagFilter">
-        Tag:
+        Personal tag
         <select id="libraryTagFilter">
           <option value="all">All Tags</option>
         </select>
       </label>
+      <label for="libraryFormatFilter">Format
+        <select id="libraryFormatFilter"><option value="all">All formats</option><option value="physical">Physical</option><option value="ebook">eBook</option><option value="audiobook">Audiobook</option><option value="unspecified">Unspecified</option></select>
+      </label>
+      <label for="librarySort">Sort
+        <select id="librarySort"><option value="recent">Recently added</option><option value="title">Title A–Z</option><option value="author">Author A–Z</option></select>
+      </label>
+      <button type="button" id="libraryClearFilters" class="library-action-btn library-secondary-btn">Clear filters</button>
     </div>
 
     <!-- ==========================================
      MY BOOK COLLECTION™ — SCROLLABLE LIBRARY
      ========================================== -->
 
-<div class="my-library-scroll-box"
-     role="region"
-     aria-label="My Book Collection"
-     tabindex="0">
-
-  <div id="myBookCollection"
-       class="library-book-grid"
-       aria-live="polite">
-  </div>
-
-</div>
-
-    <!-- BRING YOUR OWN BOOK™ -->
-    <dialog id="communityBookDialog" class="library-dialog">
-      <form id="communityBookForm">
-        <h3>🎀 Add My Own Book™</h3>
-        <p class="library-helper">
-          Can't find your book in the TBB catalog?
-          Add it to our shared community collection!
-        </p>
-
-        <div class="library-form-grid">
-          <label>
-            Book Title *
-            <input id="communityBookTitle" type="text" maxlength="250"
-                   required placeholder="Enter book title">
-          </label>
-          <label>
-            Author *
-            <input id="communityBookAuthor" type="text" maxlength="200"
-                   required placeholder="Enter author">
-          </label>
-          <div style="grid-column: 1 / -1;">
-  <label for="communityBookCoverFile">
-    📸 Upload Book Cover
-  </label>
-
-  <input
-    id="communityBookCoverFile"
-    type="file"
-    accept="image/jpeg,image/png,image/webp"
-    style="display:block;width:100%;margin-top:8px;"
-  >
-
-  <p class="library-helper">
-    Choose a JPG, PNG, or WebP image, up to 5 MB.
-    Or paste an image URL below.
-  </p>
-
-  <label for="communityBookCover">
-    🔗 Cover Image URL (Optional)
-  </label>
-
-  <input
-    id="communityBookCover"
-    type="url"
-    maxlength="2000"
-    placeholder="https://..."
-    style="width:100%;margin-top:8px;"
-  >
-
-  <div
-    id="communityBookCoverPreview"
-    style="margin-top:16px;text-align:center;"
-    hidden
-  >
-    <img
-      id="communityBookCoverPreviewImage"
-      alt="Selected book cover preview"
-      style="
-        display:block;
-        width:130px;
-        max-width:100%;
-        height:190px;
-        object-fit:cover;
-        border-radius:12px;
-        margin:0 auto;
-      "
-    >
-
-    <p class="library-helper">
-      💗 Your future book cover!
-    </p>
-  </div>
-</div>
-          <label>
-            Series Name
-            <input id="communityBookSeries" type="text" maxlength="200"
-                   placeholder="Optional">
-          </label>
-          <label>
-            Book Number
-            <input id="communityBookNumber" type="text" maxlength="30"
-                   placeholder="Optional">
-          </label>
-        </div>
-
-        <p class="library-helper">
-          💗 Community books are shared with approved TBB members.
-          Your personal reading progress and ratings remain separate.
-        </p>
-        <div class="library-dialog-actions">
-          <button type="button" id="cancelCommunityBook">Cancel</button>
-          <button type="submit" id="submitCommunityBook">
-            Add to Community 💗
-          </button>
-        </div>
-      </form>
-    </dialog>
-
-    <!-- EDIT READING RECORD -->
-    <dialog id="bookEditor" class="library-dialog">
-      <form id="bookEditorForm">
-        <h3 id="bookEditorTitle">Edit My Reading Record</h3>
-        <p id="bookEditorSubtitle" class="library-helper"></p>
-        <input type="hidden" id="editingEntryId">
-
-        <div class="library-form-grid">
-          <label>
-            Reading Status
-            <select id="editReadingStatus" required>
-              <option value="want_to_read">Want to Read</option>
-              <option value="currently_reading">Currently Reading</option>
-              <option value="finished">Finished</option>
-              <option value="on_hold">On Hold</option>
-              <option value="dnf">DNF</option>
-            </select>
-          </label>
-          <label>
-            Book Format
-            <select id="editBookFormat">
-              <option value="">Not Selected</option>
-              <option value="physical">Physical</option>
-              <option value="ebook">Ebook</option>
-              <option value="audiobook">Audiobook</option>
-            </select>
-          </label>
-          <label>
-            Total Pages
-            <input id="editTotalPages" type="number" min="1" step="1"
-                   placeholder="Optional">
-          </label>
-          <label>
-            Current Page
-            <input id="editCurrentPage" type="number" min="0" step="1"
-                   placeholder="0">
-          </label>
-          <label>
-            My Rating
-            <select id="editRating">
-              <option value="">Not Rated</option>
-              <option value="0.5">½ Star</option>
-              <option value="1">★ 1</option>
-              <option value="1.5">★ 1½</option>
-              <option value="2">★★ 2</option>
-              <option value="2.5">★★ 2½</option>
-              <option value="3">★★★ 3</option>
-              <option value="3.5">★★★ 3½</option>
-              <option value="4">★★★★ 4</option>
-              <option value="4.5">★★★★ 4½</option>
-              <option value="5">★★★★★ 5</option>
-            </select>
-          </label>
-          <label>
-            Date Started
-            <input id="editStartedAt" type="date">
-          </label>
-          <label>
-            Date Finished
-            <input id="editFinishedAt" type="date">
-          </label>
-        </div>
-
-        <div class="library-dialog-actions">
-          <button type="button" id="cancelBookEditor">Cancel</button>
-          <button type="submit" id="saveBookEditor">
-            Save Reading Record 💗
-          </button>
-        </div>
-      </form>
-    </dialog>
+    <p id="libraryResultCount" class="library-helper" aria-live="polite">Loading your collection…</p>
+    <div id="myBookCollection" class="library-book-grid" aria-live="polite"></div>
+    <nav id="libraryPager" class="shelf-pager" aria-label="Personal library pages" hidden>
+      <button id="libraryPrev" type="button" class="library-action-btn library-secondary-btn">← Previous</button>
+      <span id="libraryPageLabel" aria-live="polite"></span>
+      <button id="libraryNext" type="button" class="library-action-btn library-secondary-btn">Next →</button>
+    </nav>
   </section>
 
 
   <!-- MY BOOK TAGS™ — CUSTOM TAGS ONLY -->
-  <section class="bookshelf-section" id="bookTags" aria-labelledby="bookTagsHeading">
+  <section class="bookshelf-section" id="bookTags" data-shelf-panel hidden aria-labelledby="bookTagsHeading">
     <div class="bookshelf-section-heading">
       <h2 id="bookTagsHeading">🏷️ My Book Tags™</h2>
-      <span>YOUR BOOKS, YOUR LABELS</span>
     </div>
     <p class="library-helper">Create your own color-coded tags and organize your personal reading collection. No presets, just your vibe. 💗</p>
     <div class="library-search-actions">
@@ -467,60 +172,16 @@
   </section>
 
   <!-- CREATE / EDIT CUSTOM BOOK TAG -->
-  <dialog id="bookTagDialog" class="library-dialog">
-    <form id="bookTagForm">
-      <h3 id="bookTagDialogTitle">🎀 Create a Book Tag</h3>
-      <input type="hidden" id="editingBookTagId">
-      <div class="library-form-grid">
-        <label for="bookTagName">Tag Name *</label>
-        <input id="bookTagName" type="text" maxlength="40" required placeholder="e.g., Morally Gray MMC">
-        <!-- MY BOOK TAGS™ — CUSTOM COLOR PICKER -->
-        <div class="book-tag-color-options">
-          <label for="bookTagColor">
-            🎨 Choose Your Tag Color
-          </label>
-
-          <input
-            id="bookTagColor"
-            name="bookTagColor"
-            type="color"
-            value="#F8BFDC"
-            aria-describedby="bookTagColorHelp"
-          >
-
-          <p id="bookTagColorHelp" class="library-helper">
-            Every tag gets its own color! Choose any shade
-            that matches your bookish vibe. 🌈💗
-          </p>
-        </div>
-      </div>
-      <div class="library-dialog-actions">
-        <button id="cancelBookTagButton" type="button">Cancel</button>
-        <button id="deleteBookTagButton" type="button" hidden>Delete Tag 🗑️</button>
-        <button id="saveBookTagButton" type="submit">Save Tag 💗</button>
-      </div>
-    </form>
-  </dialog>
+  
 
   <!-- ASSIGN CUSTOM TAGS TO A BOOK -->
-  <dialog id="bookTagAssignmentDialog" class="library-dialog">
-    <div>
-      <h3>🏷️ Tag This Book™</h3>
-      <p id="bookTagAssignmentSubtitle" class="library-helper"></p>
-      <input type="hidden" id="taggingBookshelfEntryId">
-      <div id="bookTagAssignmentChoices" class="book-tag-choices" aria-live="polite"></div>
-      <div class="library-dialog-actions">
-        <button id="closeBookTagAssignmentButton" type="button">Done 💗</button>
-      </div>
-    </div>
-  </dialog>
+  
 
   <!-- CUSTOM SHELVES™ -->
-  <section class="bookshelf-section" id="customShelves"
+  <section class="bookshelf-section" id="customShelves" data-shelf-panel hidden
            aria-labelledby="customShelvesHeading">
     <div class="bookshelf-section-heading">
       <h2 id="customShelvesHeading">🎀 Custom Shelves™</h2>
-      <span>CURATE YOUR OWN UNIVERSE</span>
     </div>
 
     <p class="library-helper">
@@ -572,104 +233,10 @@
   </section>
 
   <!-- CREATE / EDIT SHELF -->
-  <dialog id="customShelfDialog" class="library-dialog">
-    <form id="customShelfForm">
-      <h3 id="customShelfDialogTitle">🎀 Create a Shelf</h3>
-      <input type="hidden" id="editingShelfId">
-
-      <div class="library-form-grid">
-        <label>
-          Shelf Name *
-          <input id="customShelfName" type="text" maxlength="60"
-                 required placeholder="e.g., Morally Grey Men 🖤">
-        </label>
-        <label>
-          Shelf Description
-          <textarea id="customShelfDescriptionInput"
-                    maxlength="500" rows="4"
-                    placeholder="What's the vibe of this shelf?"></textarea>
-        </label>
-      </div>
-
-      <!-- CUSTOM SHELF COVER™ -->
-      <div class="shelf-cover-upload" id="shelfCoverUpload">
-        <h4>🎨 My Shelf Cover™</h4>
-        <p class="library-helper">
-          Give your shelf its own aesthetic! Choose a JPG,
-          PNG, or WebP image up to 5 MB.
-        </p>
-
-        <div class="shelf-cover-preview"
-             id="shelfCoverPreview"
-             aria-label="Shelf cover preview">
-          <span id="shelfCoverPlaceholder" aria-hidden="true">
-            🎀
-          </span>
-          <img id="shelfCoverPreviewImage"
-               alt="Preview of your custom shelf cover"
-               hidden>
-        </div>
-
-        <label for="shelfCoverFile">
-          Choose a Cover Image
-        </label>
-        <input
-          id="shelfCoverFile"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          aria-describedby="shelfCoverHelp"
-        >
-
-        <p class="library-helper" id="shelfCoverHelp">Choose a JPG, PNG, or WebP image up to 5 MB. Your cover will be saved when you create or update your shelf. 💗</p>
-
-        <p id="shelfCoverFileName"
-           class="library-helper"
-           aria-live="polite">
-          No new image selected.
-        </p>
-
-        <div class="library-search-actions">
-          <button
-            id="removeShelfCoverButton"
-            type="button"
-            class="library-action-btn library-secondary-btn"
-            hidden>
-            Remove Cover 🗑️
-          </button>
-        </div>
-      </div>
-
-      <div class="library-dialog-actions">
-        <button id="cancelShelfForm" type="button">Cancel</button>
-        <button id="deleteShelfButton" type="button" hidden>
-          Delete Shelf 🗑️
-        </button>
-        <button id="saveShelfButton" type="submit">
-          Save Shelf 💗
-        </button>
-      </div>
-    </form>
-  </dialog>
+  
 
   <!-- ASSIGN BOOKS FROM MY LIBRARY -->
-  <dialog id="shelfBooksDialog" class="library-dialog">
-    <div>
-      <h3>📚 Organize My Shelf</h3>
-      <p id="shelfBooksDialogSubtitle" class="library-helper">
-        Choose books from My Library™.
-      </p>
-      <label for="shelfBookSearch">Find a book in My Library™</label>
-      <input id="shelfBookSearch" type="search" maxlength="150"
-             placeholder="Search by title or author...">
-      <div id="shelfBookChoices" class="library-book-grid"
-           aria-live="polite"></div>
-      <div class="library-dialog-actions">
-        <button type="button" id="closeShelfBooksDialog">
-          Done 💗
-        </button>
-      </div>
-    </div>
-  </dialog>
+  
 
   <!-- ==========================================
      TBB 2.0 — READING DIARY™
@@ -678,7 +245,7 @@
 
 <section
   class="bookshelf-section reading-diary-section"
-  id="readingDiary"
+  id="readingDiary" data-shelf-panel hidden
   aria-labelledby="readingDiaryHeading"
 >
 
@@ -686,32 +253,12 @@
 
   <div class="bookshelf-section-heading">
     <h2 id="readingDiaryHeading">💌 Reading Diary™</h2>
-    <span>YOUR STORIES, YOUR WORDS</span>
   </div>
 
   <!-- DIARY INTRODUCTION -->
 
-  <div class="diary-welcome">
-
-    <div class="diary-welcome-decoration" aria-hidden="true">
-      📖 ✦ 💌
-    </div>
-
-    <p class="diary-eyebrow">
-      THE BADDIES BOOKSHELF PRESENTS
-    </p>
-
-    <h3>Dear Baddie, <em>write your heart out.</em></h3>
-
-    <p>
-      Some stories live between the pages.
-      Others live inside of us.
-
-      This is your little corner of the bookish universe
-      to spill your thoughts, capture your reading memories,
-      and romanticize every chapter of your journey.
-    </p>
-
+  <div class="diary-welcome shelf-journal-intro">
+    <p>Your personal diary and book reflections.</p>
     <div class="diary-welcome-actions">
 
       <button
@@ -839,6 +386,680 @@
      THE WRITING DESK™
      CREATE / EDIT DIARY ENTRIES
      ========================================== -->
+
+
+
+<!-- END READING DIARY™ -->
+ 
+<!-- ==========================================
+     TBB 2.0 — QUOTE VAULT™
+     STEP 3B — MY QUOTE COLLECTION
+     ========================================== -->
+
+<section
+  class="bookshelf-section quote-vault-section"
+  id="quoteVault" data-shelf-panel hidden
+  aria-labelledby="quoteVaultHeading"
+>
+
+  <div class="bookshelf-section-heading">
+    <h2 id="quoteVaultHeading">💬 Quote Vault™</h2>
+  </div>
+
+  <div class="quote-vault-welcome shelf-journal-intro">
+    <p>Keep your favorite lines.</p>
+    <button
+      id="createQuoteButton"
+      class="library-action-btn"
+      type="button"
+    >
+      💌 Save a New Quote
+    </button>
+
+  </div>
+
+  <!-- QUOTE VAULT STATISTICS -->
+
+  <div class="quote-vault-stats">
+
+    <article class="quote-vault-stat">
+      <span>💬</span>
+      <strong id="quoteTotalCount">0</strong>
+      <p>Saved Quotes</p>
+    </article>
+
+    <article class="quote-vault-stat">
+      <span>🌎</span>
+      <strong id="quotePublicCount">0</strong>
+      <p>Public Quotes</p>
+    </article>
+
+    <article class="quote-vault-stat">
+      <span>🔒</span>
+      <strong id="quotePrivateCount">0</strong>
+      <p>Private Quotes</p>
+    </article>
+
+  </div>
+
+  <!-- COLLECTION -->
+
+  <div class="quote-vault-collection">
+
+    <div class="library-collection-heading">
+      <h3>🎀 My Favorite Lines</h3>
+
+      <div class="quote-vault-controls">
+
+        <label for="quoteSearch">
+          Search
+          <input
+            id="quoteSearch"
+            type="search"
+            maxlength="150"
+            placeholder="Find a favorite line..."
+            autocomplete="off"
+          >
+        </label>
+
+        <label for="quoteBookFilter">
+          Book
+          <select id="quoteBookFilter">
+            <option value="all">All Books</option>
+          </select>
+        </label>
+
+        <label for="quoteVisibilityFilter">
+          Visibility
+          <select id="quoteVisibilityFilter">
+            <option value="all">All Quotes</option>
+            <option value="private">🔒 Private</option>
+            <option value="public">🌎 Public</option>
+          </select>
+        </label>
+
+      </div>
+    </div>
+
+    <div
+      id="quoteVaultEntries"
+      class="quote-vault-grid"
+      aria-live="polite"
+    >
+      <p class="library-empty-message">
+        💌 Your Quote Vault™ is waiting for its
+        first unforgettable line.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ==========================================
+     QUOTE VAULT™ — CREATE / EDIT QUOTE
+     ========================================== -->
+
+
+
+<!-- END QUOTE VAULT™ -->
+
+<!-- ==========================================
+     TBB 2.0 — BADDIE WRITING STUDIO™
+     STEP 4B — MY WRITING DESK™
+     ========================================== -->
+
+<section
+  class="bookshelf-section writing-studio-section"
+  id="writingStudio" data-shelf-panel hidden
+  aria-labelledby="writingStudioHeading"
+>
+
+  <div class="bookshelf-section-heading">
+    <h2 id="writingStudioHeading">
+      🖋️ The Baddie Writing Studio™
+    </h2>
+  </div>
+
+  <!-- WRITING STUDIO WELCOME -->
+
+  <div class="writing-studio-welcome shelf-journal-intro">
+    <p>Stories, poems, letters and freewriting.</p>
+    <button
+      id="createWritingPiece"
+      class="library-action-btn"
+      type="button"
+    >
+      ✨ Start Writing
+    </button>
+
+  </div>
+
+  <!-- WRITING STATISTICS -->
+
+  <div class="writing-studio-stats">
+
+    <article class="writing-studio-stat">
+      <span>🖋️</span>
+      <strong id="writingTotalCount">0</strong>
+      <p>My Pieces</p>
+    </article>
+
+    <article class="writing-studio-stat">
+      <span>🔒</span>
+      <strong id="writingPrivateCount">0</strong>
+      <p>Private Drafts</p>
+    </article>
+
+    <article class="writing-studio-stat">
+      <span>💗</span>
+      <strong id="writingSharedCount">0</strong>
+      <p>Shared Pieces</p>
+    </article>
+
+  </div>
+
+  <!-- MY WRITING COLLECTION -->
+
+  <div class="writing-studio-collection">
+
+    <div class="library-collection-heading">
+      <h3>🎀 My Writing Desk™</h3>
+
+      <div class="writing-studio-controls">
+
+        <label for="writingSearch">
+          Search
+          <input
+            id="writingSearch"
+            type="search"
+            maxlength="150"
+            placeholder="Find your words..."
+            autocomplete="off"
+          >
+        </label>
+
+        <label for="writingCategoryFilter">
+          Category
+          <select id="writingCategoryFilter">
+            <option value="all">All Writing</option>
+            <option value="story">📖 Stories</option>
+            <option value="poetry">🌷 Poetry</option>
+            <option value="letter">💌 Letters</option>
+            <option value="freewriting">☁️ Freewriting</option>
+          </select>
+        </label>
+
+        <label for="writingVisibilityFilter">
+          Visibility
+          <select id="writingVisibilityFilter">
+            <option value="all">All Pieces</option>
+            <option value="private">🔒 Private</option>
+            <option value="shared">💗 Shared</option>
+          </select>
+        </label>
+
+      </div>
+    </div>
+
+    <div
+      id="writingStudioEntries"
+      class="writing-studio-grid"
+      aria-live="polite"
+    >
+      <p class="library-empty-message">
+        🖋️ Your Writing Desk™ is waiting for its first masterpiece.
+        Every great story begins with a single word, Baddie. 💗
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- END WRITING STUDIO COLLECTION -->
+ 
+<!-- ==========================================
+     THE CREATIVE CANVAS™
+     CREATE / EDIT WRITING
+     ========================================== -->
+
+
+
+<!-- END THE CREATIVE CANVAS™ -->
+ 
+<!-- ==========================================
+     TBB 2.0 — LOVE NOTES™
+     SHARED WRITING & COMMUNITY FEEDBACK
+     ========================================== -->
+
+
+
+<!-- END LOVE NOTES™ -->
+
+
+
+  <section class="bookshelf-section shelf-panel" id="readingGoals" data-shelf-panel hidden aria-labelledby="readingGoalsHeading">
+    <div class="bookshelf-section-heading shelf-goal-heading">
+      <h2 id="readingGoalsHeading">Reading Goals</h2>
+      <label>Year <select id="goalYear"></select></label>
+    </div>
+    <p class="library-helper" id="goalStatus" role="status">Loading your goals…</p>
+    <div id="goalWorkspace">
+      <div id="goalProgress" class="shelf-goal-progress" aria-live="polite"></div>
+      <div class="shelf-goal-columns">
+        <form id="goalForm" class="shelf-soft-card shelf-goal-form">
+          <h3>Set your annual goals</h3>
+          <p class="library-helper">Leave a target blank to turn it off.</p>
+          <label>Books finished<input id="goalBooks" type="number" min="1" max="10000" step="1" placeholder="e.g. 50"></label>
+          <label>Pages in finished books<input id="goalPages" type="number" min="1" max="10000000" step="1" placeholder="Optional"></label>
+          <label>Reading minutes<input id="goalMinutes" type="number" min="1" max="525600" step="1" placeholder="Optional"></label>
+          <button type="submit" class="library-action-btn" id="goalSave">Save goals</button>
+          <p class="library-helper">Book and page progress uses personal reading records marked Finished with a finish date in this year. Minute progress uses your logged sessions below.</p>
+        </form>
+        <form id="sessionForm" class="shelf-soft-card shelf-goal-form">
+          <h3 id="sessionFormHeading">Log a reading session</h3>
+          <label>Date<input id="sessionDate" type="date" required></label>
+          <label>Minutes read or listened<input id="sessionMinutes" type="number" min="1" max="1440" step="1" required placeholder="e.g. 30"></label>
+          <label>Note (optional)<input id="sessionNote" type="text" maxlength="200" placeholder="What were you reading?"></label>
+          <div class="shelf-quick-actions"><button type="submit" class="library-action-btn" id="sessionSave">Log session</button><button id="sessionCancel" type="button" class="library-action-btn library-secondary-btn" hidden>Cancel edit</button></div>
+        </form>
+      </div>
+      <section class="shelf-soft-card">
+        <div class="shelf-card-heading"><h3>Session history</h3><span id="sessionCount" class="library-helper"></span></div>
+        <div id="sessionList" class="shelf-session-list"></div>
+        <nav id="sessionPager" class="shelf-pager" hidden aria-label="Reading session pages"><button id="sessionPrev" type="button" class="library-action-btn library-secondary-btn">← Previous</button><span id="sessionPageLabel"></span><button id="sessionNext" type="button" class="library-action-btn library-secondary-btn">Next →</button></nav>
+      </section>
+    </div>
+  </section>
+    </div>
+  </div>
+  <dialog id="catalogSearchDialog" class="library-dialog shelf-catalog-dialog" aria-labelledby="catalogSearchHeading">
+    <div class="shelf-catalog-dialog-inner">
+      <div class="shelf-card-heading"><h3 id="catalogSearchHeading">Add from the catalog</h3><button id="closeCatalogSearch" type="button" class="library-action-btn library-secondary-btn">Close</button></div>
+      <p id="catalogSearchSummary" class="library-helper" aria-live="polite">Search to add books to My Library.</p>
+      <p id="catalogSearchNotice" class="library-helper" role="status"></p>
+      <div id="catalogResults" class="library-book-grid" aria-live="polite"></div>
+      <nav id="catalogPager" class="shelf-pager" hidden aria-label="Catalog result pages">
+        <button id="catalogPrev" class="library-action-btn library-secondary-btn" type="button">← Previous</button>
+        <span id="catalogPageLabel" aria-live="polite"></span>
+        <button id="catalogNext" class="library-action-btn library-secondary-btn" type="button">Next →</button>
+      </nav>
+      <p class="library-helper">Want to read, download or listen? <a href="library.html">View Full Book Vault ↗</a></p>
+    </div>
+  </dialog>
+
+<dialog id="goodreadsImportDialog">
+  <div style="padding:24px;max-width:680px;">
+    <h2>📚 Goodreads Import™</h2>
+
+    <p class="library-helper">
+      Bring your reading history to My Bookshelf™!
+      Your imported books stay personal and will
+      not be added to the community catalog.
+    </p>
+
+    <label for="goodreadsCsvFile">
+      💗 Choose Your Goodreads CSV
+    </label>
+
+    <input
+      id="goodreadsCsvFile"
+      type="file"
+      accept=".csv,text/csv"
+      style="display:block;width:100%;margin:12px 0;"
+    >
+
+    <p
+      id="goodreadsImportSummary"
+      class="library-helper"
+      aria-live="polite"
+    >
+      No file selected yet.
+    </p>
+
+    <div
+      id="goodreadsImportPreview"
+      style="
+        max-height:350px;
+        overflow:auto;
+        margin:16px 0;
+      "
+    ></div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <button
+        id="goodreadsConfirmImport"
+        type="button"
+        disabled
+      >
+        Import My Books 💗
+      </button>
+
+      <button
+        id="closeGoodreadsImport"
+        type="button"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="communityBookDialog" class="library-dialog">
+      <form id="communityBookForm">
+        <h3>🎀 Add My Own Book™</h3>
+        <p class="library-helper">
+          Can't find your book in the TBB catalog?
+          Add it to our shared community collection!
+        </p>
+
+        <div class="library-form-grid">
+          <label>
+            Book Title *
+            <input id="communityBookTitle" type="text" maxlength="250"
+                   required placeholder="Enter book title">
+          </label>
+          <label>
+            Author *
+            <input id="communityBookAuthor" type="text" maxlength="200"
+                   required placeholder="Enter author">
+          </label>
+          <div style="grid-column: 1 / -1;">
+  <label for="communityBookCoverFile">
+    📸 Upload Book Cover
+  </label>
+
+  <input
+    id="communityBookCoverFile"
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    style="display:block;width:100%;margin-top:8px;"
+  >
+
+  <p class="library-helper">
+    Choose a JPG, PNG, or WebP image, up to 5 MB.
+    Or paste an image URL below.
+  </p>
+
+  <label for="communityBookCover">
+    🔗 Cover Image URL (Optional)
+  </label>
+
+  <input
+    id="communityBookCover"
+    type="url"
+    maxlength="2000"
+    placeholder="https://..."
+    style="width:100%;margin-top:8px;"
+  >
+
+  <div
+    id="communityBookCoverPreview"
+    style="margin-top:16px;text-align:center;"
+    hidden
+  >
+    <img
+      id="communityBookCoverPreviewImage"
+      alt="Selected book cover preview"
+      style="
+        display:block;
+        width:130px;
+        max-width:100%;
+        height:190px;
+        object-fit:cover;
+        border-radius:12px;
+        margin:0 auto;
+      "
+    >
+
+    <p class="library-helper">
+      💗 Your future book cover!
+    </p>
+  </div>
+</div>
+          <label>
+            Series Name
+            <input id="communityBookSeries" type="text" maxlength="200"
+                   placeholder="Optional">
+          </label>
+          <label>
+            Book Number
+            <input id="communityBookNumber" type="text" maxlength="30"
+                   placeholder="Optional">
+          </label>
+        </div>
+
+        <p class="library-helper">
+          💗 Community books are shared with approved TBB members.
+          Your personal reading progress and ratings remain separate.
+        </p>
+        <div class="library-dialog-actions">
+          <button type="button" id="cancelCommunityBook">Cancel</button>
+          <button type="submit" id="submitCommunityBook">
+            Add to Community 💗
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+<dialog id="bookEditor" class="library-dialog">
+      <form id="bookEditorForm">
+        <h3 id="bookEditorTitle">Edit My Reading Record</h3>
+        <p id="bookEditorSubtitle" class="library-helper"></p>
+        <input type="hidden" id="editingEntryId">
+
+        <div class="library-form-grid">
+          <label>
+            Reading Status
+            <select id="editReadingStatus" required>
+              <option value="want_to_read">Want to Read</option>
+              <option value="currently_reading">Currently Reading</option>
+              <option value="finished">Finished</option>
+              <option value="on_hold">On Hold</option>
+              <option value="dnf">DNF</option>
+            </select>
+          </label>
+          <label>
+            Book Format
+            <select id="editBookFormat">
+              <option value="">Not Selected</option>
+              <option value="physical">Physical</option>
+              <option value="ebook">Ebook</option>
+              <option value="audiobook">Audiobook</option>
+            </select>
+          </label>
+          <label>
+            Total Pages
+            <input id="editTotalPages" type="number" min="1" step="1"
+                   placeholder="Optional">
+          </label>
+          <label>
+            Current Page
+            <input id="editCurrentPage" type="number" min="0" step="1"
+                   placeholder="0">
+          </label>
+          <label>
+            My Rating
+            <select id="editRating">
+              <option value="">Not Rated</option>
+              <option value="0.5">½ Star</option>
+              <option value="1">★ 1</option>
+              <option value="1.5">★ 1½</option>
+              <option value="2">★★ 2</option>
+              <option value="2.5">★★ 2½</option>
+              <option value="3">★★★ 3</option>
+              <option value="3.5">★★★ 3½</option>
+              <option value="4">★★★★ 4</option>
+              <option value="4.5">★★★★ 4½</option>
+              <option value="5">★★★★★ 5</option>
+            </select>
+          </label>
+          <label>
+            Date Started
+            <input id="editStartedAt" type="date">
+          </label>
+          <label>
+            Date Finished
+            <input id="editFinishedAt" type="date">
+            <span class="library-helper">A finish date counts this book toward your annual goal.</span>
+          </label>
+        </div>
+
+        <div class="library-dialog-actions">
+          <button type="button" id="cancelBookEditor">Cancel</button>
+          <button type="submit" id="saveBookEditor">
+            Save Reading Record 💗
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+<dialog id="bookTagDialog" class="library-dialog">
+    <form id="bookTagForm">
+      <h3 id="bookTagDialogTitle">🎀 Create a Book Tag</h3>
+      <input type="hidden" id="editingBookTagId">
+      <div class="library-form-grid">
+        <label for="bookTagName">Tag Name *</label>
+        <input id="bookTagName" type="text" maxlength="40" required placeholder="e.g., Morally Gray MMC">
+        <!-- MY BOOK TAGS™ — CUSTOM COLOR PICKER -->
+        <div class="book-tag-color-options">
+          <label for="bookTagColor">
+            🎨 Choose Your Tag Color
+          </label>
+
+          <input
+            id="bookTagColor"
+            name="bookTagColor"
+            type="color"
+            value="#F8BFDC"
+            aria-describedby="bookTagColorHelp"
+          >
+
+          <p id="bookTagColorHelp" class="library-helper">
+            Every tag gets its own color! Choose any shade
+            that matches your bookish vibe. 🌈💗
+          </p>
+        </div>
+      </div>
+      <div class="library-dialog-actions">
+        <button id="cancelBookTagButton" type="button">Cancel</button>
+        <button id="deleteBookTagButton" type="button" hidden>Delete Tag 🗑️</button>
+        <button id="saveBookTagButton" type="submit">Save Tag 💗</button>
+      </div>
+    </form>
+  </dialog>
+
+<dialog id="bookTagAssignmentDialog" class="library-dialog">
+    <div>
+      <h3>🏷️ Tag This Book™</h3>
+      <p id="bookTagAssignmentSubtitle" class="library-helper"></p>
+      <input type="hidden" id="taggingBookshelfEntryId">
+      <div id="bookTagAssignmentChoices" class="book-tag-choices" aria-live="polite"></div>
+      <div class="library-dialog-actions">
+        <button id="closeBookTagAssignmentButton" type="button">Done 💗</button>
+      </div>
+    </div>
+  </dialog>
+
+<dialog id="customShelfDialog" class="library-dialog">
+    <form id="customShelfForm">
+      <h3 id="customShelfDialogTitle">🎀 Create a Shelf</h3>
+      <input type="hidden" id="editingShelfId">
+
+      <div class="library-form-grid">
+        <label>
+          Shelf Name *
+          <input id="customShelfName" type="text" maxlength="60"
+                 required placeholder="e.g., Morally Grey Men 🖤">
+        </label>
+        <label>
+          Shelf Description
+          <textarea id="customShelfDescriptionInput"
+                    maxlength="500" rows="4"
+                    placeholder="What's the vibe of this shelf?"></textarea>
+        </label>
+      </div>
+
+      <!-- CUSTOM SHELF COVER™ -->
+      <div class="shelf-cover-upload" id="shelfCoverUpload">
+        <h4>🎨 My Shelf Cover™</h4>
+        <p class="library-helper">
+          Give your shelf its own aesthetic! Choose a JPG,
+          PNG, or WebP image up to 5 MB.
+        </p>
+
+        <div class="shelf-cover-preview"
+             id="shelfCoverPreview"
+             aria-label="Shelf cover preview">
+          <span id="shelfCoverPlaceholder" aria-hidden="true">
+            🎀
+          </span>
+          <img id="shelfCoverPreviewImage"
+               alt="Preview of your custom shelf cover"
+               hidden>
+        </div>
+
+        <label for="shelfCoverFile">
+          Choose a Cover Image
+        </label>
+        <input
+          id="shelfCoverFile"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          aria-describedby="shelfCoverHelp"
+        >
+
+        <p class="library-helper" id="shelfCoverHelp">Choose a JPG, PNG, or WebP image up to 5 MB. Your cover will be saved when you create or update your shelf. 💗</p>
+
+        <p id="shelfCoverFileName"
+           class="library-helper"
+           aria-live="polite">
+          No new image selected.
+        </p>
+
+        <div class="library-search-actions">
+          <button
+            id="removeShelfCoverButton"
+            type="button"
+            class="library-action-btn library-secondary-btn"
+            hidden>
+            Remove Cover 🗑️
+          </button>
+        </div>
+      </div>
+
+      <div class="library-dialog-actions">
+        <button id="cancelShelfForm" type="button">Cancel</button>
+        <button id="deleteShelfButton" type="button" hidden>
+          Delete Shelf 🗑️
+        </button>
+        <button id="saveShelfButton" type="submit">
+          Save Shelf 💗
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+<dialog id="shelfBooksDialog" class="library-dialog">
+    <div>
+      <h3>📚 Organize My Shelf</h3>
+      <p id="shelfBooksDialogSubtitle" class="library-helper">
+        Choose books from My Library™.
+      </p>
+      <label for="shelfBookSearch">Find a book in My Library™</label>
+      <input id="shelfBookSearch" type="search" maxlength="150"
+             placeholder="Search by title or author...">
+      <div id="shelfBookChoices" class="library-book-grid"
+           aria-live="polite"></div>
+      <div class="library-dialog-actions">
+        <button type="button" id="closeShelfBooksDialog">
+          Done 💗
+        </button>
+      </div>
+    </div>
+  </dialog>
 
 <dialog
   id="diaryEditorDialog"
@@ -1174,138 +1395,6 @@
 
 </dialog>
 
-<!-- END READING DIARY™ -->
- 
-<!-- ==========================================
-     TBB 2.0 — QUOTE VAULT™
-     STEP 3B — MY QUOTE COLLECTION
-     ========================================== -->
-
-<section
-  class="bookshelf-section quote-vault-section"
-  id="quoteVault"
-  aria-labelledby="quoteVaultHeading"
->
-
-  <div class="bookshelf-section-heading">
-    <h2 id="quoteVaultHeading">💬 Quote Vault™</h2>
-    <span>THE WORDS THAT STAY WITH YOU</span>
-  </div>
-
-  <div class="quote-vault-welcome">
-
-    <p class="quote-vault-eyebrow">
-      THE BADDIES BOOKSHELF PRESENTS
-    </p>
-
-    <div class="quote-vault-decoration" aria-hidden="true">
-      ✨ 📖 💌 ✨
-    </div>
-
-    <h3>
-      Some words are <em>too good to forget.</em>
-    </h3>
-
-    <p>
-      The lines that made you gasp. The declarations
-      that had you kicking your feet. The words that
-      broke your heart and somehow put it back together.
-      Save them all here, Baddie. 💗
-    </p>
-
-    <button
-      id="createQuoteButton"
-      class="library-action-btn"
-      type="button"
-    >
-      💌 Save a New Quote
-    </button>
-
-  </div>
-
-  <!-- QUOTE VAULT STATISTICS -->
-
-  <div class="quote-vault-stats">
-
-    <article class="quote-vault-stat">
-      <span>💬</span>
-      <strong id="quoteTotalCount">0</strong>
-      <p>Saved Quotes</p>
-    </article>
-
-    <article class="quote-vault-stat">
-      <span>🌎</span>
-      <strong id="quotePublicCount">0</strong>
-      <p>Public Quotes</p>
-    </article>
-
-    <article class="quote-vault-stat">
-      <span>🔒</span>
-      <strong id="quotePrivateCount">0</strong>
-      <p>Private Quotes</p>
-    </article>
-
-  </div>
-
-  <!-- COLLECTION -->
-
-  <div class="quote-vault-collection">
-
-    <div class="library-collection-heading">
-      <h3>🎀 My Favorite Lines</h3>
-
-      <div class="quote-vault-controls">
-
-        <label for="quoteSearch">
-          Search
-          <input
-            id="quoteSearch"
-            type="search"
-            maxlength="150"
-            placeholder="Find a favorite line..."
-            autocomplete="off"
-          >
-        </label>
-
-        <label for="quoteBookFilter">
-          Book
-          <select id="quoteBookFilter">
-            <option value="all">All Books</option>
-          </select>
-        </label>
-
-        <label for="quoteVisibilityFilter">
-          Visibility
-          <select id="quoteVisibilityFilter">
-            <option value="all">All Quotes</option>
-            <option value="private">🔒 Private</option>
-            <option value="public">🌎 Public</option>
-          </select>
-        </label>
-
-      </div>
-    </div>
-
-    <div
-      id="quoteVaultEntries"
-      class="quote-vault-grid"
-      aria-live="polite"
-    >
-      <p class="library-empty-message">
-        💌 Your Quote Vault™ is waiting for its
-        first unforgettable line.
-      </p>
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- ==========================================
-     QUOTE VAULT™ — CREATE / EDIT QUOTE
-     ========================================== -->
-
 <dialog
   id="quoteEditorDialog"
   class="library-dialog quote-editor-dialog"
@@ -1432,149 +1521,6 @@
   </form>
 
 </dialog>
-
-<!-- END QUOTE VAULT™ -->
-
-<!-- ==========================================
-     TBB 2.0 — BADDIE WRITING STUDIO™
-     STEP 4B — MY WRITING DESK™
-     ========================================== -->
-
-<section
-  class="bookshelf-section writing-studio-section"
-  id="writingStudio"
-  aria-labelledby="writingStudioHeading"
->
-
-  <div class="bookshelf-section-heading">
-    <h2 id="writingStudioHeading">
-      🖋️ The Baddie Writing Studio™
-    </h2>
-    <span>WHERE YOUR IMAGINATION TAKES THE LEAD</span>
-  </div>
-
-  <!-- WRITING STUDIO WELCOME -->
-
-  <div class="writing-studio-welcome">
-
-    <p class="writing-studio-eyebrow">
-      THE BADDIES BOOKSHELF PRESENTS
-    </p>
-
-    <div class="writing-studio-decoration" aria-hidden="true">
-      🖋️ ✨ 💌 ✨
-    </div>
-
-    <h3>
-      Darling, <em>you have a story to tell.</em>
-    </h3>
-
-    <p>
-      Maybe it's a love story waiting to unfold.
-      A poem you've been holding close.
-      A letter you never sent.
-      Or simply the thoughts that deserve a place to land.
-      This is your creative little universe, Baddie. 💗
-    </p>
-
-    <button
-      id="createWritingPiece"
-      class="library-action-btn"
-      type="button"
-    >
-      ✨ Start Writing
-    </button>
-
-  </div>
-
-  <!-- WRITING STATISTICS -->
-
-  <div class="writing-studio-stats">
-
-    <article class="writing-studio-stat">
-      <span>🖋️</span>
-      <strong id="writingTotalCount">0</strong>
-      <p>My Pieces</p>
-    </article>
-
-    <article class="writing-studio-stat">
-      <span>🔒</span>
-      <strong id="writingPrivateCount">0</strong>
-      <p>Private Drafts</p>
-    </article>
-
-    <article class="writing-studio-stat">
-      <span>💗</span>
-      <strong id="writingSharedCount">0</strong>
-      <p>Shared Pieces</p>
-    </article>
-
-  </div>
-
-  <!-- MY WRITING COLLECTION -->
-
-  <div class="writing-studio-collection">
-
-    <div class="library-collection-heading">
-      <h3>🎀 My Writing Desk™</h3>
-
-      <div class="writing-studio-controls">
-
-        <label for="writingSearch">
-          Search
-          <input
-            id="writingSearch"
-            type="search"
-            maxlength="150"
-            placeholder="Find your words..."
-            autocomplete="off"
-          >
-        </label>
-
-        <label for="writingCategoryFilter">
-          Category
-          <select id="writingCategoryFilter">
-            <option value="all">All Writing</option>
-            <option value="story">📖 Stories</option>
-            <option value="poetry">🌷 Poetry</option>
-            <option value="letter">💌 Letters</option>
-            <option value="freewriting">☁️ Freewriting</option>
-          </select>
-        </label>
-
-        <label for="writingVisibilityFilter">
-          Visibility
-          <select id="writingVisibilityFilter">
-            <option value="all">All Pieces</option>
-            <option value="private">🔒 Private</option>
-            <option value="shared">💗 Shared</option>
-          </select>
-        </label>
-
-      </div>
-    </div>
-
-    <div
-      id="writingStudioEntries"
-      class="writing-studio-grid"
-      aria-live="polite"
-    >
-      <p class="library-empty-message">
-        🖋️ Your Writing Desk™ is waiting for its first masterpiece.
-        Every great story begins with a single word, Baddie. 💗
-      </p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- END WRITING STUDIO COLLECTION -->
- 
-<!-- ==========================================
-     THE CREATIVE CANVAS™
-     CREATE / EDIT WRITING
-     ========================================== -->
 
 <dialog
   id="writingEditorDialog"
@@ -1762,13 +1708,6 @@
   </form>
 </dialog>
 
-<!-- END THE CREATIVE CANVAS™ -->
- 
-<!-- ==========================================
-     TBB 2.0 — LOVE NOTES™
-     SHARED WRITING & COMMUNITY FEEDBACK
-     ========================================== -->
-
 <dialog
   id="writingReaderDialog"
   class="library-dialog writing-reader-dialog"
@@ -1920,17 +1859,13 @@
 
   </div>
 </dialog>
-
-<!-- END LOVE NOTES™ -->
-
-
-
   <footer class="bookshelf-footer">
     THE BADDIES BOOKSHELF ✦ YOUR STORY, YOUR ERA.
   </footer>
 
 </main>
 
+<script type="module" src="js/bookshelf-workspace.js"></script>
 <script type="module" src="js/bookshelf.js"></script>
 <script type="module" src="js/reading-diary.js"></script>
 <script type="module" src="js/diary-decor.js"></script>
@@ -1940,3 +1875,4 @@
 <script src="js/back-to-top.js" defer></script>
 </body>
 </html>
+

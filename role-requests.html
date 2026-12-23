@@ -26,12 +26,16 @@ label{display:block;font-weight:700}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffb2df;outline-offset:3px}
 </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
 </head>
 
 <body>
+<tbb-site-nav></tbb-site-nav>
+
 <main class="wrap">
 
-<nav class="row">
+<nav data-tbb-legacy-nav class="row">
 <a href="home.html">← TBB Home</a>
 <a href="member.html">💋 My Vanity™</a>
 </nav>

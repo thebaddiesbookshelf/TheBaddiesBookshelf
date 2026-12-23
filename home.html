@@ -60,9 +60,13 @@
         .tbb-hub-footnote { text-align:center; color:#c9a6c6; font-size:13px; margin:24px auto 0; }
         @media(max-width:850px) { .tbb-hub-grid { grid-template-columns:1fr; } .tbb-hub-section { padding:50px 18px; } }
     </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
 </head>
 
 <body>
+<tbb-site-nav></tbb-site-nav>
+
 
     <!-- Glitter Cursor Effect -->
     <canvas id="glitter-trail-canvas" aria-hidden="true"></canvas>
@@ -75,7 +79,7 @@
          HEADER
     ======================================================= -->
 
-    <header class="site-header">
+    <header data-tbb-legacy-nav class="site-header">
         <nav class="navbar" aria-label="Main navigation">
 
             <div class="nav-left">
@@ -129,8 +133,8 @@
             </ul>
 
             <div class="tbb-header-access" aria-label="Account access">
-                <a href="login.html" class="tbb-header-login">Baddie Login</a>
-                <a href="login.html?portal=admin" class="tbb-header-admin">Admin Login</a>
+                <a href="login.html" class="tbb-header-login">Sign In</a>
+                
             </div>
 
             <a
@@ -221,12 +225,9 @@
                     <!-- TBB 2.0 Member and Admin Access -->
                     <a href="login.html" class="btn btn-primary tbb-access-btn">
                         <i class="fa-solid fa-user-heart"></i>
-                        Baddie Login
+                        Sign In
                     </a>
-                    <a href="login.html?portal=admin" class="btn btn-outline tbb-access-btn">
-                        <i class="fa-solid fa-user-shield"></i>
-                        Admin Login
-                    </a>
+                    
                 </div>
             </div>
 
@@ -1443,5 +1444,6 @@
     <script src="scripts.js"></script>
     <script src="js/back-to-top.js" defer></script>
 
+<script type="module" src="js/homepage-content.js"></script>
 </body>
 </html>

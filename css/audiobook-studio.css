@@ -1,0 +1,22 @@
+#audiobookStudio .audio-studio-search { display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin:16px 0; }
+#audiobookStudio label { display:block;font-weight:650;font-size:13px; }
+#audiobookStudio .audio-studio-search input,#audiobookStudio .audio-studio-search select { width:100%;min-width:0;margin:6px 0 0; }
+#audiobookStudio .audio-studio-search button { margin:0; }
+.audio-studio-results { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:8px; }
+.audio-studio-results button { text-align:left;display:flex;flex-direction:column;gap:4px;padding:12px;margin:0;background:#281831;border:1px solid #784765;border-radius:10px;color:#ffe8f5;font-size:13px;overflow-wrap:anywhere;white-space:normal;min-height:62px; }
+.audio-studio-results button.selected { border-color:#ed83bd;background:#48243e; }
+.audio-studio-results button small { color:#dcb6ce;font-size:11px; }
+.audio-track-editor h3 { margin:12px 0 5px; }
+.audio-track-rows { display:flex;flex-direction:column;gap:8px;margin:12px 0; }
+.audio-track-row { display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:8px;align-items:end;border:1px solid #6f4161;padding:10px;border-radius:10px;background:#201326; }
+.audio-track-row input { margin:5px 0 0!important; }
+.audio-track-row .audio-row-actions { display:flex;gap:5px;flex-wrap:wrap; }
+.audio-track-row button { margin:0;padding:10px 12px; }
+.audio-file-queue { color:#e2bfd2;font-size:12px;display:grid;gap:5px;margin:8px 0;overflow-wrap:anywhere; }
+#audioUploadProgress { width:100%;accent-color:#f444aa; }
+#audioStudioStatus.error,#audioTrackStatus.error,#audioBookResultsStatus.error { color:#ff99b6; }
+@media(max-width:680px){
+ #audiobookStudio .audio-studio-search { grid-template-columns:minmax(0,1fr); }
+ .audio-track-row { grid-template-columns:66px minmax(0,1fr); }
+ .audio-row-actions { grid-column:1/-1; }
+}

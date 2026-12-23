@@ -74,9 +74,13 @@ footer{text-align:center;padding:35px;color:#9d819e;font-size:12px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured{grid-template-columns:1fr}.featured-image,.featured-fallback{height:300px}}
 @media(max-width:550px){.grid{grid-template-columns:1fr}.topbar{justify-content:center}.masthead{padding:30px 0}.card-content{padding:18px}.reader{padding:22px 17px}.readerbody.ql-container{font-size:16px}}
 </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
 </head>
 <body>
-<header class="topbar">
+<tbb-site-nav></tbb-site-nav>
+
+<header data-tbb-legacy-nav class="topbar">
   <a class="brand" href="home.html">THE BADDIES <span>BOOKSHELF</span> ♕</a>
   <nav class="nav">
     <a href="home.html">Home</a>
@@ -128,12 +132,7 @@ footer{text-align:center;padding:35px;color:#9d819e;font-size:12px}
 
 <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
 <script type="module">
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-const db=createClient(
-  'https://rmfmdetdykwfxxfzamhj.supabase.co',
-  'sb_publishable_6UBKZvkvkyPNACqDDNRjNQ_wlgy-Jr2'
-);
+import { db } from './js/auth.js';
 
 const $=id=>document.getElementById(id);
 const BUCKET='tbb-press-covers';
@@ -386,3 +385,4 @@ await init();
 <script src="js/back-to-top.js" defer></script>
 </body>
 </html>
+

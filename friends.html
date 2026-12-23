@@ -9,12 +9,18 @@
 
   <link rel="stylesheet" href="css/auth.css">
   <link rel="stylesheet" href="css/friends.css">
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
+<link rel="stylesheet" href="css/social-feature.css">
+<script src="js/social-bridge.js"></script>
 </head>
 
-<body>
+<body data-social-feature="friends">
+<tbb-site-nav></tbb-site-nav>
+
   <main class="friends-shell">
 
-    <header class="friends-topbar">
+    <header data-tbb-legacy-nav class="friends-topbar">
       <div class="friends-brand">TBB ✦ 2.0</div>
 
       <nav class="friends-nav" aria-label="Main navigation">
@@ -76,10 +82,13 @@
       </div>
     </section>
 
-    <p id="friendsMessage" class="friends-message"
+    <nav class="social-local-nav" id="circleLocalNav" aria-label="Inner Circle sections">
+ <a href="friends.html?standalone=1&view=besties">My Besties</a><a href="friends.html?standalone=1&view=requests">Requests</a><a href="vanity-mail.html?standalone=1&view=mail">Vanity Mail</a><a href="friends.html?standalone=1&view=notifications">Notifications</a><a href="vanity-mail.html?standalone=1&view=settings">Settings</a><a href="baddie-directory.html">Find Baddies</a></nav>
+ <div class="social-toolbar"><nav id="friendRequestTabs" class="social-local-nav" hidden aria-label="Friend request folders"><button type="button" data-request="incoming">Incoming</button><button type="button" data-request="outgoing">Sent</button></nav><button type="button" id="friendsRefresh" class="friends-btn">Refresh ↻</button></div>
+ <p id="friendsMessage" class="friends-message"
        role="status" aria-live="polite"></p>
 
-    <section class="friends-section">
+    <section class="friends-section" id="besties" data-circle-panel>
       <div class="friends-section-head">
         <div>
           <span class="friends-kicker">YOUR INNER CIRCLE</span>
@@ -109,7 +118,7 @@
       </div>
     </section>
 
-    <section class="friends-section" id="incoming">
+    <section class="friends-section" id="incoming" data-circle-panel>
       <div class="friends-section-head">
         <div>
           <span class="friends-kicker">SOMEONE WANTS TO CONNECT</span>
@@ -136,7 +145,7 @@
       </div>
     </section>
 
-    <section class="friends-section" id="outgoing">
+    <section class="friends-section" id="outgoing" data-circle-panel>
       <div class="friends-section-head">
         <div>
           <span class="friends-kicker">LOVE NOTES IN WAITING</span>
@@ -163,7 +172,7 @@
       </div>
     </section>
 
-    <section class="friends-section" id="notifications">
+    <section class="friends-section" id="notifications" data-circle-panel>
       <div class="friends-section-head">
         <div>
           <span class="friends-kicker">THE FRIENDSHIP SCOOP</span>
@@ -180,7 +189,8 @@
           live right here! 💌
         </p>
 
-        <div id="notificationList" class="friends-notification-list"
+        <div class="social-toolbar"><label>Show <select id="friendNotificationFilter"><option value="all">All updates</option><option value="unread">Unread only</option></select></label><button type="button" id="markAllFriendRead" class="friends-btn">Mark all read</button></div>
+ <div id="notificationList" class="friends-notification-list"
              aria-live="polite">
           <p class="friends-empty">
             Opening your friendship notifications...
@@ -199,3 +209,4 @@
   <script type="module" src="js/friends-page.js"></script>
 </body>
 </html>
+

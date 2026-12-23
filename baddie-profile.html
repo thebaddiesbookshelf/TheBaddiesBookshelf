@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-native-storyline>
 
 <head>
   <meta charset="utf-8">
@@ -1257,11 +1257,18 @@
   cursor: not-allowed;
 }
   </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
+<link rel="stylesheet" href="css/social-feature.css">
+<link rel="stylesheet" href="css/storyline-page.css">
+<script src="js/social-bridge.js"></script>
 </head>
 
-<body>
+<body data-social-feature="baddie-profile">
+<tbb-site-nav></tbb-site-nav>
 
-  <header class="topbar">
+
+  <header data-tbb-legacy-nav class="topbar">
     <a class="brand" href="home.html">
       THE BADDIES <span>BOOKSHELF</span> ♕
     </a>
@@ -1275,7 +1282,18 @@
     </nav>
   </header>
 
-  <main class="page">
+  <header class="storyline-header" aria-label="My Storyline">
+  <div class="storyline-heading">
+    <h1>My Storyline™</h1>
+    <a class="storyline-circle-link" href="inner-circle.html#besties">The Inner Circle™</a>
+  </div>
+  <nav class="storyline-tabs" aria-label="My Storyline sections">
+    <a href="baddie-profile.html" aria-current="page">My Storyline</a>
+    <a href="cover-story.html">Cover Story</a>
+    <a href="commons.html">Commons</a>
+  </nav>
+</header>
+<main class="page">
 
     <div id="notice" class="notice" role="status">
       Opening this Baddie's profile... 💗
@@ -1456,6 +1474,7 @@
         <button class="tab" data-tab="shared" type="button">
           ✍🏾 Shared Pages
         </button>
+        <button class="tab" data-tab="connections" type="button">👥 Connections</button>
         <button class="tab" data-tab="about" type="button">
           💗 About
         </button>
@@ -1644,7 +1663,7 @@
     </div>
   </div>
 
-  <section class="shared-pages-section">
+  <nav class="library-card-tabbar" aria-label="Shared pages"><button type="button" data-shared-tab="diary" aria-pressed="true">Diary</button><button type="button" data-shared-tab="quotes" aria-pressed="false">Quote Vault</button><button type="button" data-shared-tab="writing" aria-pressed="false">Writing</button></nav><section class="shared-pages-section" data-shared-panel="diary">
     <div class="shared-pages-section-head">
       <span class="shared-pages-icon">📖</span>
       <div>
@@ -1662,7 +1681,7 @@
     </div>
   </section>
 
-  <section class="shared-pages-section">
+  <section class="shared-pages-section" data-shared-panel="quotes" hidden>
     <div class="shared-pages-section-head">
       <span class="shared-pages-icon">💬</span>
       <div>
@@ -1680,7 +1699,7 @@
     </div>
   </section>
 
-  <section class="shared-pages-section">
+  <section class="shared-pages-section" data-shared-panel="writing" hidden>
     <div class="shared-pages-section-head">
       <span class="shared-pages-icon">🖋️</span>
       <div>
@@ -1704,7 +1723,10 @@
      TBB — BADDIE PROFILE™ ABOUT ME
      ============================================ -->
 
-<section class="panel" data-panel="about" hidden>
+<section class="panel" data-panel="connections" hidden>
+ <div id="ownConnections" hidden><h2>My Inner Circle</h2><a class="btn" href="inner-circle.html#besties">Open The Inner Circle™</a></div>
+ <div id="otherConnections" hidden><h2>Bestie Connection</h2><p id="directoryFriendStatus" role="status"></p><div id="directoryFriendActions" class="social-toolbar"></div><h3>Mutual Besties <span id="mutualCount"></span></h3><div id="directoryMutualList" class="directory-mutual-list"></div></div>
+ </section><section class="panel" data-panel="about" hidden>
 
   <div class="about-heading">
     <h2 id="aboutTitle">💗 Meet This Baddie</h2>
@@ -1761,6 +1783,7 @@
   </main>
 
   <script type="module">
+import {loadDirectoryFriendship} from "./js/directory-friends.js";
     import { db, requireAccess } from "./js/auth.js";
     
     import {
@@ -2924,6 +2947,9 @@ async function loadSharedPages(profileUserId, isOwner) {
 
       
         const isOwner = profile.user_id === currentUser.id;
+        $("ownConnections").hidden=!isOwner;
+        $("otherConnections").hidden=isOwner;
+        if(!isOwner)void loadDirectoryFriendship(profile.user_id);
 
         // Cover Photo Studio™ — only the profile owner can edit.
         $("editCoverPhoto").hidden = !isOwner;
@@ -3011,7 +3037,7 @@ async function loadSharedPages(profileUserId, isOwner) {
 
       vanityLink.textContent = isOwner
         ? "💋 Edit in The Vanity™"
-        : "💗 View Connections";
+        : "💌 Library Card & Mail";
 
       actions.append(vanityLink);
 
@@ -3046,6 +3072,10 @@ await loadProfileTimeline(false);
 
 } // Closes loadProfile()
 
+document.querySelectorAll('[data-shared-tab]').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('[data-shared-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ document.querySelectorAll('[data-shared-panel]').forEach(p=>p.hidden=p.dataset.sharedPanel!==button.dataset.sharedTab);
+}));
 document.querySelectorAll("[data-tab]").forEach(button => {
       button.addEventListener("click", () => {
         const selected = button.dataset.tab;
@@ -3080,5 +3110,10 @@ document.querySelectorAll("[data-tab]").forEach(button => {
     init();
   </script>
 <script type="module" src="js/writing-reader-bootstrap.js"></script>
+<button class="storyline-back-top" id="storylineBackTop" type="button" aria-label="Back to top" title="Back to top">
+  <span class="storyline-up" aria-hidden="true">↑</span><span class="storyline-sparkle" aria-hidden="true">✦</span>
+</button>
+<script src="js/storyline-page.js" defer></script>
 </body>
 </html>
+

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const source=await readFile(new URL('../js/vault-tags-model.js',import.meta.url),'utf8');
+const {tagAppearance,tagLabel,paintTag,contrast}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+assert.deepEqual(tagAppearance({background_start:'#123456',background_end:'#abcdef',text_color:'#ffffff'}),{background:'linear-gradient(120deg,#123456,#abcdef)',color:'#ffffff',borderColor:'#123456'});
+assert.equal(tagAppearance({background_start:'#123456',background_end:null,text_color:'#000000'}).background,'#123456');
+assert.equal(tagAppearance({background_start:'url(javascript:bad)',background_end:'url(bad)',text_color:'red'}).background,'#65365e');
+assert.equal(tagLabel({name:'Royal Read',emoji:'👑'}),'👑 Royal Read');
+const fake={style:{},textContent:''};paintTag(fake,{name:'<script>test</script>',emoji:'✨',background_start:'#ffffff',text_color:'#000000'});
+assert.equal(fake.textContent,'✨ <script>test</script>');
+assert.equal(contrast('#ffffff','#000000'),21);
+console.log('PASS: solid + gradient colors, safe CSS values, emoji/name text handling, contrast.');

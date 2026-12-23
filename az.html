@@ -421,13 +421,17 @@ footer {
   }
 }
 </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
 </head>
 
 <body>
+<tbb-site-nav></tbb-site-nav>
+
 
 <div id="app" hidden>
 
-<header class="topbar">
+<header data-tbb-legacy-nav class="topbar">
   <div class="shell topinner">
     <a class="brand" href="vanity.html">
       💗 THE BADDIES BOOKSHELF
@@ -1307,3 +1311,4 @@ $("refresh").addEventListener(
 
 </body>
 </html>
+

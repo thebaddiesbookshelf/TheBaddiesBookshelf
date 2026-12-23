@@ -16,6 +16,7 @@
    ===================================================== */
 
 import { db } from './auth.js';
+import {createSocialPager} from './social-pager.js';
 
 import {
   getFriendshipStatus,
@@ -32,6 +33,9 @@ const $ = id => document.getElementById(id);
 let generation = 0;
 let busy = false;
 let activeMemberId = null;
+let mutualPager=null;
+let mutualData=[];
+let mutualKey="";
 
 /* =====================================================
    ELEMENT HELPERS
@@ -285,7 +289,9 @@ async function renderMutualFriends(memberId, token) {
   if (token !== generation) return;
 
   container.replaceChildren();
-
+  if($('mutualCount'))$('mutualCount').textContent='('+mutualIds.length+')';
+  if(!mutualPager)mutualPager=createSocialPager('directoryMutualList',renderMutualPage,{size:8,label:'Mutual Besties'});
+  mutualKey=memberId;mutualData=[];mutualPager.slice([],mutualKey);
   if (!mutualIds.length) {
     container.append(
       element(
@@ -298,32 +304,23 @@ async function renderMutualFriends(memberId, token) {
     return;
   }
 
-  const { data, error } = await db
-    .from('tbb_profiles')
-    .select(
-      'user_id,display_name,username'
-    )
-    .in('user_id', mutualIds);
-
-  if (token !== generation) return;
-
-  if (error) throw error;
-
-  const byId = new Map(
-    (data || []).map(profile => [
-      profile.user_id,
-      profile
-    ])
-  );
-
-  for (const id of mutualIds) {
-    const profile = byId.get(id);
-
-    const card = element(
-      'div',
-      'directory-mutual-card'
-    );
-
+  const all=[];
+  for(let offset=0;offset<mutualIds.length;offset+=100){
+    const {data,error}=await db.from('tbb_profiles').select('user_id,display_name,username').in('user_id',mutualIds.slice(offset,offset+100));
+    if(token!==generation)return;
+    if(error)throw error;
+    all.push(...(data||[]));
+  }
+  const byId=new Map(all.map(p=>[p.user_id,p]));
+  mutualData=mutualIds.map(id=>({id,profile:byId.get(id)}));
+  renderMutualPage();
+}
+function renderMutualPage(){
+ const container=$('directoryMutualList');if(!container||!mutualPager)return;
+ container.replaceChildren();
+ for(const {id,profile} of mutualPager.slice(mutualData,mutualKey)){
+    const card=element('a','directory-mutual-card');
+    card.href='baddie-profile.html?user='+encodeURIComponent(id);
     const icon = element(
       'div',
       'directory-mutual-icon',
@@ -363,42 +360,7 @@ async function renderMutualFriends(memberId, token) {
    ===================================================== */
 
 async function refreshFriendship() {
-  const memberId = activeMemberId;
-
-  if (!memberId) return;
-
-  const token = ++generation;
-
-  setStatus(
-    'Checking your friendship... 💗'
-  );
-
-  setActions();
-
-  try {
-    await renderRelationship(
-      memberId,
-      token
-    );
-
-  } catch (error) {
-    if (token !== generation) return;
-
-    console.error(
-      'Friendship refresh failed:',
-      error
-    );
-
-    setStatus(
-      `Friendship information unavailable: ${
-        error?.message ||
-        'Please try again.'
-      }`,
-      true
-    );
-
-    setActions();
-  }
+  if(activeMemberId)await loadDirectoryFriendship(activeMemberId);
 }
 
 /* =====================================================
@@ -424,6 +386,8 @@ export async function loadDirectoryFriendship(memberId) {
   );
 
   if (mutualContainer) {
+    mutualPager?.slice([],memberId);
+    if($('mutualCount'))$('mutualCount').textContent='';
     mutualContainer.textContent =
       'Finding your mutual Besties...';
   }
@@ -491,9 +455,12 @@ export function clearDirectoryFriendship() {
 
   if (mutualContainer) {
     mutualContainer.replaceChildren();
+    mutualPager?.slice([], "");
+    if($('mutualCount'))$('mutualCount').textContent='';
   }
 }
 
 /* =====================================================
    END — DIRECTORY FRIENDS™
    ===================================================== */
+

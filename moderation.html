@@ -28,9 +28,13 @@
     .empty{text-align:center;color:var(--muted);padding:20px}.audit-item{padding:12px 0;border-bottom:1px solid #68445e;overflow-wrap:anywhere}
     @media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:15px}.top{align-items:flex-start}}
   </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
 </head>
 <body>
-  <header class="top">
+<tbb-site-nav></tbb-site-nav>
+
+  <header data-tbb-legacy-nav class="top">
     <a class="brand" href="home.html">THE BADDIES <span>BOOKSHELF</span> ♕</a>
     <nav class="nav" aria-label="Navigation"><a href="home.html">Home</a><a href="cover-story.html">Cover Story™</a><a href="member.html">My Vanity™</a></nav>
   </header>
@@ -195,3 +199,4 @@
   </script>
 </body>
 </html>
+

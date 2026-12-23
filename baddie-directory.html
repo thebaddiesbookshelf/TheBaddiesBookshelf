@@ -546,12 +546,18 @@ a{color:inherit;text-decoration:none}
 }
 
 </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
+<link rel="stylesheet" href="css/social-feature.css">
+<script src="js/social-bridge.js"></script>
 </head>
 
-<body>
+<body data-social-feature="baddie-directory">
+<tbb-site-nav></tbb-site-nav>
+
 <main class="shell">
 
-<header class="topbar">
+<header data-tbb-legacy-nav class="topbar">
   <div class="brand">TBB ✦ </div>
   <nav class="nav" aria-label="Member navigation">
     <a class="btn" href="member.html"> 💋 Vanity™</a>
@@ -620,9 +626,32 @@ a{color:inherit;text-decoration:none}
       <button id="closeModal" type="button" aria-label="Close profile">×</button>
     </div>
 
-    <div class="avatar modal-avatar" id="modalAvatar">💗</div>
-    <h2 id="modalName">Baddie</h2>
-    <div class="handle" id="modalHandle"></div>
+    <div class="library-card-identity"><div class="avatar modal-avatar" id="modalAvatar">💗</div><div><h2 id="modalName">Baddie</h2><div class="handle" id="modalHandle"></div></div><a class="btn" id="modalFullProfile" href="baddie-profile.html">Full Profile ↗</a></div>
+ <section class="section" id="directoryFriendSection">
+  <h3>👯🏾‍♀️ The Bestie Connection™</h3>
+
+  <p class="muted" id="directoryFriendStatus"
+     role="status" aria-live="polite">
+    Checking your friendship...
+  </p>
+
+  <div class="modal-actions" id="directoryFriendActions">
+  </div>
+</section><p
+      class="request-status"
+      id="requestStatus"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+    <div class="modal-actions">
+      <button class="btn primary" id="messageMember" type="button">
+        💌 Send Vanity Mail™
+      </button>
+      <button class="btn" id="closeProfile" type="button">
+        Back to Directory
+      </button>
+    </div><nav class="library-card-tabbar" aria-label="Library Card sections"><button type="button" data-card-tab="about" aria-pressed="true">About</button><button type="button" data-card-tab="diary" aria-pressed="false">Diary</button><button type="button" data-card-tab="quotes" aria-pressed="false">Quotes</button><button type="button" data-card-tab="writing" aria-pressed="false">Writing</button><button type="button" data-card-tab="mutual" aria-pressed="false">Mutual Besties</button></nav><div data-card-panel="about" class="card-about-grid">
 
     <div class="section">
       <h3>✦ Meet This Baddie</h3>
@@ -639,7 +668,8 @@ a{color:inherit;text-decoration:none}
       <div id="modalGenres"></div>
     </div>
 
-    <section class="directory-diary-section" aria-label="Public Reading Diary">
+    <div class="section"><h3>Currently reading</h3><p id="modalCurrentRead"></p></div><div class="section"><h3>Favorite books</h3><p id="modalFavoriteBooks"></p></div><div class="section"><h3>Favorite authors</h3><p id="modalFavoriteAuthors"></p></div></div>
+ <section data-card-panel="diary" hidden class="directory-diary-section" aria-label="Public Reading Diary">
       <h3>💌 Between Her Pages™</h3>
       <p class="muted">A peek at the diary entries this Baddie has chosen to share.</p>
       <div id="vanityDiaryEntries" class="vanity-diary-list" aria-live="polite">
@@ -653,7 +683,7 @@ a{color:inherit;text-decoration:none}
      ========================================== -->
 
 <section
-  class="directory-quote-section"
+  data-card-panel="quotes" hidden class="directory-quote-section"
   aria-label="Public Quote Vault"
 >
   <h3>💬 Words Worth Keeping™</h3>
@@ -681,7 +711,7 @@ a{color:inherit;text-decoration:none}
      ========================================== -->
 
 <section
-  class="directory-writing-section"
+  data-card-panel="writing" hidden class="directory-writing-section"
   aria-label="Shared Writing Studio"
 >
   <h3>🖋️ Her Written World™</h3>
@@ -708,20 +738,10 @@ a{color:inherit;text-decoration:none}
      DIRECTORY FRIENDSHIP CONTROLS
      ========================================== -->
 
-<section class="section" id="directoryFriendSection">
-  <h3>👯🏾‍♀️ The Bestie Connection™</h3>
 
-  <p class="muted" id="directoryFriendStatus"
-     role="status" aria-live="polite">
-    Checking your friendship...
-  </p>
 
-  <div class="modal-actions" id="directoryFriendActions">
-  </div>
-</section>
-
-<section class="section" id="directoryMutualSection">
-  <h3>💗 Our Mutual Besties™</h3>
+<section data-card-panel="mutual" hidden class="section" id="directoryMutualSection">
+  <h3>💗 Our Mutual Besties™ <span id="mutualCount"></span></h3>
 
   <p class="muted">
     The Baddies you both call friends!
@@ -737,21 +757,7 @@ a{color:inherit;text-decoration:none}
 <!-- END FRIENDS™ DIRECTORY CONTROLS -->
 
 
-    <p
-      class="request-status"
-      id="requestStatus"
-      role="status"
-      aria-live="polite"
-    ></p>
-
-    <div class="modal-actions">
-      <button class="btn primary" id="messageMember" type="button">
-        💌 Send Vanity Mail™
-      </button>
-      <button class="btn" id="closeProfile" type="button">
-        Back to Directory
-      </button>
-    </div>
+    
   </section>
 </div>
 
@@ -770,6 +776,7 @@ import {
 import {initializeFriendBadge} from "./js/friends-badge.js";
 
 
+import {createSocialPager} from "./js/social-pager.js";
 const $ = id => document.getElementById(id);
 
 const THEMES = {
@@ -806,6 +813,12 @@ let selectedMember = null;
 let lastFocused = null;
 let requestBusy = false;
 let profileGeneration = 0;
+const directoryPager=createSocialPager('memberGrid',renderDirectory,{size:18,label:'Baddie Directory'});
+function showLibraryCardTab(key){
+ document.querySelectorAll('[data-card-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cardTab===key)));
+ document.querySelectorAll('[data-card-panel]').forEach(p=>p.hidden=p.dataset.cardPanel!==key);
+}
+document.querySelectorAll('[data-card-tab]').forEach(b=>b.addEventListener('click',()=>showLibraryCardTab(b.dataset.cardTab)));
 
 function setStatus(text,error=false){
   $("status").textContent = text;
@@ -969,6 +982,7 @@ function renderDirectory(){
   const grid = $("memberGrid");
   grid.replaceChildren();
 
+  const page=directoryPager.slice(visible,query);
   if(!visible.length){
     grid.append(
       el(
@@ -984,7 +998,7 @@ function renderDirectory(){
 
   const fragment = document.createDocumentFragment();
 
-  for(const member of visible){
+  for(const member of page){
     const card = el("article","member-card");
 
     // Keep the Baddie's existing avatar.
@@ -1110,6 +1124,8 @@ async function openProfile(member){
   lastFocused = document.activeElement;
 
   const token = ++profileGeneration;
+  showLibraryCardTab('about');
+  $("modalFullProfile").href="baddie-profile.html?user="+encodeURIComponent(member.user_id);
 
   $("modalName").textContent = displayName(member);
   $("modalHandle").textContent = handle(member);
@@ -1130,6 +1146,12 @@ async function openProfile(member){
     target_user_id: member.user_id
   });
 
+if(token!==profileGeneration)return;
+const favoritesAllowed=favoritesError?{}:favorites?.[0]||{};
+for(const [id,key] of [['modalCurrentRead','current_read'],['modalFavoriteBooks','favorite_books'],['modalFavoriteAuthors','favorite_authors']]){
+ const value=favoritesAllowed[key];
+ $(id).textContent=Array.isArray(value)?value.join(', ')||'Not shared':value||'Not shared';
+}
 if (favoritesError) {
   console.error("Could not load protected favorites:", favoritesError);
 }
@@ -1235,7 +1257,7 @@ async function messageMember(){
 
   if(existing?.status === "accepted" ||
      existing?.status === "pending"){
-    window.location.href = "vanity-mail.html";
+    window.location.href = "vanity-mail.html?conversation="+encodeURIComponent(existing.id);
     return;
   }
 
@@ -1422,3 +1444,4 @@ init();
 <script type="module" src="js/writing-reader-bootstrap.js"></script>
 </body>
 </html>
+

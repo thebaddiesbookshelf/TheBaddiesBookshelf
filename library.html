@@ -6,23 +6,19 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>The Baddies Bookshelf Library</title>
 <link href="/css/styles.css" rel="stylesheet"/>
-<link href="/css/library.css" rel="stylesheet"/>
+<link href="css/book-vault.css" rel="stylesheet"/>
 <link href="favicon.ico" rel="icon" type="image/x-icon"/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-</link><style>
-.library-grid .book-card[hidden]{display:none!important}
-.library-grid .book-card .book-cover img{width:100%;height:100%;object-fit:cover}
-.library-grid .book-card .book-cover{aspect-ratio:2/3;overflow:hidden;background:linear-gradient(145deg,#3b1236,#10030d)}
-.library-grid .book-card .book-series{font-size:.8rem;opacity:.78}
-.library-grid .book-card .book-download-wrapper:not([href]){cursor:default}
-#library-status a{color:#ff69b4;text-decoration:underline}
-#library-pagination button{cursor:pointer}
-</style></head>
+</link><link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
+</head>
 <body>
+<tbb-site-nav></tbb-site-nav>
+
 <canvas id="glitter-trail-canvas"></canvas>
 
-<header class="site-header">
+<header data-tbb-legacy-nav class="site-header">
 <nav class="navbar">
 <div class="nav-left">
 <a class="logo" href="home.html">
@@ -44,119 +40,104 @@
     </a>
 </div> </nav>
 </header>
-<main class="library-page">
-<!-- ======================================================
-         LIBRARY HERO
-    ======================================================= -->
-<section class="library-hero">
-<div aria-hidden="true" class="library-hero-background">
-<div class="library-grid-lines"></div>
-<span class="library-sparkle library-sparkle-one">✦</span>
-<span class="library-sparkle library-sparkle-two">✧</span>
-<span class="library-sparkle library-sparkle-three">✦</span>
-<span class="library-heart library-heart-one">♡</span>
-<span class="library-heart library-heart-two">♡</span>
-</div>
-<div class="library-hero-content">
-<span class="library-eyebrow">
-                The Members-Only Book Vault
-            </span>
-<h1>
-                The Baddies
-                <span>Bookshelf.</span>
-</h1>
-<p>
-                Browse the collection, search by title or author,
-                filter by genre, and discover your next bookish escape.
-            </p>
-<a class="btn btn-primary" href="#library-filters">
-                Browse the Vault
-                <i class="fa-solid fa-arrow-down"></i>
-</a>
-</div>
-</section>
-<!-- ======================================================
-         SEARCH AND GENRE FILTERS
-    ======================================================= -->
-<section class="filter-section" id="library-filters">
-<div class="filter-container">
-<div class="filter-heading">
-<div>
-<span class="filter-eyebrow">
-                        Search the Collection
-                    </span>
-<h2>Find Your Next Read</h2>
-</div>
-<p>
-                    Search by title or author, or select a genre below.
-                </p>
-</div>
-<div class="search-row">
-<div class="search-wrapper">
-<i class="fa-solid fa-magnifying-glass search-icon"></i>
-<input aria-label="Search the library by title or author" autocomplete="off" id="book-search" placeholder="Search by title or author..." type="text"/>
-</div>
-</div>
-<div class="filter-row">
-<span class="filter-title">
-<i class="fa-solid fa-sliders"></i>
-                    Filter by Genre
-                </span>
-<div class="filter-buttons">
-<button class="filter-btn active" data-filter="all" type="button">
-                        All Books
-                    </button>
-<button class="filter-btn" data-filter="romance" type="button">
-                        💖 Romance
-                    </button>
-<button class="filter-btn" data-filter="dark-romance" type="button">
-                        ❤️‍🔥 Dark Romance
-                    </button>
-<button class="filter-btn" data-filter="thriller" type="button">
-                        🔪 Thriller / Mystery
-                    </button>
-<button class="filter-btn" data-filter="fantasy" type="button">
-                        ✨ Fantasy
-                    </button>
-<button class="filter-btn" data-filter="nonfiction" type="button">
-                        📖 Nonfiction
-                    </button>
-<button class="filter-btn" data-filter="erotica" type="button">
-                        🌶️ Erotica
-                    </button>
-<button class="filter-btn" data-filter="urban" type="button">
-                        🤎 Urban
-                    </button>
-<button class="filter-btn" data-filter="ya" type="button">
-                        🎒 YA / Middle Grade
-                    </button>
-<button class="filter-btn" data-filter="18plus" type="button">
-                        🔞 18+
-                    </button>
-<button class="filter-btn" data-filter="historicalfiction" type="button">
-                        📜 Historical Fiction
-                    </button>
-<button class="filter-btn" data-filter="literaryfiction" type="button">
-                        🖋️ Literary Fiction
-                    </button>
-<button class="filter-btn" data-filter="scifi" type="button">
-                        🛸 Sci-Fi
-                    </button>
-<button class="filter-btn" data-filter="horror" type="button">
-                        👻 Horror
-                    </button>
-<button class="filter-btn" data-filter="manga" type="button">
-                        💥 Manga/Graphic Novel
-                    </button>
-</div>
-</div>
-</div>
-</section>
-<!-- 3. Expansive Digital Library Book Grid (15 Placeholders) -->
-<section class="library-grid-section">
-<p id="library-status" role="status" style="text-align:center;padding:20px;color:#ff9ad5">Checking your Baddie membership…</p><div class="library-grid"></div><div hidden="" id="library-pagination" style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:28px 12px"><button class="filter-btn" id="library-prev" type="button">← Previous</button><span aria-live="polite" id="library-page-label"></span><button class="filter-btn" id="library-next" type="button">Next →</button></div>
-</section>
+<main class="vault-page">
+  <section class="vault-hero">
+    <div>
+      <p class="vault-eyebrow">THE BADDIES BOOKSHELF</p>
+      <h1>The Book <span>Vault.</span></h1>
+      <p>Find your next obsession. Read, download or listen to the titles available in your membership.</p>
+    </div>
+    <a class="vault-secondary" href="bookshelf.html">My Bookshelf ↗</a>
+  </section>
+
+  <section class="vault-filters" id="library-filters" aria-label="Book Vault filters">
+    <div class="vault-filter-search">
+      <label for="book-search">Find your next read</label>
+      <div class="vault-search-box"><span aria-hidden="true">⌕</span><input id="book-search" type="search" autocomplete="off" placeholder="Search by title, author or series"></div>
+    </div>
+    <div class="vault-filter-grid">
+      <label>Genre<select id="vault-genre">
+        <option value="all">All genres</option><option value="romance">Romance</option>
+        <option value="dark-romance">Dark Romance</option><option value="thriller">Thriller / Mystery</option>
+        <option value="fantasy">Fantasy</option><option value="nonfiction">Nonfiction</option>
+        <option value="erotica">Erotica</option><option value="urban">Urban</option><option value="ya">YA / Middle Grade</option>
+        <option value="18plus">18+</option><option value="historicalfiction">Historical Fiction</option>
+        <option value="literaryfiction">Literary Fiction</option><option value="scifi">Sci-Fi</option>
+        <option value="horror">Horror</option><option value="manga">Manga / Graphic Novel</option>
+        <option value="cozy">Cozy</option><option value="romantasy">Romantasy</option><option value="classic">Classics</option>
+      </select></label>
+      <label>Trope<select id="vault-trope"><option value="all">All tropes</option></select></label>
+      <label>Format<select id="vault-format">
+        <option value="all">All formats</option><option value="ebook">eBook available</option>
+        <option value="audio">Audiobook available</option><option value="both">Both formats</option>
+      </select></label>
+      <label>Collection<select id="vault-collection">
+        <option value="all">All collections</option><option value="standalones">Standalones</option>
+        <option value="series">Series</option><option value="adult-standalones">18+ Standalones</option>
+        <option value="adult-series">18+ Series</option>
+      </select></label>
+      <label>Sort<select id="vault-sort"><option value="title">Title A–Z</option><option value="title-desc">Title Z–A</option><option value="author">Author A–Z</option></select></label>
+    </div>
+    <div class="vault-filter-foot">
+      <p id="vault-format-note" role="status" hidden></p>
+      <button id="vault-reset" type="button" class="vault-text-button">Clear filters</button>
+    </div>
+  </section>
+
+  <section class="vault-results" aria-label="Book Vault results">
+    <div class="vault-results-head">
+      <div><h2 id="vault-results-title">Explore the collection</h2><p id="library-status" role="status" aria-live="polite">Checking your membership…</p></div>
+      <div class="vault-views" aria-label="Catalog view">
+        <button type="button" data-vault-view="grouped" aria-pressed="true">Series &amp; standalones</button>
+        <button type="button" data-vault-view="titles" aria-pressed="false">All titles</button>
+      </div>
+    </div>
+    <div id="vault-series-header" class="vault-series-header" hidden>
+      <button id="vault-back" type="button" class="vault-secondary">← Back to collections</button>
+      <div><h3 id="vault-series-title"></h3><p id="vault-series-description"></p></div>
+    </div>
+    <div id="vault-grid" class="vault-grid"></div>
+    <div id="library-pagination" class="vault-pagination" hidden>
+      <button class="vault-secondary" id="library-prev" type="button">← Previous</button>
+      <span aria-live="polite" id="library-page-label"></span>
+      <button class="vault-secondary" id="library-next" type="button">Next →</button>
+    </div>
+  </section>
 </main>
+<dialog id="vault-book-details" class="vault-book-details" aria-labelledby="vault-details-title" aria-describedby="vault-details-synopsis">
+  <div class="vault-details-shell">
+    <div class="vault-details-heading"><h2 id="vault-details-title">Book details</h2><button id="vault-details-close" class="vault-secondary" type="button" aria-label="Close book details">✕</button></div>
+    <div class="vault-details-layout">
+      <div id="vault-details-cover"></div>
+      <div class="vault-details-info">
+        <p id="vault-details-author"></p><p id="vault-details-series"></p>
+        <div id="vault-details-tags" class="vault-tags"></div>
+        <div id="vault-details-actions" class="vault-card-actions"></div>
+      </div>
+    </div>
+    <h3>Synopsis</h3><p id="vault-details-synopsis" role="status"></p>
+  </div>
+</dialog>
+<aside id="vault-player" class="vault-player" aria-label="Audiobook player" hidden>
+  <div class="vault-player-inner">
+    <div class="vault-player-head">
+      <div class="vault-player-identity"><img id="player-cover" alt="" hidden><div><p class="vault-player-label">NOW LISTENING</p><strong id="player-title"></strong><p id="player-track-name"></p></div></div>
+      <button id="player-close" type="button" class="vault-secondary" aria-label="Close audiobook player">✕</button>
+    </div>
+    <div class="vault-player-controls">
+      <label>Chapter<select id="player-chapter"></select></label>
+      <label>Speed<select id="player-speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
+      <div class="vault-player-buttons">
+        <button id="player-prev" type="button" class="vault-secondary" aria-label="Previous chapter">|◀</button>
+        <button id="player-back" type="button" class="vault-secondary" aria-label="Back 15 seconds">−15s</button>
+        <button id="player-forward" type="button" class="vault-secondary" aria-label="Forward 15 seconds">+15s</button>
+        <button id="player-next" type="button" class="vault-secondary" aria-label="Next chapter">▶|</button>
+      </div>
+    </div>
+    <audio id="vault-audio" controls preload="metadata" controlslist="nodownload"></audio>
+    <p id="player-status" role="status"></p>
+  </div>
+</aside>
 <footer class="site-footer">
 <div class="footer-tagline">
 <h2>A Community. A Culture. A Movement.</h2>
@@ -279,130 +260,5 @@
 </script>
 
 
-<script type="module">import {db,requireAccess} from './js/auth.js';
-
-const grid = document.querySelector('.library-grid');
-const status = document.getElementById('library-status');
-const search = document.getElementById('book-search');
-const filterButtons = [...document.querySelectorAll('.filter-btn[data-filter]')];
-const pagination = document.getElementById('library-pagination');
-const pageLabel = document.getElementById('library-page-label');
-const prev = document.getElementById('library-prev');
-const next = document.getElementById('library-next');
-const PAGE_SIZE = 48;
-const BUCKET = 'tbb-book-covers';
-let books = [], seriesNames = new Map(), filtered = [], page = 0, genre = 'all';
-const labels = {
- romance:['💖 Romance','romance'], 'dark-romance':['❤️‍🔥 Dark Romance','dark-romance'],
- thriller:['🔪 Thriller / Mystery','thriller'], fantasy:['✨ Fantasy','fantasy'],
- nonfiction:['📖 Nonfiction','nonfiction'], erotica:['🌶️ Erotica','erotica'],
- urban:['🤎 Urban','urban'], ya:['🎒 YA / Middle Grade','ya'],
- historicalfiction:['📜 Historical Fiction','historicalfiction'],
- literaryfiction:['🖋️ Literary Fiction','literaryfiction'],
- scifi:['🛸 Sci-Fi','scifi'], horror:['👻 Horror','horror'], manga:['💥 Manga / Graphic Novel','manga']
-};
-function normalize(v){return String(v??'').toLowerCase().trim().replace(/[^a-z0-9]+/g,' ')}
-function category(book){
- const tag=normalize(book.main_tag);
- if (/dark romance/.test(tag))return 'dark-romance';
- if (/erotica|smut/.test(tag))return 'erotica';
- if (/thriller|mystery|suspense|crime/.test(tag))return 'thriller';
- if (/historical fiction/.test(tag))return 'historicalfiction';
- if (/literary fiction/.test(tag))return 'literaryfiction';
- if (/non fiction|nonfiction|memoir|biography|self help/.test(tag))return 'nonfiction';
- if (/science fiction|sci fi|scifi|dystopi/.test(tag))return 'scifi';
- if (/graphic novel|manga|comic/.test(tag))return 'manga';
- if (/young adult|middle grade|\bya\b/.test(tag))return 'ya';
- if (/horror/.test(tag))return 'horror';
- if (/fantasy|paranormal|magic/.test(tag))return 'fantasy';
- if (/urban/.test(tag))return 'urban';
- if (/romance/.test(tag))return 'romance';
- return '';
-}
-function isAdult(book){return String(book.collection).startsWith('adult-')}
-function cover(book){
- if(book.cover_storage_path){
-   const {data}=db.storage.from(BUCKET).getPublicUrl(book.cover_storage_path);
-   return data?.publicUrl||'';
- }
- const url=String(book.cover_url||'').trim();
- if(url && /^https:\/\//i.test(url))return url;
- return '';
-}
-const fallback='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450"><rect width="300" height="450" fill="#180b1d"/><text x="150" y="200" text-anchor="middle" fill="#ff69b4" font-size="64">♥</text><text x="150" y="260" text-anchor="middle" fill="#ffe2f4" font-family="sans-serif" font-size="19">Cover coming soon</text></svg>');
-function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
-function makeCard(book){
- const card=node('article','book-card');
- const link=node('a','book-download-wrapper');
- const url=String(book.download_url||'').trim();
- if(/^https:\/\//i.test(url)){
-   link.href=url;link.target='_blank';link.rel='noopener noreferrer';
-   link.setAttribute('aria-label','Open book link for '+book.title);
- }else{
-   link.removeAttribute('href');
- }
- const coverBox=node('div','book-cover');
- const img=document.createElement('img');img.src=cover(book)||fallback;
- img.alt='Cover for '+book.title;img.loading='lazy';img.decoding='async';
- img.onerror=()=>{img.onerror=null;img.src=fallback};coverBox.append(img);
- const info=node('div','book-info');info.append(node('h3','',book.title),node('p','book-author',book.author));
- if(book.series_id && seriesNames.has(String(book.series_id))){
-   info.append(node('p','book-series',seriesNames.get(String(book.series_id))+(book.book_number?' • Book '+book.book_number:'')));
- }
- const badges=node('div','book-badges');const key=category(book);
- if(key){badges.append(node('span','badge badge-'+key,labels[key][0]));}
- if(isAdult(book)){badges.append(node('span','badge badge-18plus','🔞 18+'));}
- info.append(badges);link.append(coverBox,info);card.append(link);return card;
-}
-function render(){
- const term=normalize(search.value);
- filtered=books.filter(book=>{
-   const adult=isAdult(book), key=category(book);
-   const genreOK=genre==='all'||(genre==='18plus'?adult:key===genre);
-   const series=seriesNames.get(String(book.series_id))||'';
-   return genreOK && (!term || normalize([book.title,book.author,series].join(' ')).includes(term));
- });
- const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
- page=Math.min(page,pages-1);
- const start=page*PAGE_SIZE;
- grid.replaceChildren(...filtered.slice(start,start+PAGE_SIZE).map(makeCard));
- status.textContent=filtered.length?`${filtered.length.toLocaleString()} books found`:'No books match your search just yet, baddie!';
- pageLabel.textContent=`Page ${page+1} of ${pages}`;
- prev.disabled=page===0;next.disabled=page>=pages-1;
- pagination.hidden=filtered.length<=PAGE_SIZE;
-}
-async function fetchAll(table,columns){
- const rows=[];
- for(let offset=0;;offset+=500){
-   const {data,error}=await db.from(table).select(columns).order('id',{ascending:true}).range(offset,offset+499);
-   if(error)throw error;
-   rows.push(...(data||[]));if(!data||data.length<500)break;
- }
- return rows;
-}
-filterButtons.forEach(button=>button.addEventListener('click',()=>{
- genre=button.dataset.filter;page=0;
- filterButtons.forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});
- render();
-}));
-search.addEventListener('input',()=>{page=0;render()});
-prev.addEventListener('click',()=>{if(page>0){page--;render();document.getElementById('library-filters').scrollIntoView({behavior:'smooth'})}});
-next.addEventListener('click',()=>{page++;render();document.getElementById('library-filters').scrollIntoView({behavior:'smooth'})});
-const initialGenre=new URLSearchParams(location.search).get('genre');
-if(initialGenre && filterButtons.some(b=>b.dataset.filter===initialGenre)){
- genre=initialGenre;filterButtons.forEach(b=>{const active=b.dataset.filter===genre;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
-}
-try{
- const access=await requireAccess(false);
- if(!access){status.textContent='Sign in with an approved membership to browse the vault.';}
- else{
-   status.textContent='Loading your bookshelf…';
-   const [catalog,series]=await Promise.all([
-     fetchAll('tbb_books','id,title,author,collection,main_tag,series_id,book_number,download_url,cover_url,cover_storage_path'),
-     fetchAll('tbb_book_series','id,name')
-   ]);
-   books=catalog;seriesNames=new Map(series.map(s=>[String(s.id),s.name]));render();
- }
-}catch(err){status.textContent='Could not load the library: '+err.message;}
-</script></body>
+<script type="module" src="js/book-vault.js"></script></body>
 </html>

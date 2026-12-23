@@ -80,9 +80,13 @@
     .empty {text-align:center;padding:35px;color:#e7c9e0}
     @media(max-width:650px) {.panel {padding:15px}.topbar {justify-content:center}}
   </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
 </head>
 <body>
-  <header class="topbar">
+<tbb-site-nav></tbb-site-nav>
+
+  <header data-tbb-legacy-nav class="topbar">
     <a class="brand" href="home.html">THE BADDIES <span>BOOKSHELF</span> ♕</a>
     <nav class="nav">
       <a href="cover-story.html">Cover Story™</a>
@@ -120,12 +124,7 @@
   </main>
 
   <script type="module">
-    import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-    const db = createClient(
-      'https://rmfmdetdykwfxxfzamhj.supabase.co',
-      'sb_publishable_6UBKZvkvkyPNACqDDNRjNQ_wlgy-Jr2'
-    );
+    import { db } from './js/auth.js';
 
     const $ = id => document.getElementById(id);
     let user = null;
@@ -359,3 +358,4 @@
   <script src="js/back-to-top.js" defer></script>
 </body>
 </html>
+

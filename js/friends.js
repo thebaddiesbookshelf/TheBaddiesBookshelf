@@ -262,20 +262,17 @@ export async function getFriendshipStatus(otherUserId) {
 export async function getFriendNotifications() {
   const user = await getCurrentBestie();
 
-  const { data, error } = await db
-    .from('tbb_friend_notifications')
-    .select(
-      'id, actor_id, request_id, notification_type, is_read, created_at'
-    )
-    .eq('recipient_id', user.id)
-    .order('created_at', { ascending: false })
-    .limit(50);
-
-  if (error) {
-    throw new Error(error.message);
+  const notifications=[];
+  for(let offset=0;;offset+=200){
+    const {data,error}=await db.from('tbb_friend_notifications')
+      .select('id, actor_id, request_id, notification_type, is_read, created_at')
+      .eq('recipient_id',user.id).order('created_at',{ascending:false}).order('id')
+      .range(offset,offset+199);
+    if(error)throw new Error(error.message);
+    notifications.push(...(data||[]));
+    if((data||[]).length<200)break;
   }
-
-  return data || [];
+  return notifications;
 }
 
 export async function markFriendNotificationRead(
@@ -323,3 +320,4 @@ export async function getFriendshipSummary() {
     ).length
   };
 }
+

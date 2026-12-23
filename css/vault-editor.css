@@ -1,0 +1,32 @@
+/* Doll Headquarters • Book Entry and Tag Studio */
+.vault-admin-toolbar,.vault-tag-row-actions,.vault-admin-search {display:flex;align-items:end;gap:8px;flex-wrap:wrap;}
+.vault-admin-toolbar{margin:12px 0;align-items:center;}
+.vault-admin-toolbar button,.vault-admin-search button,.vault-tag-row-actions button{margin:0}
+.vault-admin-search label{flex:1 1 180px;min-width:0;font-weight:650;font-size:13px}
+.vault-admin-search input{margin-bottom:0!important}
+.vault-admin-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;max-height:320px;overflow:auto}
+.vault-admin-results button{display:flex;flex-direction:column;gap:4px;text-align:left;margin:0;background:#2a192e;white-space:normal;overflow-wrap:anywhere}
+.vault-admin-results small{color:#e0c1d4}
+#bookEntryCore{border:0;padding:0;margin:0;min-width:0}
+#bookEntryCore:disabled{opacity:.82}
+.vault-admin-wide{grid-column:1/-1}
+.vault-admin-tags{display:flex;flex-wrap:wrap;align-items:start;gap:7px;max-height:200px;overflow:auto;padding:7px 0;margin-bottom:12px}
+.vault-tag-assignment{display:inline-flex!important;align-items:center;gap:5px;border:1px solid #6f4565;border-radius:8px;padding:5px 8px;background:#28172d}
+#bookEntryForm .vault-tag-assignment input,.vault-inline-check input{display:inline-block!important;width:auto!important;margin:0!important;accent-color:#f16cb0}
+.vault-custom-tag{display:inline-flex;gap:4px;align-items:center;border:1px solid;border-radius:999px;padding:5px 10px;font-weight:750;font-size:12px;line-height:1.35;overflow-wrap:anywhere;max-width:100%}
+.vault-tag-studio-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;}
+.vault-tag-studio-layout .hq-form{margin:0;min-width:0}
+.vault-tag-colors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#vaultTagForm input[type=color]{height:44px;cursor:pointer;padding:3px}
+.vault-inline-check{display:flex;align-items:center;gap:7px;margin:8px 0;}
+.vault-tag-preview-wrap{display:flex;align-items:center;gap:10px;padding:12px;background:#291b32;border-radius:8px;margin:12px 0}
+.vault-tag-list{display:grid;gap:8px;margin-top:14px;max-height:540px;overflow:auto}
+.vault-tag-list-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:1px solid #6b4262;border-radius:10px;}
+.vault-tag-list-row p{margin:5px 0 0;}
+.vault-tag-list-row>div:first-child{min-width:0;overflow-wrap:anywhere}
+@media(max-width:850px){.vault-tag-studio-layout{grid-template-columns:1fr}}
+@media(max-width:480px){.vault-tag-list-row{align-items:start;flex-direction:column}.vault-admin-results{grid-template-columns:1fr}}
+
+.vault-tag-row-actions .vault-tag-delete{border-color:#bc526f;color:#ffacc0;background:transparent;}
+
+.vault-tag-group-heading{flex-basis:100%;width:100%;grid-column:1/-1;margin:6px 0 0;color:inherit;font-size:13px;}

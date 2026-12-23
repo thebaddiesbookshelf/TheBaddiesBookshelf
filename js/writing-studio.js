@@ -1,3 +1,4 @@
+import {createCollectionPager} from './bookshelf-pager.js';
 
 /* ==========================================
    TBB 2.0 — THE BADDIE WRITING STUDIO™
@@ -310,6 +311,7 @@ function createTextElement(tag, className, text) {
   return element;
 }
 
+const workspacePager=createCollectionPager("writingStudioEntries",renderWritingPieces,{size:9,label:"Writing pieces"});
 function renderWritingPieces() {
   const container = $("writingStudioEntries");
 
@@ -348,6 +350,7 @@ function renderWritingPieces() {
     );
   });
 
+  const visible=workspacePager.slice(filtered,JSON.stringify([search,category,visibility]));
   if (!filtered.length) {
     const message = createTextElement(
       "p",
@@ -361,7 +364,7 @@ function renderWritingPieces() {
     return;
   }
 
-  for (const piece of filtered) {
+  for (const piece of visible) {
     const card = document.createElement("article");
     card.className = "writing-piece-card";
 
@@ -1065,3 +1068,4 @@ async function initializeWritingStudio() {
 }
 
 void initializeWritingStudio();
+

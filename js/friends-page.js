@@ -25,12 +25,36 @@ import {
   markFriendNotificationRead
 } from './friends.js';
 
+import {createSocialPager} from './social-pager.js';
 const $ = id => document.getElementById(id);
 
 let currentUser = null;
 let summary = null;
 let profiles = new Map();
 let busy = false;
+const pagers={
+ besties:createSocialPager('friendsList',renderFriends,{size:12,label:'Besties'}),
+ incoming:createSocialPager('incomingList',renderIncoming,{size:8,label:'Incoming requests'}),
+ outgoing:createSocialPager('outgoingList',renderOutgoing,{size:8,label:'Sent requests'}),
+ notifications:createSocialPager('notificationList',renderNotifications,{size:10,label:'Notifications'})
+};
+const params=new URLSearchParams(location.search);
+const view=params.get('view')||(['#incoming','#outgoing'].includes(location.hash)?'requests':location.hash==='#notifications'?'notifications':'besties');
+function showPanel(id){
+ document.querySelectorAll('[data-circle-panel]').forEach(panel=>panel.hidden=panel.id!==id);
+ $('friendRequestTabs').hidden=!['incoming','outgoing'].includes(id);
+ document.querySelectorAll('[data-request]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.request===id)));
+}
+showPanel(view==='requests'?(params.get('request')==='outgoing'||location.hash==='#outgoing'?'outgoing':'incoming'):view==='notifications'?'notifications':'besties');
+document.querySelectorAll('[data-request]').forEach(b=>b.addEventListener('click',()=>showPanel(b.dataset.request)));
+$('friendsRefresh').addEventListener('click',()=>refreshPage().catch(e=>showMessage(e.message,true)));
+$('friendNotificationFilter').addEventListener('change',()=>{if(summary)renderNotifications();});
+$('markAllFriendRead').addEventListener('click',async()=>{
+ if(busy||!summary)return;busy=true;$('markAllFriendRead').disabled=true;
+ try{for(const n of summary.notifications.filter(n=>!n.is_read))await markFriendNotificationRead(n.id);showMessage('All friendship updates marked read.');}
+ catch(e){showMessage(e.message,true);}
+ finally{try{await refreshPage();}catch(e){showMessage(e.message,true);}busy=false;$('markAllFriendRead').disabled=!summary?.unreadCount;}
+});
 
 /* ==========================================
    MESSAGES
@@ -77,10 +101,11 @@ async function loadProfiles(ids) {
 
   if (!uniqueIds.length) return;
 
+  for(let offset=0;offset<uniqueIds.length;offset+=100){
   const { data, error } = await db
     .from('tbb_profiles')
     .select('user_id,display_name,username')
-    .in('user_id', uniqueIds);
+    .in('user_id', uniqueIds.slice(offset,offset+100));
 
   if (error) {
     console.warn(
@@ -92,6 +117,7 @@ async function loadProfiles(ids) {
 
   for (const profile of data || []) {
     profiles.set(profile.user_id, profile);
+  }
   }
 }
 
@@ -144,6 +170,7 @@ function createButton(label, className, action) {
     } finally {
       busy = false;
       button.disabled = false;
+      $('markAllFriendRead').disabled=!summary?.unreadCount;
     }
   });
 
@@ -200,6 +227,9 @@ function createFriendCard(userId, type, record) {
       : 'TBB Member'
   );
 
+  const profileLink=createElement('a','friend-profile-link',profile.display_name||'TBB Baddie');
+  profileLink.href='baddie-profile.html?user='+encodeURIComponent(userId);
+  name.replaceChildren(profileLink);
   identity.append(name, handle);
   top.append(avatar, identity);
   card.append(top);
@@ -327,6 +357,7 @@ function renderFriends() {
     return searchText.includes(query);
   });
 
+  const page=pagers.besties.slice(filtered,query);
   if (!filtered.length) {
     container.append(
       createEmpty(
@@ -338,7 +369,7 @@ function renderFriends() {
     return;
   }
 
-  for (const friend of filtered) {
+  for (const friend of page) {
     container.append(
       createFriendCard(
         friend.userId,
@@ -360,6 +391,7 @@ function renderIncoming() {
   $('incomingBadge').textContent =
     `${summary.receivedCount} Pending`;
 
+  const page=pagers.incoming.slice(summary.received);
   if (!summary.received.length) {
     container.append(
       createEmpty(
@@ -369,7 +401,7 @@ function renderIncoming() {
     return;
   }
 
-  for (const request of summary.received) {
+  for (const request of page) {
     container.append(
       createFriendCard(
         request.sender_id,
@@ -391,6 +423,7 @@ function renderOutgoing() {
   $('outgoingBadge').textContent =
     `${summary.sentCount} Pending`;
 
+  const page=pagers.outgoing.slice(summary.sent);
   if (!summary.sent.length) {
     container.append(
       createEmpty(
@@ -400,7 +433,7 @@ function renderOutgoing() {
     return;
   }
 
-  for (const request of summary.sent) {
+  for (const request of page) {
     container.append(
       createFriendCard(
         request.receiver_id,
@@ -422,7 +455,11 @@ function renderNotifications() {
   $('notificationBadge').textContent =
     `${summary.unreadCount} Unread`;
 
-  if (!summary.notifications.length) {
+  const filter=$('friendNotificationFilter').value;
+  const filtered=summary.notifications.filter(n=>filter!=='unread'||!n.is_read);
+  const page=pagers.notifications.slice(filtered,filter);
+  $('markAllFriendRead').disabled=!summary.unreadCount||busy;
+  if (!filtered.length) {
     container.append(
       createEmpty(
         'No friendship notifications yet. The bestie tea will appear here! 💌'
@@ -431,7 +468,7 @@ function renderNotifications() {
     return;
   }
 
-  for (const notification of summary.notifications) {
+  for (const notification of page) {
     const actor = getProfile(
       notification.actor_id
     );
@@ -493,7 +530,7 @@ function renderNotifications() {
         'View Requests'
       );
 
-      link.href = '#incoming';
+      link.href = 'inner-circle.html#requests';
       item.append(link);
     }
 
@@ -558,6 +595,7 @@ async function refreshPage() {
   renderIncoming();
   renderOutgoing();
   renderNotifications();
+  if(parent!==window&&document.documentElement.hasAttribute('data-tbb-social-frame'))parent.postMessage({type:'tbb-social-refresh-badges'},location.origin);
 }
 
 /* ==========================================
@@ -604,3 +642,4 @@ $('friendsSearch').addEventListener(
 );
 
 init();
+

@@ -12,13 +12,17 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico"> 
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
 </head>
 
 <body>
+<tbb-site-nav></tbb-site-nav>
+
   <!-- Full-viewport particle canvas for the glitter trail -->
 <canvas id="glitter-trail-canvas"></canvas>
 
-    <header class="site-header">
+    <header data-tbb-legacy-nav class="site-header">
         <nav class="navbar">
             <div class="nav-left">
                 <a href="home.html" class="logo">

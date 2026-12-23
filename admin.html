@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Baddie Admin HQ</title>
+  <title>Doll Headquarters | TBB</title>
   <link rel="stylesheet" href="css/auth.css">
   <style>
     :root {
@@ -570,16 +570,23 @@
 }
 
   </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
+<link rel="stylesheet" href="css/workspaces.css">
+<link rel="stylesheet" href="css/audiobook-studio.css">
+<link rel="stylesheet" href="css/vault-editor.css">
 </head>
 
-<body>
+<body data-tbb-workspace="admin">
+<tbb-site-nav></tbb-site-nav>
+
   <main class="admin-shell">
     <header class="admin-card">
-      <h1>👑 Baddie Admin HQ</h1>
+      <h1>👑 Doll Headquarters</h1>
       <p>Black velvet. Hot pink. All the books. Your Baddie command center.</p>
       <p id="message" role="status"></p>
       <button id="logout">Sign Out</button>
-      <nav class="hq-nav" aria-label="Admin HQ sections">
+      <nav class="hq-nav" aria-label="Doll Headquarters sections">
         <a href="member.html">💋 My Vanity™</a>
         <a href="pink-press-studio.html">📰 Pink Press Studio™</a>
         <a href="brl-admin.html">🐾 Fred's Mission Control™</a>
@@ -682,7 +689,7 @@
       <div id="hqModLog" class="table-wrap"></div>
     </section>
 
-    <section class="admin-card">
+    <section class="admin-card" id="libraryManagement">
       <h2>📚 Library Management</h2>
       <p>Manage the Supabase book catalog.</p>
 
@@ -701,6 +708,7 @@
         </div>
       </div>
 
+      <div class="hq-actions"><a href="#bookEditor">＋ Add or edit a book</a><a href="#tagStudio">Manage catalog tags</a></div>
       <button id="refreshCatalog">Refresh Catalog Stats</button>
     </section>
 
@@ -709,6 +717,7 @@
       <h2>💋 The Cover Closet™</h2>
       <p>Find a book, preview its artwork, then paste a direct image link or upload a cover. Changes save to your
         existing Supabase book catalog.</p>
+      <div class="hq-actions"><button id="coverAddBook" type="button">＋ Add New Book</button></div>
       <div class="stats">
         <div class="stat"><strong id="coversAssigned">—</strong>Books with Covers</div>
         <div class="stat"><strong id="coversMissing">—</strong>Missing Covers</div>
@@ -737,6 +746,7 @@
           class="muted"></span><button id="coverNext" disabled>Next →</button></div>
       <section id="coverEditor" class="closet-editor" hidden>
         <h3 id="coverSelectedTitle">Selected Book</h3>
+        <button id="coverEditDetails" type="button">Edit synopsis &amp; tags</button>
         <p id="coverSelectedMeta" class="muted"></p>
         <div class="closet-editor-grid">
           <div><img id="coverCurrentPreview" class="closet-cover" alt="Current book cover">
@@ -766,7 +776,104 @@
       </section>
     </section>
 
-    <section class="admin-card">
+    <section class="admin-card" id="audiobookStudio">
+      <h2>🎧 Audiobook Studio</h2>
+      <p>Attach authorized audiobook files or ordered chapters to a title in the TBB catalog. Its eBook link and cover stay unchanged.</p>
+      <div class="hq-actions"><button id="audioAddBook" type="button">＋ Add New Book</button></div>
+      <p class="hq-small" id="audioStudioStatus" role="status">Checking audiobook setup…</p>
+      <button id="audioStudioReload" type="button">Check setup / refresh</button>
+      <div id="audioStudioTools" hidden>
+        <div class="audio-studio-search">
+          <label>Title or author<input id="audioBookSearch" type="search" placeholder="Search existing titles…" autocomplete="off"></label>
+          <label>Collection<select id="audioBookCollection"><option value="all">All collections</option><option value="standalones">Standalones</option><option value="series">Series</option><option value="adult-standalones">18+ Standalones</option><option value="adult-series">18+ Series</option></select></label>
+          <button id="audioBookFind" type="button">Find books</button>
+        </div>
+        <p id="audioBookResultsStatus" class="hq-small" role="status"></p>
+        <div id="audioBookResults" class="audio-studio-results"></div>
+        <div class="closet-pager"><button id="audioBookPrev" type="button" disabled>← Previous</button><span id="audioBookPage" class="hq-small"></span><button id="audioBookNext" type="button" disabled>Next →</button></div>
+        <section class="hq-form audio-track-editor" id="audioBookEditor" hidden>
+          <h3 id="audioSelectedTitle">Selected title</h3>
+          <p id="audioSelectedMeta" class="hq-small"></p>
+          <div class="hq-actions"><button id="audioEditDetails" type="button">Edit synopsis &amp; tags</button><button id="audioCloseEditor" type="button">Close title</button></div>
+          <h3>Existing chapters</h3>
+          <p class="hq-small">Edit a chapter's label or order. Each number must be unique for this title.</p>
+          <div id="audioTrackRows" class="audio-track-rows"></div>
+          <form id="audioUploadForm">
+            <h3>Add audiobook files</h3>
+            <label for="audioFiles">Choose one file or multiple chapters</label>
+            <input id="audioFiles" type="file" multiple accept=".mp3,.m4a,.m4b,.aac,.ogg,.oga,.wav,.flac,audio/*" required>
+            <p class="hq-small">Files are added in filename order, after any existing chapters. Rename or reorder them afterward. MP3 is the most broadly compatible. Up to 500 MB per file, subject to your Supabase project limit. Only upload audio you have permission to distribute.</p>
+            <div id="audioFileQueue" class="audio-file-queue"></div>
+            <progress id="audioUploadProgress" max="100" value="0" hidden></progress>
+            <button id="audioUploadButton" type="submit" disabled>Upload audiobook files</button>
+          </form>
+          <p id="audioTrackStatus" class="hq-small" role="status"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="admin-card" id="bookEditor">
+      <h2>📖 Book Entry Studio</h2>
+      <p>Add an individual title without importing a spreadsheet, or edit the synopsis and catalog tags of an existing title.</p>
+      <div class="vault-admin-toolbar"><button type="button" id="bookEntryNew">＋ New book</button><button type="button" id="bookEntryFindExisting">Find existing book</button><a href="#tagStudio">Manage tags ↗</a></div>
+      <div id="bookEntrySearchPanel" class="hq-form" hidden>
+        <div class="vault-admin-search"><label>Find by title or author<input id="bookEntrySearch" type="search" placeholder="Search book catalog" autocomplete="off"></label><button id="bookEntrySearchButton" type="button">Search</button></div>
+        <p class="hq-small" id="bookEntrySearchStatus" role="status"></p><div id="bookEntrySearchResults" class="vault-admin-results"></div>
+      </div>
+      <form id="bookEntryForm" class="hq-form">
+        <h3 id="bookEntryMode">New title</h3>
+        <fieldset id="bookEntryCore">
+          <div class="hq-form-grid">
+            <label>Title<input name="title" required maxlength="300"></label>
+            <label>Author<input name="author" required maxlength="200"></label>
+            <label>Collection<select name="collection" id="bookEntryCollection">
+              <option value="standalones">Standalones</option><option value="series">Series</option><option value="adult-standalones">18+ Standalones</option><option value="adult-series">18+ Series</option>
+            </select></label>
+            <label id="bookEntrySeriesWrap" hidden>Series name<input name="series_name" list="bookEntrySeries" maxlength="250"><datalist id="bookEntrySeries"></datalist></label>
+            <label id="bookEntryNumberWrap" hidden>Book number<input name="book_number" type="number" step="any" min="0" placeholder="1"></label>
+            <label class="vault-admin-wide">eBook link (optional)<input name="download_url" type="url" placeholder="https://…"><span class="hq-small">Leave blank for an audiobook-only title.</span></label>
+          </div>
+        </fieldset>
+        <label for="bookEntrySynopsis">Synopsis</label>
+        <textarea id="bookEntrySynopsis" name="synopsis" rows="6" maxlength="5000" placeholder="A short description of this book…"></textarea>
+        <h3>Genres &amp; tropes</h3><p class="hq-small">Choose genres and tropes from Tag Studio. Set the 18+ collection separately for restricted books.</p>
+        <label class="vault-admin-tag-search">Find tags<input id="bookEntryTagSearch" type="search" placeholder="Search tags"></label>
+        <div id="bookEntryTags" class="vault-admin-tags"><p class="hq-small">Loading tags…</p></div>
+        <div class="hq-actions"><button type="submit" id="bookEntrySave">Save book</button><button type="button" id="bookEntryOpenCover" hidden>Open Cover Closet</button><button type="button" id="bookEntryOpenAudio" hidden>Open Audiobook Studio</button></div>
+        <p id="bookEntryStatus" role="status" class="hq-small"></p>
+      </form>
+    </section>
+    <section class="admin-card" id="tagStudio">
+      <h2>🏷️ Tag Studio</h2>
+      <p>Manage genres and tropes in one place. Each type appears in its own Book Vault filter. Add, rename, recolor, archive, or delete tags.</p>
+      <div class="vault-tag-studio-layout">
+        <form id="vaultTagForm" class="hq-form">
+          <h3 id="vaultTagMode">Create a new tag</h3>
+          <label>Tag type<select name="tag_kind" required><option value="genre">Genre</option><option value="trope">Trope</option></select></label>
+          <label>Name<input name="name" required maxlength="60" placeholder="Fantasy, Enemies to Lovers…"></label>
+          <label>Emoji (optional)<input name="emoji" maxlength="24" placeholder="✨"></label>
+          <div class="vault-tag-colors">
+            <label>Tag color<input name="background_start" type="color" value="#65365e"></label>
+            <label>Text color<input name="text_color" type="color" value="#fff3fa"></label>
+          </div>
+          <label class="vault-inline-check"><input name="gradient" type="checkbox"> Use a two-color gradient</label>
+          <label id="vaultTagGradientEnd" hidden>Second color<input name="background_end" type="color" value="#a83e7d"></label>
+          <label class="vault-inline-check"><input name="adult_only" type="checkbox"> Verified adults only</label>
+          <div class="vault-tag-preview-wrap"><span class="hq-small">Preview</span><span id="vaultTagPreview" class="vault-custom-tag"></span></div>
+          <p id="vaultTagContrast" class="hq-small" role="status"></p>
+          <div class="hq-actions"><button type="submit" id="vaultTagSave">Save tag</button><button type="button" id="vaultTagNew">Clear / new tag</button></div>
+          <p id="vaultTagStatus" class="hq-small" role="status"></p>
+        </form>
+        <section class="hq-form">
+          <h3>Existing tags</h3>
+          <label>Tag type<select id="vaultTagKindFilter"><option value="all">All genres &amp; tropes</option><option value="genre">Genres</option><option value="trope">Tropes</option></select></label>
+          <div class="vault-admin-search"><label>Find existing tags<input id="vaultTagListSearch" type="search" placeholder="Search names"></label><button type="button" id="vaultTagRefresh">Refresh</button></div>
+          <div id="vaultTagList" class="vault-tag-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="admin-card" id="csvImportStudio">
       <h2>💋 CSV Import Studio</h2>
       <p>
         Import books from your four original CSV collections.
@@ -953,12 +1060,7 @@
 
     </div>
 
-    <p class="hq-small">
-      The builders will become available when
-      the editor is connected.
-    </p>
-
-  </div>
+    <p class="hq-small">Open a builder to manage its existing challenges and templates.</p>
 
   <h3>👑 Your Challenge Collection</h3>
 
@@ -980,7 +1082,6 @@
     <button
       type="button"
       id="challengeRefresh"
-      disabled
     >
       ↻ Refresh Challenges
     </button>
@@ -992,7 +1093,7 @@
     class="hq-small"
     role="status"
   >
-    Challenge editor setup in progress.
+    Open this section to load the challenge collection.
   </p>
 
   <div
@@ -1121,8 +1222,22 @@
 </section>
 
     
+    <section class="admin-card" id="homepageStudio">
+      <h2>✦ Homepage Studio</h2>
+      <p>Update the homepage welcome and monthly theme without editing HTML. These fields are public text.</p>
+      <form id="homepageContentForm" class="hq-form">
+        <label>Welcome description<textarea name="hero_description" maxlength="200" rows="3" placeholder="Leave blank to use the original homepage text"></textarea></label>
+        <label>Current month<input name="theme_month" maxlength="30" placeholder="January"></label>
+        <label>Theme title<input name="theme_title" maxlength="80" placeholder="Once Upon a Time"></label>
+        <label>Theme description<textarea name="theme_description" maxlength="800" rows="5"></textarea></label>
+        <p class="hq-small">Blank fields use the original HTML text. Changes publish to the homepage when saved.</p>
+        <div class="hq-actions"><button id="saveHomepageContent" type="submit" disabled>Save homepage changes</button><button id="refreshHomepageContent" type="button">Reload saved content</button></div>
+        <p id="homepageContentStatus" class="hq-small" role="status"></p>
+      </form>
+    </section>
+
     <section class="admin-card" id="headquarters">
-      <h2>⚙️ The Headquarters™</h2>
+      <h2>⚙️ Doll HQ Shortcuts</h2>
       <p>Your shortcuts to the Baddie universe, both as an admin and as a reader. 💗</p>
 
       <div class="hq-actions">
@@ -1150,6 +1265,10 @@
       $,
       message
     } from './js/auth.js';
+    import { mountAdminWorkspace, revealEditor } from './js/workspaces.js';
+    import { mountHomepageEditor } from './js/homepage-content.js';
+    import { mountAudiobookStudio } from './js/audiobook-studio.js';
+    import { mountBookEntry, mountTagStudio } from './js/vault-editor.js';
 
     let adminUser = null;
     let previewBooks = [];
@@ -1995,6 +2114,7 @@ for (const [label, status] of [
       $(id).textContent = text;
       $(id).className = isError ? 'error' : 'hq-small';
     }
+    const studioSetStatus = hqSetStatus;
     async function hqCount(table, apply = query => query) {
       const { count, error } = await apply(db.from(table).select('*', { count: 'exact', head: true }));
       if (error) throw error;
@@ -2595,6 +2715,7 @@ async function hqLoadEmojis() {
             }
 
             $('activitySave').textContent = '💗 Update Activity';
+            revealEditor('activityForm');
             $('activityForm').scrollIntoView({
               behavior: 'smooth',
               block: 'start'
@@ -2778,6 +2899,7 @@ async function hqLoadEmojis() {
             $('postAnnouncementStatus').value = item.status;
             $('postAnnouncementPinned').value = String(item.is_pinned);
             $('postAnnouncementSave').textContent = '💗 Update Announcement';
+            revealEditor('postAnnouncementForm');
             $('postAnnouncementForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
           };
           buttons.append(edit);
@@ -2950,25 +3072,121 @@ async function hqLoadEmojis() {
     $('collection').addEventListener('change', clearPreview);
 
 
+    // Load the selected workspace, not every large catalog/form at startup.
+    let homepageEditor, audiobookEditor, bookEntryEditor, tagStudioEditor;
+    async function loadChallengeCollection() {
+      const list = $('challengeCollection');
+      hqSetStatus('challengeStudioStatus','Loading challenges…');
+      $('challengeRefresh').disabled = true;
+      $('challengeListFilter').disabled = true;
+      try {
+        const filter = $('challengeListFilter').value;
+        let query = db.from('tbb_challenges').select('id,title,challenge_type,status,is_template,created_at');
+        if (filter === 'templates') query = query.eq('is_template',true);
+        else if (filter !== 'all') query = query.eq('status',filter).eq('is_template',false);
+        const results = await Promise.allSettled([
+          hqCount('tbb_challenges', q=>q.eq('status','draft').eq('is_template',false)),
+          hqCount('tbb_challenges', q=>q.eq('status','published').eq('is_template',false)),
+          hqCount('tbb_challenges', q=>q.eq('is_template',true)),
+          query.order('created_at',{ascending:false}).limit(100)
+        ]);
+        ['challengeDraftCount','challengePublishedCount','challengeTemplateCount'].forEach((id,i)=>{
+          $(id).textContent = results[i].status === 'fulfilled' ? results[i].value.toLocaleString() : '—';
+        });
+        const result = results[3];
+        if(result.status==='rejected') throw result.reason;
+        if(result.value.error) throw result.value.error;
+        const rows = result.value.data || [];
+        list.replaceChildren();
+        for (const row of rows) {
+          const card = hqElement('article',undefined,'item');
+          card.append(hqElement('strong',row.title),hqElement('p',`${row.challenge_type === 'az' ? 'A–Z' : 'Bingo'} · ${row.is_template ? 'Template' : row.status}`,'hq-small'));
+          const link = hqElement('a','Open challenge builder');
+          link.href = 'challenge-studio.html?type=' + (row.challenge_type === 'az' ? 'az' : 'bingo');
+          card.append(link); list.append(card);
+        }
+        if(!rows.length) list.textContent='No challenges match this filter.';
+        hqSetStatus('challengeStudioStatus',`${rows.length} challenges shown (newest 100 maximum). Select your challenge inside its builder.`);
+      } catch(error) { hqSetStatus('challengeStudioStatus',error.message || 'Challenges unavailable.',true); }
+      finally { $('challengeRefresh').disabled=false; $('challengeListFilter').disabled=false; }
+    }
+    function safeLoad(fn) {
+      if (!adminUser) return Promise.resolve();
+      return Promise.resolve().then(fn).catch(error=>message(error.message || String(error),true));
+    }
+    function reportRefresh() { hqReportPage=0; return safeLoad(hqLoadReports); }
+    $('hqRefresh').onclick=()=>safeLoad(hqLoadDashboard);
+    $('hqLoadReports').onclick=reportRefresh;
+    $('hqReportFilter').onchange=reportRefresh;
+    $('hqReportsPrev').onclick=()=>{ if(hqReportPage>0){hqReportPage--;return safeLoad(hqLoadReports);} };
+    $('hqReportsNext').onclick=()=>{ if((hqReportPage+1)*hqReportPageSize<hqReportTotal){hqReportPage++;return safeLoad(hqLoadReports);} };
+    $('hqRefreshLog').onclick=()=>safeLoad(hqLoadModLog);
+    $('hqRefreshEmojis').onclick=()=>safeLoad(hqLoadEmojis);
+    $('challengeRefresh').onclick=()=>safeLoad(loadChallengeCollection);
+    $('challengeListFilter').onchange=()=>safeLoad(loadChallengeCollection);
+
+    function getBookEditor() {
+      return bookEntryEditor ||= mountBookEntry({
+        onContinue: async (destination,book) => {
+          if(destination==='coverCloset') {
+            if(coverBusy) throw new Error('Wait for the current cover upload to finish.');
+            // Fetch the complete original cover record, then open the existing editor.
+            const {data,error}=await db.from('tbb_books').select('id,title,author,collection,cover_url,cover_storage_path').eq('id',book.id).single();
+            if(error)throw error;
+            location.hash='coverCloset';
+            $('coverSearch').value=data.title; $('coverCollection').value='all'; $('coverFilter').value='all'; coverPage=0;
+            await Promise.all([loadCoverCounts(),loadCoverBooks()]); selectCoverBook(data);
+          } else {
+            location.hash='audiobookStudio';
+            const editor=getAudioEditor();
+            await editor.openBook(book);
+          }
+        }
+      });
+    }
+    function getAudioEditor() {
+      return audiobookEditor ||= mountAudiobookStudio({onEditBook:book=>openBookEntry(book)});
+    }
+    function openBookEntry(book=null) {
+      if(!adminUser)return;
+      location.hash='bookEditor';
+      const editor=getBookEditor();
+      if(book)void editor.openExisting(book);else void editor.openNew();
+    }
+    $('coverAddBook').onclick=()=>openBookEntry();
+    $('audioAddBook').onclick=()=>openBookEntry();
+    $('coverEditDetails').onclick=()=>{if(coverSelected&&!coverBusy)openBookEntry(coverSelected);};
+    document.addEventListener('tbb-vault-tags-changed',()=>{if(bookEntryEditor)void bookEntryEditor.refreshTags();});
+
+    function loadWorkspacePanel(id) {
+      const loaders = {
+        controlRoom:()=>hqLoadDashboard(),
+        memberships:()=>loadMembers(),
+        libraryManagement:()=>loadStats(),
+        audiobookStudio:()=>getAudioEditor().load(),
+        bookEditor:()=>getBookEditor().load(),
+        tagStudio:()=>{tagStudioEditor ||= mountTagStudio();return tagStudioEditor.load();},
+        coverCloset:()=>Promise.all([loadCoverCounts(),loadCoverBooks()]),
+        moderationSuite:()=>Promise.all([hqLoadReports(),hqLoadModLog()]),
+        activitiesStudio:()=>activityLoad(),
+        challengeDesignStudio:()=>loadChallengeCollection(),
+        roleDesk:()=>Promise.all([roleLoadRequests(),roleLoadGrants()]),
+        baddiePost:async()=>{await Promise.all([postLoadAnnouncements(),postLoadRecipients()]);await postLoadSentMail();},
+        emojiVault:()=>hqLoadEmojis(),
+        homepageStudio:()=>{homepageEditor ||= mountHomepageEditor(); return homepageEditor.load();}
+      };
+      if(loaders[id]) return safeLoad(loaders[id]);
+    }
+
     async function init() {
       try {
         const access = await requireAccess(true);
         if (!access) return;
-
         adminUser = access.user;
-
-        await Promise.all([
-          loadMembers(),
-          loadStats(),
-          loadCoverCounts(),
-          loadCoverBooks(),
-          activityLoad(),
-          roleLoadRequests(),
-          roleLoadGrants(),
-          postLoadAnnouncements(),
-          postLoadRecipients()
-        ]);
-        await postLoadSentMail();
+        mountAdminWorkspace({onPanel:loadWorkspacePanel});
+        if (!document.querySelector('.admin-shell.workspace-ready')) {
+          await Promise.allSettled([...document.querySelectorAll('main > section.admin-card[id]')].map(p=>loadWorkspacePanel(p.id)));
+        }
       } catch (error) {
         message(error.message, true);
       }

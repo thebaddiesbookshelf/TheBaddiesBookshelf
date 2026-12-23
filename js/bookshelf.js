@@ -1,5 +1,7 @@
 
 import { db, requireAccess, logout } from './auth.js';
+import {pageSlice,createCollectionPager} from './bookshelf-pager.js';
+import {mountReadingGoals} from './bookshelf-goals.js';
 
 const $ = id => document.getElementById(id);
 
@@ -23,7 +25,7 @@ const entryCols =
   'id,user_id,book_id,community_book_id,personal_book_id,reading_status,book_format,total_pages,current_page,rating,started_at,finished_at';
 
 const officialCols =
-  'id,title,author,cover_url,is_archived';
+  'id,title,author,cover_url,cover_storage_path,is_archived,collection,main_tag';
 
 const communityCols =
   'id,title,author,cover_url,is_archived,series_name,book_number';
@@ -32,6 +34,7 @@ const personalCols =
   'id,user_id,title,author,cover_url,cover_storage_path,isbn,isbn13,goodreads_book_id,series_name,book_number';
 
 let user = null;
+let goals=null,collectionPage=0,catalogPage=0,catalogLimited=false,adultAllowed=false;
 let entries = [];
 let catalog = new Map();
 let results = [];
@@ -82,6 +85,7 @@ function notify(text,err=false) {
   if(!n) return;
   n.textContent = text;
   n.className = err ? 'bookshelf-notice error' : 'bookshelf-notice';
+  if($('catalogSearchDialog')?.open&&$('catalogSearchNotice')){const status=$('catalogSearchNotice');status.textContent=text;status.className=err?'library-helper error':'library-helper';}
 }
 
 function empty(target,text) {
@@ -236,6 +240,8 @@ async function loadCollection() {
 ]);
 
   renderCollection();
+  renderOverview();
+  goals?.setEntries(entries);
   renderResults();
 
   if(activeShelfId) renderShelfDetail();
@@ -250,6 +256,11 @@ function coverUrl(value) {
   } catch {
     return null;
   }
+}
+
+function officialCover(book){
+ if(book.source==='official'&&book.cover_storage_path){const {data}=db.storage.from('tbb-book-covers').getPublicUrl(book.cover_storage_path);return coverUrl(data?.publicUrl)||coverUrl(book.cover_url);}
+ return coverUrl(book.cover_url);
 }
 
 function bookForEntry(e) {
@@ -284,7 +295,7 @@ function card(book,entry=null) {
     `📚 ${book.title || 'Untitled'}`
   );
 
-  const url = coverUrl(book.cover_url);
+  const url = officialCover(book);
 
   if(url) {
     const img = element('img');
@@ -412,65 +423,66 @@ if (book.source === 'personal') {
    PERSONAL BOOK SEARCH + STATUS FILTER
    ========================================== */
 
-function renderCollection() {
-  const target = $('myBookCollection');
-  target.replaceChildren();
-
-  const statusFilter = $('libraryStatusFilter').value;
-  const tagFilter = $('libraryTagFilter')?.value || 'all';
-
-  const searchTerm = (
-    $('myCollectionSearch')?.value || ''
-  ).trim().toLocaleLowerCase();
-
-  const matching = entries.filter(entry => {
-    const matchesStatus =
-      statusFilter === 'all' ||
-      entry.reading_status === statusFilter;
-
-    const book = bookForEntry(entry);
-
-    const title = (book.title || '').toLocaleLowerCase();
-    const author = (book.author || '').toLocaleLowerCase();
-
-    const matchesSearch =
-      !searchTerm ||
-      title.includes(searchTerm) ||
-      author.includes(searchTerm);
-
-    const matchesTag =
-  tagFilter === 'all' ||
-  entryTagAssignments.some(assignment =>
-    assignment.bookshelf_entry_id === entry.id &&
-    assignment.tag_id === tagFilter
-  );
-
-return matchesStatus && matchesSearch && matchesTag;
-  });
-
-  if (!matching.length) {
-    empty(
-      target,
-      !entries.length
-        ? 'Your Library is waiting for its first book! 💗'
-        : '🔎 No books match your current filters, Baddie! 💗'
-    );
-    return;
+function renderOverview(){
+ const target=$('shelfNowReading');
+ target.replaceChildren();
+ const reading=entries.filter(e=>e.reading_status==='currently_reading');
+ if(!reading.length){target.append(element('p','library-helper','No books currently in progress. Mark a book Currently Reading in My Library.'));return;}
+ for(const entry of reading.slice(0,3)){
+  const book=bookForEntry(entry),row=element('div','shelf-now-row'),meta=element('div','shelf-now-meta');
+  const url=officialCover(book);
+  const fallback=element('span','shelf-now-placeholder','📖');
+  if(url){const img=element('img');img.alt='';img.src=url;img.loading='lazy';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>img.replaceWith(fallback),{once:true});row.append(img);}
+  else row.append(fallback);
+  meta.append(element('strong','',book.title||'Untitled'),element('small','',book.author||'Unknown author'));
+  if(entry.total_pages>0){
+   const progress=element('progress');progress.max=entry.total_pages;progress.value=Math.min(entry.current_page||0,entry.total_pages);
+   progress.setAttribute('aria-label','Reading progress');meta.append(progress,element('small','',(entry.current_page||0)+' / '+entry.total_pages+' pages'));
   }
-
-  for (const entry of matching) {
-    target.append(card(bookForEntry(entry), entry));
-  }
+  const edit=element('button','library-action-btn library-secondary-btn','Update');edit.type='button';edit.dataset.action='edit';edit.dataset.source=book.source;edit.dataset.bookId=book.id;
+  row.append(meta,edit);target.append(row);
+ }
+ if(reading.length>3)target.append(element('p','library-helper',reading.length.toLocaleString()+' books currently reading.'));
 }
-
-function renderResults() {
-  const target = $('catalogResults');
-  if(!results.length) return;
+const smallScreen=matchMedia('(max-width:600px)');
+const pageSize=()=>smallScreen.matches?8:12;
+function renderCollection() {
+  const target=$('myBookCollection');if(!target)return;
+  const statusFilter=$('libraryStatusFilter').value,tagFilter=$('libraryTagFilter').value||'all',formatFilter=$('libraryFormatFilter').value;
+  const term=$('myCollectionSearch').value.trim().toLocaleLowerCase();
+  const matching=entries.filter(entry=>{
+    if(statusFilter!=='all'&&entry.reading_status!==statusFilter)return false;
+    if(formatFilter!=='all'&&(formatFilter==='unspecified'?Boolean(entry.book_format):entry.book_format!==formatFilter))return false;
+    const book=bookForEntry(entry);
+    if(term&&![(book.title||''),(book.author||'')].some(v=>v.toLocaleLowerCase().includes(term)))return false;
+    return tagFilter==='all'||entryTagAssignments.some(a=>a.bookshelf_entry_id===entry.id&&a.tag_id===tagFilter);
+  });
+  const sort=$('librarySort').value;
+  if(sort==='title'||sort==='author')matching.sort((a,b)=>String(bookForEntry(a)[sort]||'').localeCompare(String(bookForEntry(b)[sort]||''),undefined,{sensitivity:'base',numeric:true}));
+  const data=pageSlice(matching,collectionPage,pageSize());collectionPage=data.page;
+  $('libraryResultCount').textContent=data.total.toLocaleString()+' matching book'+(data.total===1?'':'s')+(data.total?' · Showing '+data.start+'–'+data.end:'');
+  $('libraryPager').hidden=data.pages<=1;$('libraryPrev').disabled=!data.page;$('libraryNext').disabled=data.page===data.pages-1;
+  $('libraryPageLabel').textContent='Page '+(data.page+1)+' of '+data.pages;
   target.replaceChildren();
-
-  for(const b of results) {
-    target.append(card(b));
-  }
+  if(!data.total){empty(target,entries.length?'No books match your filters.':'Your Library is waiting for its first book! 💗');return;}
+  target.append(...data.items.map(entry=>card(bookForEntry(entry),entry)));
+}
+function renderResults(){
+  const target=$('catalogResults');
+  if(!results.length){$('catalogPager').hidden=true;return;}
+  const data=pageSlice(results,catalogPage,pageSize());catalogPage=data.page;
+  target.replaceChildren(...data.items.map(b=>card(b)));
+  $('catalogSearchSummary').textContent=data.total+' matching titles · Showing '+data.start+'–'+data.end+(catalogLimited?' · Up to 40 per catalog; refine your search for more.':'');
+  $('catalogPager').hidden=data.pages<=1;$('catalogPrev').disabled=!data.page;$('catalogNext').disabled=data.page===data.pages-1;
+  $('catalogPageLabel').textContent='Page '+(data.page+1)+' of '+data.pages;
+}
+function openCatalogSearch(){
+ const dialog=$('catalogSearchDialog');if(!dialog.open)dialog.showModal();
+ $('catalogSearchNotice').textContent='';
+}
+function searchAdult(book){
+ const text=String(book.main_tag||'').toLowerCase();
+ return String(book.collection||'').toLowerCase().startsWith('adult-')||/(erotica|smut|18\s*\+|18 plus|18 adult)/.test(text);
 }
 
 function sanitizeSearch(s) {
@@ -485,7 +497,9 @@ async function search() {
   const term = sanitizeSearch($('bookSearch').value);
   const target = $('catalogResults');
 
+  results=[];catalogPage=0;catalogLimited=false;$('catalogPager').hidden=true;openCatalogSearch();
   if(term.length < 2) {
+    $('catalogSearchSummary').textContent='Catalog search';
     empty(target,'Enter at least two letters or numbers to search.');
     return;
   }
@@ -494,6 +508,7 @@ async function search() {
   const btn = $('searchCatalog');
   btn.disabled = true;
   btn.textContent = 'Searching...';
+  $('catalogSearchSummary').textContent='Searching the catalog…';empty(target,'Searching…');
 
   try {
     const queries = await Promise.all([
@@ -517,7 +532,7 @@ async function search() {
     }
 
     results = [
-      ...(queries[0].data || []).map(b=>({...b,source:'official'})),
+      ...(queries[0].data || []).filter(b=>adultAllowed||!searchAdult(b)).map(b=>({...b,source:'official'})),
       ...(queries[1].data || []).map(b=>({...b,source:'community'}))
     ];
 
@@ -527,7 +542,9 @@ async function search() {
       catalog.set(key(b.source,b.id),b);
     }
 
+    catalogLimited=queries.some(r=>(r.data||[]).length===40);
     if(!results.length) {
+      $('catalogSearchSummary').textContent='No matching titles';
       empty(
         target,
         'No matching books found. Try Add My Own Book 🎀!'
@@ -535,23 +552,16 @@ async function search() {
     } else {
       renderResults();
 
-      if(queries.some(r=>(r.data || []).length === 40)) {
-        target.append(
-          element(
-            'p','library-helper',
-            'Showing up to 40 results per catalog. Refine your search for more.'
-          )
-        );
-      }
+
     }
   } catch(e) {
     console.error(e);
-    empty(target,'Search could not be completed.');
+    $('catalogSearchSummary').textContent='Search unavailable';empty(target,'Search could not be completed.');
     notify(e.message,true);
   } finally {
     searchBusy = false;
     btn.disabled = false;
-    btn.textContent = 'Search Catalog 💗';
+    btn.textContent = 'Search Catalog';
   }
 }
 
@@ -1759,12 +1769,14 @@ function shelfBookCount(shelfId) {
   ).length;
 }
 
+const shelvesPager=createCollectionPager("customShelvesList",renderShelves,{size:12,label:"Custom shelves"});
 function renderShelves() {
   const target = $('customShelvesList');
   if(!target) return;
 
   target.replaceChildren();
 
+  const visibleShelves=shelvesPager.slice(shelves);
   if(!shelves.length) {
     empty(
       target,
@@ -1773,7 +1785,7 @@ function renderShelves() {
     return;
   }
 
-  for(const shelf of shelves) {
+  for(const shelf of visibleShelves) {
     const c = element('article','custom-shelf-card');
     const art = element('div','custom-shelf-art');
 
@@ -2087,6 +2099,7 @@ function openShelfDetail(id) {
   }
 
   activeShelfId = id;
+  $('customShelvesList').hidden=true;
   $('customShelfDetail').hidden = false;
 
   renderShelfDetail();
@@ -2099,6 +2112,7 @@ function openShelfDetail(id) {
 
 function closeShelfDetail() {
   activeShelfId = null;
+  $('customShelvesList').hidden=false;
   $('customShelfDetail').hidden = true;
   $('customShelfTitle').textContent = 'My Shelf';
   $('customShelfDescription').textContent = '';
@@ -2106,6 +2120,7 @@ function closeShelfDetail() {
   $('customShelfBooks').replaceChildren();
 }
 
+const detailPager=createCollectionPager("customShelfBooks",renderShelfDetail,{size:12,label:"Shelf books"});
 function renderShelfDetail() {
   if(!activeShelfId) return;
 
@@ -2134,6 +2149,7 @@ function renderShelfDetail() {
   const target = $('customShelfBooks');
   target.replaceChildren();
 
+  const visibleAssignments=detailPager.slice(assignments,String(activeShelfId));
   if(!assignments.length) {
     empty(
       target,
@@ -2142,7 +2158,7 @@ function renderShelfDetail() {
     return;
   }
 
-  for(const assignment of assignments) {
+  for(const assignment of visibleAssignments) {
     const entry = entries.find(
       e=>e.id === assignment.bookshelf_entry_id
     );
@@ -2193,6 +2209,7 @@ function openShelfBooks() {
   $('shelfBooksDialog').showModal();
 }
 
+const choicePager=createCollectionPager("shelfBookChoices",renderShelfChoices,{size:18,label:"Shelf book choices"});
 function renderShelfChoices() {
   if(!activeShelfId) return;
 
@@ -2210,6 +2227,7 @@ function renderShelfChoices() {
       (book.author || '').toLowerCase().includes(term);
   });
 
+  const visible=choicePager.slice(matching,String(activeShelfId)+":"+term);
   if(!matching.length) {
     empty(
       target,
@@ -2220,7 +2238,7 @@ function renderShelfChoices() {
     return;
   }
 
-  for(const entry of matching) {
+  for(const entry of visible) {
     const book = bookForEntry(entry);
 
     const assigned = shelfAssignments.some(
@@ -2469,12 +2487,14 @@ function makeBookTagChip(tag) {
   return chip;
 }
 
+const personalTagPager=createCollectionPager("myBookTagsList",renderBookTags,{size:18,label:"Personal book tags"});
 function renderBookTags() {
   const target = $('myBookTagsList');
   if (!target) return;
 
   target.replaceChildren();
 
+  const visibleTags=personalTagPager.slice(bookTags);
   if (!bookTags.length) {
     empty(
       target,
@@ -2483,7 +2503,7 @@ function renderBookTags() {
     return;
   }
 
-  for (const tag of bookTags) {
+  for (const tag of visibleTags) {
     const card = element('article', 'book-tag-card');
 
     const chip = makeBookTagChip(tag);
@@ -3887,7 +3907,9 @@ async function init() {
     if(!access) return;
 
     user = access.user;
-
+    adultAllowed=access.admin===true;
+    try{const age=await db.from('tbb_member_age_groups').select('age_group').eq('user_id',user.id).maybeSingle();adultAllowed ||= !age.error&&age.data?.age_group==='adult';}catch(error){console.warn('Age check unavailable',error.message);}
+    goals=mountReadingGoals(user);void goals.load();
     await owner();
 
     await Promise.all([
@@ -3925,22 +3947,20 @@ $('bookSearch')?.addEventListener('keydown',e=>{
 $('catalogResults')?.addEventListener('click',actions);
 $('myBookCollection')?.addEventListener('click',actions);
 
-$('libraryStatusFilter')?.addEventListener(
-  'change',renderCollection
-);
-$('libraryTagFilter')?.addEventListener(
-  'change',
-  renderCollection
-);
-/* ==========================================
-   MY BOOK COLLECTION™ — LIVE SEARCH 🔎
-   ========================================== */
-
-$('myCollectionSearch').addEventListener(
-  'input',
-  renderCollection
-);
-
+function resetCollection(){collectionPage=0;renderCollection();}
+for(const id of ['libraryStatusFilter','libraryTagFilter','libraryFormatFilter','librarySort'])$(id)?.addEventListener('change',resetCollection);
+$('myCollectionSearch').addEventListener('input',resetCollection);
+$('libraryClearFilters').onclick=()=>{
+ $('myCollectionSearch').value='';for(const id of ['libraryStatusFilter','libraryTagFilter','libraryFormatFilter'])$(id).value='all';
+ $('librarySort').value='recent';resetCollection();
+};
+$('libraryPrev').onclick=()=>{collectionPage--;renderCollection();$('libraryResultCount').scrollIntoView({block:'start',behavior:'instant'});};
+$('libraryNext').onclick=()=>{collectionPage++;renderCollection();$('libraryResultCount').scrollIntoView({block:'start',behavior:'instant'});};
+$('catalogPrev').onclick=()=>{catalogPage--;renderResults();$('catalogSearchDialog').scrollTop=0;};
+$('catalogNext').onclick=()=>{catalogPage++;renderResults();$('catalogSearchDialog').scrollTop=0;};
+$('closeCatalogSearch').onclick=()=>$('catalogSearchDialog').close();
+$('shelfNowReading').addEventListener('click',actions);
+smallScreen.addEventListener('change',()=>{collectionPage=0;catalogPage=0;renderCollection();renderResults();});
 $('bookEditorForm')?.addEventListener(
   'submit',saveEditor
 );
@@ -4134,3 +4154,4 @@ window.addEventListener('beforeunload',()=>{
    ========================================== */
 
 init();
+

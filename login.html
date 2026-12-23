@@ -314,10 +314,14 @@
       margin: 22px 0 0
     }
   </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
 </head>
 
 <body>
-  <header><a class="brand" href="home.html">THE BADDIES <span>BOOKSHELF</span> ♕</a><a href="home.html">← Back Home</a>
+<tbb-site-nav></tbb-site-nav>
+
+  <header data-tbb-legacy-nav><a class="brand" href="home.html">THE BADDIES <span>BOOKSHELF</span> ♕</a><a href="home.html">← Back Home</a>
   </header>
   <main>
     <section class="shell" aria-labelledby="heading">
@@ -395,49 +399,34 @@
     </section>
   </main>
   <script type="module">
-    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-    const supabase = createClient('https://rmfmdetdykwfxxfzamhj.supabase.co', 'sb_publishable_6UBKZvkvkyPNACqDDNRjNQ_wlgy-Jr2');
+    import { db as supabase, getAccess } from './js/auth.js';
     const $ = id => document.getElementById(id);
-    const adminPortal = new URLSearchParams(location.search).get('portal') === 'admin';
-    if (adminPortal) {
-      document.title = 'Admin Access | The Baddies Bookshelf';
-      $('heading').innerHTML = 'Admin <em>Access.</em>';
-      document.querySelector('.intro').textContent = 'Authorized TBB administrators only. Sign in using your existing TBB account.';
-      $('signupTab').hidden = true;
-      $('resetButton').hidden = false;
-      document.querySelector('.footer-note').textContent = 'Admin privileges are checked against your Supabase role. A separate admin account is not required.';
-    }
-
     const signinTab = $('signinTab'), signupTab = $('signupTab'), signinForm = $('signinForm'), signupForm = $('signupForm');
     function message(text, error = false) { const el = $('message'); el.textContent = text; el.className = 'show ' + (error ? 'error' : 'success') }
     function clearMessage() { $('message').className = ''; $('message').textContent = '' }
-    function tab(mode) { if (adminPortal) mode = 'signin'; clearMessage(); const signIn = mode === 'signin'; signinForm.hidden = !signIn; signupForm.hidden = signIn; signinTab.classList.toggle('active', signIn); signupTab.classList.toggle('active', !signIn); signinTab.setAttribute('aria-selected', String(signIn)); signupTab.setAttribute('aria-selected', String(!signIn)); $('resetButton').hidden = !signIn }
-    signinTab.addEventListener('click', () => tab('signin')); signupTab.addEventListener('click', () => { if (!adminPortal) tab('signup') });
+    function tab(mode) { clearMessage(); const signIn = mode === 'signin'; signinForm.hidden = !signIn; signupForm.hidden = signIn; signinTab.classList.toggle('active', signIn); signupTab.classList.toggle('active', !signIn); signinTab.setAttribute('aria-selected', String(signIn)); signupTab.setAttribute('aria-selected', String(!signIn)); $('resetButton').hidden = !signIn }
+    signinTab.addEventListener('click', () => tab('signin')); signupTab.addEventListener('click', () => tab('signup'));
     function busy(form, value) { form.querySelector('button[type="submit"]').disabled = value }
     async function showSession() {
       const { data: { user }, error } = await supabase.auth.getUser(); if (error || !user) { $('signedIn').hidden = true; signinForm.hidden = !signinTab.classList.contains('active'); signupForm.hidden = !signupTab.classList.contains('active'); document.querySelector('.tabs').hidden = false; $('resetButton').hidden = !signinTab.classList.contains('active'); return }
       signinForm.hidden = true; signupForm.hidden = true; document.querySelector('.tabs').hidden = true; $('resetButton').hidden = true; $('signedIn').hidden = false;
-      if (adminPortal) {
-        const { data: role, error: roleError } = await supabase.from('tbb_user_roles').select('role').eq('user_id', user.id).eq('role', 'admin').maybeSingle();
-        if (roleError) {
-          $('accountMessage').textContent = 'Unable to verify admin access: ' + roleError.message;
+      try {
+        const access = await getAccess();
+        if (!access.user) {
+          $('accountMessage').textContent = 'Unable to verify your account. Please sign in again.';
           return;
         }
-        if (role) {
-          $('accountMessage').textContent = 'Admin access verified. Opening Admin HQ…';
-          window.location.replace(new URL('admin.html', window.location.href).href);
+        if (access.status !== 'approved') {
+          $('accountMessage').textContent = 'Opening your membership status…';
+          window.location.replace(new URL('pending.html', window.location.href).href);
           return;
         }
-        $('accountMessage').textContent = 'This account is not verified as a TBB administrator. Admin features are unavailable.';
-        return;
+        const destination = access.admin ? 'admin.html' : 'member.html';
+        $('accountMessage').textContent = access.admin ? 'Opening Admin HQ…' : 'Opening The Vanity™…';
+        window.location.replace(new URL(destination, window.location.href).href);
+      } catch {
+        $('accountMessage').textContent = 'Unable to verify account access. Please try again or contact TBB staff.';
       }
-      let status = 'pending'; const { data: membership } = await supabase.from('tbb_memberships').select('status').eq('user_id', user.id).maybeSingle(); if (membership?.status) status = membership.status;
-      if (status === 'approved') {
-        $('accountMessage').textContent = 'Membership approved! Opening The Vanity™…';
-        window.location.replace(new URL('member.html', window.location.href).href);
-        return;
-      }
-      $('accountMessage').textContent = 'You are signed in. Your membership status is ' + status + '. An admin must approve your account before you can enter member-only areas.';
     }
     signinForm.addEventListener('submit', async e => { e.preventDefault(); busy(signinForm, true); clearMessage(); try { const { error } = await supabase.auth.signInWithPassword({ email: $('signinEmail').value.trim(), password: $('signinPassword').value }); if (error) throw error; message('Welcome back, bestie! ♡'); await showSession() } catch (err) { message(err.message, true) } finally { busy(signinForm, false) } });
     signupForm.addEventListener('submit', async e => {

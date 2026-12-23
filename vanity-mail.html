@@ -489,12 +489,18 @@ a { color:var(--pink-light); }
   border-color: var(--pink);
 }
 </style>
+<link rel="stylesheet" href="css/site-navigation.css">
+<script type="module" src="js/site-navigation.js"></script>
+<link rel="stylesheet" href="css/social-feature.css">
+<script src="js/social-bridge.js"></script>
 </head>
 
-<body>
+<body data-social-feature="vanity-mail">
+<tbb-site-nav></tbb-site-nav>
+
 <main class="shell">
 
-<header class="topbar">
+<header data-tbb-legacy-nav class="topbar">
   <div class="brand">TBB ✦ 2.0</div>
   <div>
     <a class="btn" href="member.html">← The Vanity™</a>
@@ -510,6 +516,7 @@ a { color:var(--pink-light); }
 
 <p class="notice" id="message" role="status" aria-live="polite"></p>
 
+<nav class="social-local-nav" id="mailLocalNav" aria-label="Inner Circle sections"><a href="friends.html?standalone=1&view=besties">Besties</a><a href="friends.html?standalone=1&view=requests">Requests</a><a href="vanity-mail.html?standalone=1&view=mail">Vanity Mail</a><a href="friends.html?standalone=1&view=notifications">Notifications</a><a href="vanity-mail.html?standalone=1&view=settings">Settings</a></nav>
 <div class="mail-layout">
 
   <aside class="panel">
@@ -536,6 +543,7 @@ a { color:var(--pink-light); }
   </aside>
 
   <section class="panel chat" aria-label="Conversation">
+    <button class="btn" id="mobileInboxBack" type="button">← Inbox</button>
     <div class="chat-head">
       <div>
         <h2 id="chatName">Select a conversation</h2>
@@ -576,6 +584,7 @@ a { color:var(--pink-light); }
 
 <section class="settings">
   <h2>🛡️ Messaging Preferences</h2>
+  <div class="social-local-nav"><a href="member.html#friendshipPreferences">Friendship preferences</a><a href="member.html#profilePrivacy">Profile privacy</a></div>
   <p class="muted">
     Control who can request conversations with you.
   </p>
@@ -963,6 +972,7 @@ async function chooseMember(profile,button) {
 }
 
 function clearConversation() {
+  delete document.documentElement.dataset.mailChat;
   activeConversation = null;
   $("chatName").textContent = "Select a conversation";
   $("chatStatus").textContent =
@@ -980,6 +990,11 @@ function clearConversation() {
 }
 
 async function openConversation(conversation) {
+  if(activeConversation && activeConversation.id!==conversation.id && $("messageInput").value.trim()){
+    if(!confirm('Discard your unsent message and open a different conversation?'))return;
+    $("messageInput").value='';
+  }
+  document.documentElement.dataset.mailChat="open";
   activeConversation = conversation;
   $("chatName").textContent = conversation.otherName;
   $("chatStatus").textContent =
@@ -1318,6 +1333,7 @@ if (!mine) {
         succeeded = true;
       }
       // Sender's 5-second polling will pick up updated read_at values.
+      if(parent!==window&&document.documentElement.hasAttribute('data-tbb-social-frame'))parent.postMessage({type:'tbb-social-refresh-badges'},location.origin);
       return succeeded;
     })();
     readReceiptFlights.set(conversationId,flight);
@@ -1603,6 +1619,13 @@ async function init() {
 
     await loadPreferences();
     await loadConversations();
+    const requested=new URLSearchParams(location.search).get('conversation');
+    const match=conversations.find(c=>c.id===requested&&['accepted','pending'].includes(c.status));
+    if(match){
+      currentTab=match.status==='pending'?'requests':'inbox';
+      document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===currentTab)));
+      await openConversation(match);
+    }
     await loadBlockedBaddies();
 
   } catch (error) {
@@ -1610,6 +1633,11 @@ async function init() {
   }
 }
 
+document.documentElement.dataset.mailView=new URLSearchParams(location.search).get('view')==='settings'?'settings':'mail';
+$("mobileInboxBack").addEventListener("click",()=>{
+ if($("messageInput").value.trim()&&!confirm('Discard your unsent message?'))return;
+ $("messageInput").value='';clearConversation();renderConversationList();
+});
 $("logout").addEventListener("click",logout);
 $("refreshBlocked").addEventListener("click",loadBlockedBaddies);
 $("newMessageButton").addEventListener("click",openCompose);
@@ -1689,3 +1717,4 @@ init();
 </script>
 </body>
 </html>
+
