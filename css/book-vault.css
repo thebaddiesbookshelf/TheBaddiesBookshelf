@@ -100,3 +100,445 @@ body.vault-playing { padding-bottom:225px; }
 .vault-details-shell h3{margin:16px 0 7px;font-size:17px;color:#ffd0e7}
 #vault-details-synopsis{white-space:pre-wrap;overflow-wrap:anywhere;color:#f0d9e6;font-size:14px;line-height:1.6;margin:0}
 @media(max-width:480px){.vault-details-shell{padding:14px}.vault-details-layout{grid-template-columns:minmax(0,95px) minmax(0,1fr)}.vault-details-heading h2{font-size:19px}}
+
+
+/* =========================================
+   TBB MEDIA PLAYER - Y2K EDITION
+   ========================================= */
+
+.vault-player[hidden],
+.vault-player [hidden] {
+    display: none !important;
+}
+
+.vault-player {
+    position: fixed;
+    left: 50%;
+    right: auto;
+    bottom: 16px;
+    transform: translateX(-50%);
+    width: min(540px, calc(100% - 24px));
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    z-index: 75;
+    padding: 0;
+    border: 1px solid #b97ca5;
+    border-radius: 18px;
+    background: linear-gradient(155deg, #38233f, #211326 65%);
+    box-shadow: 0 12px 45px #0009,
+                0 0 20px #ef83bd22,
+                inset 0 1px 0 #ffffff25;
+    color: #ffeaf6;
+    font-family: Poppins, system-ui, sans-serif;
+}
+
+.vault-player-inner {
+    max-width: none;
+    margin: 0;
+    padding: 0 18px 16px;
+}
+
+.vault-media-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 -18px 18px;
+    padding: 9px 14px;
+    background: linear-gradient(180deg, #f5b3da, #cb72aa);
+    color: #421d38;
+    border-bottom: 1px solid #eeb5d8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.vault-window-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.vault-player button {
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.vault-player button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.vault-window-actions button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #a85d8c;
+    border-radius: 6px;
+    background: linear-gradient(#ffe2f3, #e4a0ca);
+    color: #542140;
+}
+
+.vault-player-head {
+    align-items: center;
+    gap: 12px;
+}
+
+.vault-player-identity {
+    flex: 1;
+    gap: 16px;
+    min-width: 0;
+}
+
+.vault-player-identity img {
+    width: 96px;
+    height: 140px;
+    object-fit: cover;
+    border: 1px solid #c78eaf;
+    border-radius: 9px;
+    box-shadow: 0 6px 18px #0007;
+}
+
+.vault-player-identity strong {
+    margin: 5px 0;
+    font-size: 22px;
+    line-height: 1.3;
+    color: #fff0f8;
+}
+
+.vault-player-label {
+    color: #f3a4d1;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+#player-author {
+    margin: 3px 0;
+    font-size: 13px;
+    color: #e1b3d0;
+}
+
+#player-track-name {
+    margin-top: 7px;
+    font-size: 12px;
+    color: #e7c8db;
+}
+
+.vault-progress {
+    margin: 18px 0 10px;
+}
+
+#player-progress {
+    display: block;
+    width: 100%;
+    height: 22px;
+    margin: 0;
+    accent-color: #f38bc6;
+    cursor: pointer;
+}
+
+.vault-time-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: 11px;
+    color: #dfb8d2;
+    font-variant-numeric: tabular-nums;
+}
+
+.vault-transport {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 14px 0 20px;
+}
+
+.vault-transport button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: #f6d9eb;
+    font-size: 18px;
+}
+
+.vault-transport button span {
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.vault-transport button:hover:not(:disabled) {
+    background: #ffffff12;
+    border-color: #986582;
+}
+
+.vault-transport .vault-main-play,
+#player-mini-play {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid #ffd1ed;
+    border-radius: 50%;
+    background: linear-gradient(
+        160deg,
+        #ffd0eb 0%,
+        #f08bc5 48%,
+        #ce559a 100%
+    );
+    color: #42172f;
+    box-shadow: inset 0 2px 2px #ffffff70,
+                0 5px 15px #e66eb34d;
+}
+
+.vault-transport .vault-main-play {
+    width: 70px;
+    height: 70px;
+    font-size: 26px;
+}
+
+#player-mini-play {
+    display: none;
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
+}
+
+.vault-player-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) 1fr 1fr;
+    align-items: stretch;
+    gap: 8px;
+    margin: 0;
+}
+
+.vault-player-controls label {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #76516f;
+    border-radius: 10px;
+    background: #ffffff07;
+    font-size: 11px;
+    color: #f4b9dc;
+}
+
+.vault-player-controls label i {
+    margin-right: 3px;
+}
+
+.vault-player-controls select {
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px 5px;
+    border: 1px solid #76516f;
+    border-radius: 6px;
+    background: #211426;
+    color: #fff0fa;
+    font-size: 12px;
+}
+
+#player-sleep-status {
+    margin: 8px 0 0;
+    text-align: center;
+    font-size: 11px;
+    color: #efb3d7;
+}
+
+#player-sleep-status:empty {
+    display: none;
+}
+
+#player-status {
+    padding-top: 5px;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Keep native controls until custom JS is initialized. */
+
+.vault-player.is-enhanced audio {
+    display: none;
+}
+
+.vault-player audio {
+    margin-top: 12px;
+}
+
+/* Minimized listening bar */
+
+.vault-player.is-minimized {
+    width: min(540px, calc(100% - 24px));
+    border-radius: 13px;
+}
+
+.vault-player.is-minimized .vault-player-inner {
+    padding-bottom: 9px;
+}
+
+.vault-player.is-minimized .vault-media-header {
+    margin-bottom: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-size: 9px;
+}
+
+.vault-player.is-minimized .vault-player-identity {
+    gap: 10px;
+}
+
+.vault-player.is-minimized .vault-player-identity img {
+    width: 40px;
+    height: 56px;
+}
+
+.vault-player.is-minimized .vault-player-identity strong {
+    margin: 2px 0;
+    font-size: 14px;
+}
+
+.vault-player.is-minimized .vault-player-label {
+    font-size: 8px;
+}
+
+.vault-player.is-minimized #player-author {
+    display: none;
+}
+
+.vault-player.is-minimized #player-track-name {
+    margin: 2px 0;
+    font-size: 10px;
+}
+
+.vault-player.is-minimized #player-mini-play {
+    display: grid;
+}
+
+.vault-player.is-minimized .vault-player-expanded {
+    display: none;
+}
+
+.vault-player.is-minimized .vault-progress {
+    margin: 6px 0 0;
+}
+
+.vault-player.is-minimized .vault-time-labels {
+    font-size: 9px;
+}
+
+body.vault-playing {
+    padding-bottom: 440px;
+}
+
+body.vault-playing.vault-minimized {
+    padding-bottom: 175px;
+}
+
+/* Mobile listening experience */
+
+@media (max-width: 520px) {
+    .vault-player {
+        bottom: max(8px, env(safe-area-inset-bottom));
+        width: calc(100% - 16px);
+        max-height: calc(100dvh - 24px);
+        border-radius: 15px;
+    }
+
+    .vault-player-inner {
+        padding: 0 12px 12px;
+    }
+
+    .vault-media-header {
+        margin: 0 -12px 14px;
+        padding: 7px 10px;
+        font-size: 10px;
+    }
+
+    .vault-player-identity {
+        gap: 12px;
+    }
+
+    .vault-player-identity img {
+        width: 78px;
+        height: 112px;
+    }
+
+    .vault-player-identity strong {
+        font-size: 18px;
+    }
+
+    .vault-transport {
+        gap: 8px;
+        margin: 10px 0 15px;
+    }
+
+    .vault-transport button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .vault-transport .vault-main-play {
+        width: 62px;
+        height: 62px;
+    }
+
+    .vault-player-controls {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 7px;
+    }
+
+    .vault-player-controls label:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .vault-player-controls label {
+        padding: 7px;
+        font-size: 10px;
+    }
+
+    .vault-player-controls select {
+        font-size: 16px;
+    }
+
+    .vault-player.is-minimized {
+        width: calc(100% - 16px);
+    }
+
+    body.vault-playing {
+        padding-bottom: 470px;
+    }
+
+    body.vault-playing.vault-minimized {
+        padding-bottom: 175px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vault-player button {
+        transition: none;
+    }
+
+    .vault-player button:hover {
+        transform: none;
+    }
+}
+
+/* END TBB MEDIA PLAYER - Y2K EDITION */
+
+/* TBB Media Player - Final Play Button Finish */
+.vault-player .vault-transport .vault-main-play,
+.vault-player #player-mini-play {
+    background: linear-gradient(160deg, #ffd0eb, #f08bc5 48%, #ce559a) !important;
+    color: #42172f !important;
+}
+
+.vault-player button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
