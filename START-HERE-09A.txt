@@ -1,0 +1,1 @@
+Extract after Phase 08. No SQL, commit or push. Activity hub uses planned cards if published query fails or is empty; live rows take precedence. Preview links are read-only; January bingo uses existing january-bingo-preview.html. Dreambook and Alphabet preview mode does not write data. Live authentication, database and browser tests pending. No changes to old bingo mechanics.

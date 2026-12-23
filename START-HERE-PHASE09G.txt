@@ -1,0 +1,42 @@
+TBB PHASE 09G • THE VIP & ACTIVITY POLISH
+Incremental package only. Extract into the same local TBB repository after
+09F and 09F Style Fix; replace the included files, preserving folder paths.
+
+NO SQL / COMMIT / PUSH / NETLIFY DEPLOY UNTIL PHASE 10.
+
+Changes:
+• Activity Hub: black homepage canvas, pink-and-white browser-style windows,
+  small gradient symbol strips instead of decorative art/emoji, cute compact tiles.
+  Hub shows monthly, chapter, and annual Dreambook cards. Monthly, BiMonthly,
+  and Annual views remain separate. Existing four-link activity subnav stays
+  one line; current category highlighted; mobile can scroll horizontally.
+• Bingo: confirmed 24 supplied prompts plus FREE SPACE in the middle.
+  No automatic awards; HQ still publishes the interactive board after setup.
+• Golden Shelf: gold/champagne/pink VIP windows, four smaller tab cards,
+  verified membership pane, real open-ballot/topic/exclusive counts,
+  scrollable feed and separate composer panels, Discord shortcut.
+  Existing authorization, private read/write queries and admin controls retained.
+• Vanity: editable Reader Type, free-text choice (max 80 chars), live preview,
+  saved with existing tbb_profiles.reader_type; verify owner permission in Phase 10.
+• Site footer: EST. 2023 replaces 2026 in actual site footer text; pages without
+  footers receive a simple established footer. Applied via shared nav module on
+  all pages that load it; offline page updated too. Check any legacy pages that
+  still lack shared nav in Phase 10. Other dates, challenges, post history unchanged.
+• Pink bell: shown only for verified approved accounts, top-right in main header.
+  Counts pending received friend requests, unread Vanity Mail and unread published
+  Baddie Post announcements. Counts update on existing 25s refresh / visible page.
+  Announcements can be marked read; for now read state is local to each device
+  and user, not synchronized across devices. Friend/mail counts use existing DB
+  records; bell does not change read status or accept requests.
+• Existing BRL nav links remain until 2027-01-02 00:00 Central; hidden after cutoff.
+  No database data removed or archived by this patch.
+• Discord → Baddie Post: prepare server-only relay, Edge Function, migration and
+  launch notes. Nothing is live, published or scheduled; see Phase 10 instructions.
+
+No images included. Previously supplied unused art may stay in your folder.
+The design-only Golden Shelf preview is a separate optional HTML review file,
+not an app page and should not be copied into the GitHub project.
+
+Local syntax and static checks only; live authentication, permissions, desktop
+and mobile rendering, exact notification routes, database writes, Discord
+relay and all non-provided legacy pages still need Phase 10 staging QA.

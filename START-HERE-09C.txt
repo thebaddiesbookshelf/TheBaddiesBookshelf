@@ -1,0 +1,7 @@
+09C — Between the Pages (targeted refinement)
+Extract after 09B. No SQL, commit or push.
+Replaces js/vault-player.js and js/phase6d-sharing.js only.
+Player: prevent failed loads from overwriting saved listening position; retry same chapter using saved position; avoid automatic renewal after failure.
+Sharing: reject blank captions; clean up if dialog cannot open.
+Existing vault grouping, filters, audio upload and personal library code are unchanged.
+Phase 10 checks: actual signed audio playback, chapter transitions, seek/resume, expired URL recovery, mobile background behavior, admin upload and format filters, reading status changes, post visibility and independent deletion. Rich milestone cards, review/reread events, per-account sharing preferences and server-side deduplication are not implemented here. No live testing performed.

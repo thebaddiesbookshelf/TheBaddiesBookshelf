@@ -361,6 +361,7 @@
   </style>
 <link rel="stylesheet" href="css/site-navigation.css">
 <script type="module" src="js/site-navigation.js"></script>
+<link rel="stylesheet" href="css/phase6-brl.css">
 </head>
 
 <body>
@@ -489,6 +490,33 @@
      FRED'S SCORING DESK
      ========================================== -->
 
+<section class="panel" id="manualReadingDesk">
+  <h2>📚 Log on Behalf of a Baddie</h2>
+  <p>Submit a verified report for an active Baddie using the same BRL scoring rules. Your admin name and reason will appear in the audit trail.</p>
+  <form id="manualReadingForm">
+    <div class="grid">
+      <div><label for="manualSearch">Find Baddie</label><input id="manualSearch" type="search" placeholder="Search Discord name"></div>
+      <div><label for="manualRoster">Baddie</label><select id="manualRoster" required></select><p id="manualTeam" class="hint"></p></div>
+    </div>
+    <label for="manualAttempt">Reading attempt</label><select id="manualAttempt" disabled><option value="">New book / original attempt</option></select>
+    <p class="muted" id="manualAttemptHint">Choose a linked Baddie to find their active reading attempts.</p>
+    <div class="grid">
+      <div><label>Book title<input name="title" maxlength="300" required></label></div>
+      <div><label>Author<input name="author" maxlength="250" required></label></div>
+      <div><label>Status<select name="reading_status" id="manualReadingStatus"><option value="completed">Completed</option><option value="partial">Partial progress</option><option value="dnf">Did not finish</option></select></label></div>
+      <div><label>Book format<select name="book_format"><option value="physical">Physical</option><option value="ebook">eBook</option><option value="audiobook">Audiobook</option></select></label></div>
+      <div><label>Amazon edition page count<input name="edition_pages" type="number" min="1" step="1" required></label></div>
+      <div><label>Cumulative pages read<input name="pages" type="number" min="1" step="1" required></label><small>Enter the total pages read for this attempt, not just today's additional pages.</small></div>
+      <div><label>Started on<input name="started" type="date" required></label></div>
+      <div id="manualFinishWrap"><label>Finished at (Baddie's confirmed timezone)<input name="finished" type="datetime-local" required></label><small>Completed reports must be within 72 hours.</small></div>
+      <div><label>Rating (optional)<input name="rating" type="number" min="0" max="5" step="0.5"></label></div>
+    </div>
+    <label>Administrative reason<textarea name="reason" minlength="10" maxlength="500" required placeholder="Explain why HQ is submitting this report."></textarea></label>
+    <label><input name="certify" type="checkbox" required> I have verified this Baddie's report and certify these details are accurate.</label>
+    <div class="actions"><button id="manualSubmit" type="submit" disabled>Submit verified reading report</button></div>
+    <p id="manualStatus" role="status"></p>
+  </form>
+</section>
 <section class="panel" id="brlScoringDesk">
   <h2>🏆 Fred's Scoring Desk™</h2>
   <p class="muted">
@@ -726,6 +754,7 @@
         <option value="void">Voided Reports</option>
         <option value="restore">Restorations</option>
         <option value="review">Reviews</option>
+        <option value="admin_submission">Admin submissions</option>
       </select>
     </label>
   </div>
@@ -1423,7 +1452,7 @@ async function submitBrlScoreAdjustment(event) {
     async function loadFoundation() {
       const { data: seasonData, error: seasonError } = await db
         .from('tbb_brl_seasons')
-        .select('id,season_number,title,status')
+        .select('id,season_number,title,status,starts_on,ends_on')
         .eq('season_number', 3)
         .single();
 
@@ -1452,6 +1481,94 @@ async function submitBrlScoreAdjustment(event) {
       }
     }
 
+    let manualAttempts = [], manualSequence = 0, manualBusy = false;
+    function refreshManualRoster(){
+      const q=$('manualSearch').value.trim().toLowerCase(),sel=$('manualRoster'),old=sel.value;
+      sel.replaceChildren(new Option('Choose a Baddie',''));
+      for(const r of roster.filter(r=>r.participation_status==='active'&&r.user_id&&String(r.discord_username||'').toLowerCase().includes(q)))
+        sel.add(new Option(r.discord_username,r.id));
+      if([...sel.options].some(o=>o.value===old))sel.value=old;
+      void syncManualTeam();
+    }
+    function localDayInZone(zone){
+      const parts = new Intl.DateTimeFormat('en-US',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+      const o=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+      return o.year+'-'+o.month+'-'+o.day;
+    }
+    function updateManualStatus(){
+      const completed=$('manualReadingStatus').value==='completed';
+      $('manualFinishWrap').hidden=!completed;
+      const input=$('manualReadingForm').elements.finished;
+      input.required=completed;
+      if(!completed)input.value='';
+    }
+    async function syncManualTeam(){
+      const token=++manualSequence,r=roster.find(r=>String(r.id)===$('manualRoster').value),attempts=$('manualAttempt');
+      $('manualSubmit').disabled=true;attempts.disabled=true;
+      manualAttempts=[];attempts.replaceChildren(new Option('New book / original attempt',''));
+      $('manualAttemptHint').textContent='Choose a linked Baddie to find their active reading attempts.';
+      $('manualTeam').textContent=r?'Crew: '+(getTeam(r.team_id)?.name||'Unassigned')+(r.confirmed_timezone?' · '+r.confirmed_timezone:' · Timezone not confirmed'):'';
+      if(!r)return;
+      if(!r.confirmed_timezone||!r.timezone_confirmed_at){showStatus('manualStatus','The selected Baddie must confirm their time zone first.',true);return;}
+      try{
+        const day=localDayInZone(r.confirmed_timezone);
+        if(season?.status!=='active'||day<season.starts_on||day>season.ends_on){showStatus('manualStatus','Competition reports are closed for this Baddie’s local date.',true);return;}
+      }catch{showStatus('manualStatus','The selected timezone could not be verified.',true);return;}
+      showStatus('manualStatus','Checking existing reading attempts…');
+      let data,error;
+      try{({data,error}=await db.rpc('tbb_brl_admin_open_attempts',{p_roster_id:r.id}));}
+      catch(e){error=e;}
+      if(token!==manualSequence)return;
+      if(error){showStatus('manualStatus','Admin submission is not available: '+error.message,true);return;}
+      manualAttempts=data||[];
+      for(const a of manualAttempts)attempts.add(new Option(a.title+' — '+a.author+' · attempt '+a.attempt_number+' · '+a.cumulative_pages+' pages',a.attempt_id));
+      attempts.disabled=false;$('manualSubmit').disabled=manualBusy;
+      $('manualAttemptHint').textContent=manualAttempts.length?'Choose an existing attempt to continue it, especially an approved reread.':'No open attempts. Enter the new book details below.';
+      showStatus('manualStatus','Ready to submit a verified reading report.');
+    }
+    function fillManualAttempt(){
+      const a=manualAttempts.find(x=>String(x.attempt_id)===$('manualAttempt').value);
+      const fields=$('manualReadingForm').elements;
+      if(!a){fields.pages.min=1;return;}
+      fields.title.value=a.title;fields.author.value=a.author;fields.book_format.value=a.book_format;
+      fields.edition_pages.value=a.edition_pages;fields.started.value=a.started_on;
+      fields.pages.value='';fields.pages.min=Math.max(1,Number(a.cumulative_pages)+1);
+      $('manualAttemptHint').textContent='Previous cumulative pages: '+a.cumulative_pages+'. Enter the new TOTAL.';
+    }
+    async function submitManualReport(e){
+      e.preventDefault();if(manualBusy)return;
+      const r=roster.find(r=>String(r.id)===$('manualRoster').value);
+      if(!r||!r.user_id)return;
+      const data=Object.fromEntries(new FormData(e.target)),fields=e.target.elements;
+      const selectedAttempt=$('manualAttempt').value||null;
+      if(!Number.isInteger(Number(data.pages))||!Number.isInteger(Number(data.edition_pages))||Number(data.pages)>Number(data.edition_pages)){
+        showStatus('manualStatus','Check cumulative pages and edition page count.',true);return;
+      }
+      if(!confirm('Submit this verified reading report for @'+r.discord_username+'? This will affect official BRL scores.'))return;
+      manualBusy=true;$('manualSubmit').disabled=true;
+      showStatus('manualStatus','Submitting through the official scoring rules…');
+      try{
+        const {data:result,error}=await db.rpc('tbb_brl_admin_submit_book',{
+          p_roster_id:r.id,p_title:data.title.trim(),p_author:data.author.trim(),
+          p_reading_status:data.reading_status,p_book_format:data.book_format,
+          p_amazon_edition_pages:Number(data.edition_pages),p_actual_pages_read:Number(data.pages),
+          p_started_on:data.started,p_reason:data.reason.trim(),
+          p_finished_local:data.reading_status==='completed'?data.finished:null,
+          p_rating:data.rating===''?null:Number(data.rating),
+          p_certification_accepted:fields.certify.checked,p_reading_attempt_id:selectedAttempt
+        });
+        if(error)throw error;
+        const row=result?.[0];
+        if(!row)throw Error('No confirmation returned; check the existing evidence before retrying.');
+        const receipt='Report accepted for @'+r.discord_username+'. '+row.newly_reported_pages+' new pages, '+row.awarded_pages+' eligible pages, daily total '+row.daily_eligible_total+'/1,000. Admin audit recorded.';
+        e.target.reset();$('manualRoster').value=r.id;fields.pages.min=1;updateManualStatus();
+        await syncManualTeam();
+        showStatus('manualStatus',receipt);
+        // A refresh error after a confirmed save is NOT a submission failure.
+        void Promise.allSettled([loadBookEvidence(),loadBookAudit(),loadScoringLedger()]);
+      }catch(error){showStatus('manualStatus',error.message||'Unable to submit; check the evidence before retrying.',true);}
+      finally{manualBusy=false;$('manualSubmit').disabled=!$('manualRoster').value||$('manualAttempt').disabled;}
+    }
     async function loadRoster() {
       showStatus('rosterStatus', 'Loading case files…');
 
@@ -1459,7 +1576,7 @@ async function submitBrlScoreAdjustment(event) {
         .from('tbb_brl_roster')
         .select(
           'id,season_id,team_id,discord_username,' +
-          'user_id,participation_status,created_at'
+          'user_id,participation_status,created_at,confirmed_timezone,timezone_confirmed_at'
         )
         .eq('season_id', season.id)
         .order('created_at', { ascending: true });
@@ -1470,6 +1587,7 @@ async function submitBrlScoreAdjustment(event) {
       }
 
       roster = data || [];
+      refreshManualRoster();
 
       const active = roster.filter(
         r => r.participation_status === 'active'
@@ -3204,7 +3322,8 @@ function auditActionLabel(action) {
     correction: '✏️ Page Correction',
     void: '🚫 Report Voided',
     restore: '↩️ Report Restored',
-    review: '🔎 Admin Review'
+    review: '🔎 Admin Review',
+    admin_submission: '📚 Admin Submission'
   };
 
   return labels[action] || action || 'Unknown action';
@@ -3315,7 +3434,7 @@ function renderBookAudit() {
         'p',
         bookAuditRecords.length
           ? 'No audit records match your filters.'
-          : 'No book-report corrections or voids have been recorded yet.',
+          : 'No book-report audit records yet.',
         'muted'
       )
     );
@@ -3908,6 +4027,7 @@ function initializeScoringLedger() {
         $('app').hidden = false;
 
         $('rosterForm').addEventListener('submit', addMember);
+$('manualSearch').addEventListener('input',refreshManualRoster);$('manualRoster').addEventListener('change',syncManualTeam);$('manualReadingForm').addEventListener('submit',submitManualReport);$('manualAttempt').addEventListener('change',fillManualAttempt);$('manualReadingStatus').addEventListener('change',updateManualStatus);updateManualStatus();
 
 // PHASE 11.8 — BADDIE AUTOCOMPLETE
 initializeBaddieAutocomplete();
@@ -4008,6 +4128,7 @@ await initializeScoringLedger();
 
 
   </script>
+<script src="js/phase6-brl-workspace.js" defer></script>
 </body>
 </html>
 

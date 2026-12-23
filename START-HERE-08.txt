@@ -1,0 +1,6 @@
+PHASE 08 — The Pocket Edition
+Extract into repository root after Phase 07. No SQL, commit or push until Phase 10.
+Shared navigation imports the PWA module. Pages without site-navigation.js need a module script pointing to js/phase8-pocket.js and a static manifest link in head. Add static manifest and apple-touch-icon links to all entry pages at final integration, especially home.html (not supplied). Check for any existing service worker or manifest before replacing.
+Icon is a provisional original TBB monogram, not official artwork.
+HTTPS required. Test installation on Android Chrome and iOS Safari, mobile menus, sign-in, offline fallback and notification permission. Existing responsive navigation is retained. No authenticated content is cached.
+Push handler and local notification test are included; remote push subscription storage, VAPID keys and authenticated delivery backend are NOT implemented. Do not claim live push is enabled.

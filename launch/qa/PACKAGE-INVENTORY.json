@@ -1,0 +1,158 @@
+{
+  "package_order": [
+    "TBB_Phase06A.zip",
+    "TBB_Phase06B.zip",
+    "TBB_Phase06C.zip",
+    "TBB_Phase06D.zip",
+    "TBB_Phase06E.zip",
+    "TBB_Phase07.zip",
+    "TBB_Phase08.zip",
+    "TBB_Phase09A_Revised.zip",
+    "TBB_Phase09B.zip",
+    "TBB_Phase09C.zip",
+    "TBB_Phase09D.zip"
+  ],
+  "files": {
+    "admin.html": {
+      "package": "TBB_Phase07.zip",
+      "sha256": "25408c151c60ef46d49516e18dfc73faffca4c19ad1d05f23fb93d478df296ee"
+    },
+    "activity-hub.html": {
+      "package": "TBB_Phase09A_Revised.zip",
+      "sha256": "be80e7d38b7be39675eda3dcbb89242520a1ec287dc6163d93fb4244a9907721"
+    },
+    "sql/phase6a-activities.sql": {
+      "package": "TBB_Phase06A.zip",
+      "sha256": "aa91cadb57cc955fe483f1d9c9dd3da0c5653f0ab916174b5b882ce9e2d7e406"
+    },
+    "js/phase6b-alphabet.js": {
+      "package": "TBB_Phase06D.zip",
+      "sha256": "33168b4266ad1a89e8f0ed32e538d79274690a7182c1b58e86ce292fe462500d"
+    },
+    "alphabet-affair.html": {
+      "package": "TBB_Phase09A_Revised.zip",
+      "sha256": "a762ac1c3fb95de628caca36803ddb470cd194387d1be56aaf637174f14d6ba0"
+    },
+    "january-bingo-preview.html": {
+      "package": "TBB_Phase09A_Revised.zip",
+      "sha256": "907386dc6ebaf48d8b7f5893fcc68601b2a0b25b85a6c4d5b87e55154f638242"
+    },
+    "sql/phase6b-alphabet.sql": {
+      "package": "TBB_Phase06B.zip",
+      "sha256": "3a4dcaec91d0c5b1e260d84ef3969e36c4c84b6b918d065bc7b3d5881e8f06c5"
+    },
+    "js/phase6c-dreambook.js": {
+      "package": "TBB_Phase06D.zip",
+      "sha256": "217188f451b6d022f72fbd12e9007caaa0fa30ac32e918479d8d2c6b7a10a943"
+    },
+    "sql/phase6c-dreambook.sql": {
+      "package": "TBB_Phase06C.zip",
+      "sha256": "8abede6f96b83e72e78d8234f75bfe7d29dc5f478fc07973423c03e5a36c3614"
+    },
+    "dreambook.html": {
+      "package": "TBB_Phase06C.zip",
+      "sha256": "a6eb5213daeb270b095730df5fac480c625d0ab64370254ac8612b87b68d9176"
+    },
+    "js/bookshelf.js": {
+      "package": "TBB_Phase06D.zip",
+      "sha256": "5c107b6c07d1a40e9e3af6cfd9b090320352807d4aaa83adc45630ab64f1b5bc"
+    },
+    "js/phase6d-sharing.js": {
+      "package": "TBB_Phase09C.zip",
+      "sha256": "bd0da9e24cc29a6e411e5827c6fcc8de68d53f73b57ba8954efec554eaad94b2"
+    },
+    "member.html": {
+      "package": "TBB_Phase07.zip",
+      "sha256": "cdd21876c972c9199b22c0035d340a522d71ea5273863e25b524580349345fc0"
+    },
+    "js/site-navigation.js": {
+      "package": "TBB_Phase09B.zip",
+      "sha256": "ab6f15dafd91bd174db752aeb05d27fe27eb4b246c8d723c0adc66085ff436f1"
+    },
+    "js/phase6-brl-workspace.js": {
+      "package": "TBB_Phase06E.zip",
+      "sha256": "e5c4c251492121699bc99c288fd640f4f4ddd065dee308c8021c8bdea00b73b5"
+    },
+    "sql/phase6-inspect-brl-tables.sql": {
+      "package": "TBB_Phase06E.zip",
+      "sha256": "67bd8851696143b4ee43736bccb9d1527949aa09444c71ec9af05fe086f80aa5"
+    },
+    "sql/phase6-inspect-brl.sql": {
+      "package": "TBB_Phase06E.zip",
+      "sha256": "d90eaa446e93b71ae74ee7bd95c754e5fae6fbb01aa64c2be57cd62a08109e17"
+    },
+    "css/phase6-brl.css": {
+      "package": "TBB_Phase06E.zip",
+      "sha256": "6ed1a0d19f596f53705f94b31461933a3e5935a9975ebb585aeda6cda9acd4d6"
+    },
+    "legacy-archive.html": {
+      "package": "TBB_Phase06E.zip",
+      "sha256": "297120a41e1404668ca166359a29c28375a534aaee6683d889b37bdc29cd6840"
+    },
+    "brl-admin.html": {
+      "package": "TBB_Phase06E.zip",
+      "sha256": "fc0e2364cc29f581e212106ef8ef42ff5b91a29821447b8688242fd593a93677"
+    },
+    "baddie-profile.html": {
+      "package": "TBB_Phase07.zip",
+      "sha256": "2628bb664998d8aa87a62056177384008b3d3a237c0dda65e867d08721bc051d"
+    },
+    "js/phase7-discord.js": {
+      "package": "TBB_Phase07.zip",
+      "sha256": "c330af58b903ae5d23ddfff6e8adfeafe450108bc7a9601b4d17747bf31c1bc6"
+    },
+    "sql/phase7-discord.sql": {
+      "package": "TBB_Phase07.zip",
+      "sha256": "2480622d2f7df523002af81167fccbd805b55614d5b9e31d989e60cbc0aa780d"
+    },
+    "discord-hub.html": {
+      "package": "TBB_Phase07.zip",
+      "sha256": "bd1836401147abd5dd0b98e199a9b7869583164d01313bf08504e857f2d88d37"
+    },
+    "supabase/functions/tbb-discord-sync/index.ts": {
+      "package": "TBB_Phase09D.zip",
+      "sha256": "9a25776ff15f307a2a33b6fd625f1d7f212c85938678066ae27c36bd235a54bb"
+    },
+    "offline.html": {
+      "package": "TBB_Phase08.zip",
+      "sha256": "c1753b98e26a12fa9cffb7c3e92c4ac52ec69c13b3d8357b8ba6387d039b9f3d"
+    },
+    "manifest.webmanifest": {
+      "package": "TBB_Phase08.zip",
+      "sha256": "45fe97af70e9b2e80e1518e7211f988ea16efd0c44a0a50efc303653e72851b3"
+    },
+    "sw.js": {
+      "package": "TBB_Phase08.zip",
+      "sha256": "61472df91fcbcef933c9346690ad99c7862f63387989163f8129c278029c5c7c"
+    },
+    "js/phase8-pocket.js": {
+      "package": "TBB_Phase09B.zip",
+      "sha256": "7b5fef92a9f5fdfe14ca9b9696b123b15cc6242499504d9b38b1b08565addd97"
+    },
+    "css/phase8-pocket.css": {
+      "package": "TBB_Phase09B.zip",
+      "sha256": "cf28e3751261ee0e2fb81d412a38edbeee9fdd8b4b1eb3ed55c25b0cb917c657"
+    },
+    "assets/pwa/icon-512.png": {
+      "package": "TBB_Phase08.zip",
+      "sha256": "e3adca6c4b618e0424b9b05f8449b5a5248bcaf01e5ad318c5e56bdd1f5404aa"
+    },
+    "assets/pwa/icon-192.png": {
+      "package": "TBB_Phase08.zip",
+      "sha256": "f4fc55d605b22d78787bec273cd9d824070ff02cc98ced04e904c95b5d36d981"
+    },
+    "js/vault-player.js": {
+      "package": "TBB_Phase09C.zip",
+      "sha256": "61c0df6dab6b1a122fff298a12b248a82bb96381cdf3df91bbd18eb3cffc3d4f"
+    },
+    "sql/phase9d-audit-readonly.sql": {
+      "package": "TBB_Phase09D.zip",
+      "sha256": "3582c6130890692409c124d0afbd91b6a4a3c708bca7b9769189c15d5c508669"
+    },
+    "sql/phase9d-security.sql": {
+      "package": "TBB_Phase09D.zip",
+      "sha256": "1644c7551c7ca9dca170ad97f1a37feef84597c1b76e9e7139e9309c05209d93"
+    }
+  },
+  "note": "Expected latest packaged content, not a complete repository manifest. Legitimate local changes should be reviewed rather than reverted. Original 09A is superseded by revised 09A."
+}

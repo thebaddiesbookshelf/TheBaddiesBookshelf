@@ -1,0 +1,6 @@
+PHASE 06E — IMPLEMENTATION DRAFT
+Extract after 06A–06D. Do not commit, push or execute SQL until Phase 10.
+Admin.html is based on 06A to preserve Activities Studio.
+BRL workspace and archive navigation use January 2 2027 06:00 UTC (midnight CST), based on device clock. No backend retirement enforcement yet.
+Manual reading form exports JSON drafts only; it does not submit or award pages. At Phase 10 run the two read-only inspection SQL files and provide results to implement authorized submissions with existing scoring. Do not use a direct insert or impersonation workaround.
+Existing BRL reports and scores are not migrated or deleted. Browser and live database testing outstanding.

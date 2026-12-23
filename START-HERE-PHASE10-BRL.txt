@@ -1,0 +1,43 @@
+PHASE 10 • BRL ADMIN SUBMISSION & LEGACY ARCHIVE
+Incremental patch only. Copy the supplied three HTML files and sql file into the
+existing TBB repository, preserving paths. If you intentionally edited these
+same files locally, merge those edits instead of overwriting them.
+
+Do NOT run SQL until the production database and Storage backup is verified
+and the migration sequence and staging checks are ready. No push/deployment yet.
+SQL path: sql/phase10-brl-admin-submissions.sql.
+
+Based on the actual BRL database definitions inspected Dec 22, 2026.
+- Keeps current Season 3 competition/reporting dates: Nov 1–Dec 30, 2026.
+- BRL stays visible through Jan 1; HQ Legacy Archive shortcut appears Jan 2
+  00:00 CST (device clock). No historical records or scores are deleted.
+- Backend member report cutoff stays enforced by original season/date checks.
+  The original member RPC is NOT replaced. Archive does not change season status
+  and does not revoke existing audited admin corrections.
+- New admin-only RPCs use the actual linked, approved participant's identity
+  for the report, and record the actual authenticated admin + required reason
+  in the existing audit table. No user impersonation. Existing member flow,
+  confirmed participant timezone, cumulative progress, approved rereads,
+  completion reporting within 72 hours, and 1,000 eligible pages/day retained.
+  No special override for late or ineligible entries.
+- UI can select an existing approved reread/active attempt, mark completed,
+  partial or DNF, supply title/author, format, edition pages, cumulative pages,
+  start date/finish date-time, optional rating and reason. The admin certifies
+  that they verified the report. It is never possible to submit for unlinked
+  or unapproved accounts, or without confirmed timezone.
+- SQL transaction extends existing audit action constraint, adds narrowly scoped
+  functions, and grants execution only to authenticated users who pass the
+  functions' admin access checks. Audit insertion and scoring are transactional.
+
+Staging QA before production:
+  Verify member access, anonymous failure, ordinary approved member RPC denial,
+  admin valid/invalid linked roster and approved account, missing timezone,
+  duplicate/cumulative page rejection, prior attempts/rereads, capped scoring,
+  date/time validation, 72-hour window, true admin provenance, original reporting
+  and audit functions, existing data and end-date handling. Use test accounts
+  and test reports on staging, not real scoring data. Verify mobile UI/desktop.
+  Confirm December 30 local report deadline and Jan 2 archive visibility.
+  If a SQL error occurs, stop; inspect transaction state rather than rerunning.
+  
+Static HTML/JS syntax and source comparison checks passed. Supabase execution
+and live server/visual testing have NOT been performed in this workspace.

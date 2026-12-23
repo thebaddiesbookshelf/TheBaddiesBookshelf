@@ -805,7 +805,7 @@ input:focus,textarea:focus,button:focus-visible {
 
 <p id="message" class="notice" role="status" aria-live="polite"></p>
 <section class="section panel" id="discordConnection" aria-labelledby="discordConnectionTitle">
-  <h2 id="discordConnectionTitle">Discord Account</h2>
+  <h2 id="discordConnectionTitle">Discord Account</h2><p><a href="discord-hub.html">Discord Hub &amp; Rewards</a></p>
   <p class="muted">Link Discord to your existing TBB account — no new account needed.</p>
   <button class="btn" id="connectDiscord" type="button" disabled>Connect Discord</button>
   <p id="discordLinkStatus" class="muted" role="status" aria-live="polite">Checking your connection…</p>
@@ -830,6 +830,8 @@ input:focus,textarea:focus,button:focus-visible {
         <div class="preview-handle" id="cardUsername">@username</div>
         <p class="preview-bio muted" id="cardBio">Your bookish bio goes here.</p>
 
+        <div class="preview-label">Reader Type</div>
+        <p class="preview-value" id="cardReaderType">—</p>
         <div class="preview-label">Favorite Genres</div>
         <div class="genre-tags" id="cardGenres"></div>
 
@@ -985,6 +987,12 @@ input:focus,textarea:focus,button:focus-visible {
         </div>
 
         <div class="field full">
+          <label for="readerType">Reader Type</label>
+          <input id="readerType" maxlength="80" placeholder="e.g. Mood reader, fantasy lover, audiobook baddie">
+          <span class="helper">Choose your own reader type, or leave it blank.</span>
+        </div>
+
+        <div class="field full">
           <label for="genres">Favorite Genres</label>
           <input id="genres" placeholder="Romance, Fantasy, Thriller">
           <span class="helper">Separate genres with commas.</span>
@@ -1039,27 +1047,27 @@ input:focus,textarea:focus,button:focus-visible {
     <div class="theme-grid">
       <button class="theme-option" type="button"
               data-theme="romi" aria-pressed="false">
-        <img src="images/baddies/Romi_1.png" alt="Official Romi artwork">
+        <img src="images/baddies/romi_1.png" alt="Official Romi artwork">
         <strong>Romi</strong><small>Pink Romance</small>
       </button>
       <button class="theme-option" type="button"
               data-theme="nyx" aria-pressed="false">
-        <img src="images/baddies/Nyx.png" alt="Official Nyx artwork">
+        <img src="images/baddies/nyx.png" alt="Official Nyx artwork">
         <strong>Nyx</strong><small>Dark Romance</small>
       </button>
       <button class="theme-option" type="button"
               data-theme="nova" aria-pressed="false">
-        <img src="images/baddies/Nova.png" alt="Official Nova artwork">
+        <img src="images/baddies/nova.png" alt="Official Nova artwork">
         <strong>Nova</strong><small>Fantasy</small>
       </button>
       <button class="theme-option" type="button"
               data-theme="sage" aria-pressed="false">
-        <img src="images/baddies/Sage.png" alt="Official Sage artwork">
+        <img src="images/baddies/sage.png" alt="Official Sage artwork">
         <strong>Sage</strong><small>Cozy Reading</small>
       </button>
       <button class="theme-option" type="button"
               data-theme="scarlett" aria-pressed="false">
-        <img src="images/baddies/Scarlett.png" alt="Official Scarlett artwork">
+        <img src="images/baddies/scarlett.png" alt="Official Scarlett artwork">
         <strong>Scarlett</strong><small>Thriller</small>
       </button>
     </div>
@@ -1365,6 +1373,7 @@ input:focus,textarea:focus,button:focus-visible {
       </div>
     </article>
 
+<article class="panel dashboard-card" id="legacyTile" hidden><div class="symbol">📜</div><h3>Legacy Archive</h3><p>Some chapters end, but their stories remain.</p><a href="legacy-archive.html">Explore the archive →</a></article>
   </div>
 </section>
 
@@ -1964,6 +1973,7 @@ function textToList(value) {
 }
 
 function updateCard() {
+  $("cardReaderType").textContent = $("readerType").value.trim() || "—";
   $("cardName").textContent =
     $("displayName").value.trim() || "Your Baddie Name";
 
@@ -2290,6 +2300,7 @@ async function loadProfile() {
       username,
       bio,
       vanity_theme,
+      reader_type,
       avatar_path
     `)
     .eq("user_id", currentUser.id)
@@ -2318,6 +2329,7 @@ async function loadProfile() {
   $("displayName").value = data.display_name || "";
   $("username").value = data.username || "";
   $("bio").value = data.bio || "";
+  $("readerType").value = data.reader_type || "";
   $("genres").value = listToText(data.favorite_genres);
   $("books").value = listToText(data.favorite_books);
   $("authors").value = listToText(data.favorite_authors);
@@ -2371,7 +2383,8 @@ async function saveProfile(event) {
     const updates = {
       display_name: displayName,
       username: username || null,
-      bio: $("bio").value.trim() || null
+      bio: $("bio").value.trim() || null,
+      reader_type: $("readerType").value.trim() || null
     };
 
     // Favorites are saved separately in protected storage.
@@ -2387,7 +2400,7 @@ async function saveProfile(event) {
       .from("tbb_profiles")
       .update(updates)
       .eq("user_id", currentUser.id)
-      .select("user_id,display_name,username,bio")
+      .select("user_id,display_name,username,bio,reader_type")
       .single();
 
     if (error) throw error;
@@ -2423,6 +2436,7 @@ async function saveProfile(event) {
       data.display_name === updates.display_name &&
       data.username === updates.username &&
       data.bio === updates.bio &&
+      data.reader_type === updates.reader_type &&
       savedFavorites.current_read === favoriteUpdates.p_current_read &&
       sameList(
         savedFavorites.favorite_genres,
@@ -2536,7 +2550,19 @@ async function loadAnnouncements() {
       `${item.is_pinned ? "📌 " : ""}${item.title}`;
 
     const body = document.createElement("p");
-    body.textContent = item.body;
+    // Imported Discord posts carry a fixed, validated source link.
+    const source = String(item.body || "").match(/\n\nDiscord: (https:\/\/discord\.com\/channels\/1353176666171641917\/1452474198474625055\/[0-9]{17,20})$/);
+    body.textContent = source ? item.body.slice(0, source.index) : item.body;
+    if (source) {
+      const link = document.createElement("a");
+      link.href = source[1];
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "View original Discord announcement ↗";
+      link.style.display = "block";
+      link.style.marginTop = "8px";
+      body.append(link);
+    }
 
     article.append(title);
 
@@ -2695,7 +2721,7 @@ document.querySelectorAll(".theme-option").forEach(button => {
 });
 
 [
-  "displayName","username","bio","genres",
+  "displayName","username","bio","readerType","genres",
   "books","authors","currentRead"
 ].forEach(id => {
   $(id).addEventListener("input",updateCard);
@@ -2723,6 +2749,6 @@ window.addEventListener("pagehide",releasePreviewUrl);
 init();
 </script>
 <script type="module" src="js/writing-reader-bootstrap.js"></script>
-</body>
+<script>if(Date.now() >= Date.parse("2027-01-02T06:00:00Z")){document.getElementById("legacyTile").hidden=false;document.querySelectorAll('.dashboard-card').forEach(card=>{if(card.querySelector('a[href^="brl-"]'))card.hidden=true;});}</script><style>.dashboard-card[hidden]{display:none!important}</style></body>
 </html>
 

@@ -1,14 +1,17 @@
+import './phase8-pocket.js';
 import { db, getAccess } from './auth.js';
 import {getSocialCounts} from './social-notifications.js';
+import {updateSiteFooter,mountPinkBell} from './site-polish.js';
 
 // A single site-wide header. Shadow DOM keeps old page-specific styles from
 // changing the navigation; old controls stay in the DOM for their listeners.
+const brlRetired = Date.now() >= Date.parse('2027-01-02T06:00:00Z');
 const groups = [
   ['Activities', [
     ['Events', 'events.html'],
     ['Reading Challenges', 'readingchallenges.html'],
     ['Activity Hub', 'activity-hub.html'],
-    ['Baddie Reading League', 'brl-scoreleader.html'],
+    ...(brlRetired ? [] : [['Baddie Reading League', 'brl-scoreleader.html']]),
   ]],
   ['Community', [
     ['My Storyline™', 'my-storyline.html#cover-story'],
@@ -52,6 +55,7 @@ const css = `
   .account summary:hover, .sign-in:hover { background:#f9bcde; color:#281429; }
   .dropdown { position:absolute; z-index:10; top:calc(100% + 7px); left:0; min-width:218px; max-width:min(300px,calc(100vw - 32px)); padding:6px; background:#261a2d; border:1px solid #78546e; border-radius:11px; box-shadow:0 12px 32px #09050b80; }
   .account .dropdown { left:auto; right:0; }
+  .dropdown { max-height:min(65vh,440px); overflow-y:auto; overscroll-behavior:contain; }
   .dropdown a, .dropdown button { display:flex; width:100%; gap:8px; justify-content:space-between; align-items:center; border:0; background:transparent; text-align:left; border-radius:6px; padding:10px 12px; font-size:14px; font-weight:550; }
   .dropdown hr { border:0; border-top:1px solid #694b62; margin:5px; }
   .dropdown .sign-out { color:#ffd3e9; }
@@ -59,15 +63,15 @@ const css = `
   .menu-toggle { display:none; align-items:center; justify-content:center; gap:8px; padding:8px 10px; border-radius:7px; border:1px solid #725069; background:#27182a; }
   .menu-toggle span { color:#ff9bd4; font-size:20px; line-height:1; }
   .status { color:#ffbcd9; font-size:13px; padding:6px 0; }
-  @media (max-width:760px) {
+  @media (max-width:900px) {
     .inner { padding:0 14px; }
     .brand img { height:52px; max-width:min(220px,calc(100vw - 110px)); }
     .brand-row { min-height:60px; }
     .menu-toggle { display:flex; font-size:13px; }
-    nav { display:flex; flex-direction:column; align-items:stretch; gap:5px; padding:9px 0 12px; }
+    nav { display:flex; flex-direction:column; align-items:stretch; gap:5px; padding:9px 0 12px; max-height:calc(100dvh - 85px); overflow-y:auto; overscroll-behavior:contain; }
     .nav-item, .account { width:100%; margin:0; }
     .top-link, summary, .account summary { min-height:44px; justify-content:space-between; padding:10px 12px; }
-    .dropdown, .account .dropdown { position:static; min-width:0; max-width:none; margin:3px 6px 6px; box-shadow:none; }
+    .dropdown, .account .dropdown { position:static; min-width:0; max-width:none; max-height:none; overflow:visible; margin:3px 6px 6px; box-shadow:none; }
     .dropdown a, .dropdown button { min-height:44px; }
     .sign-in { justify-content:center; }
   }
@@ -113,10 +117,11 @@ function mount(host) {
       <nav id="primary" aria-label="Main navigation"></nav>
       <div class="status" role="status" hidden></div>
     </div></div>`;
+  const bell = mountPinkBell(shadow,db);
   const nav = shadow.querySelector('nav');
   const toggle = shadow.querySelector('.menu-toggle');
   const status = shadow.querySelector('.status');
-  const narrow = matchMedia('(max-width:760px)');
+  const narrow = matchMedia('(max-width:900px)');
   const top = item => {
     const a = link(item);
     a.className = 'top-link';
@@ -141,6 +146,7 @@ function mount(host) {
   mobileMenu(!narrow.matches);
   narrow.addEventListener('change', () => mobileMenu(!narrow.matches));
   toggle.addEventListener('click', () => mobileMenu(nav.hidden));
+  nav.addEventListener('click', e => { if (narrow.matches && e.target.closest('a')) mobileMenu(false); });
   nav.addEventListener('toggle', e => {
     if (e.target.tagName === 'DETAILS' && e.target.open) closeGroups(e.target);
   }, true);
@@ -182,8 +188,9 @@ function mount(host) {
       ['My Vanity™', 'member.html'],
       ['My Storyline™', 'my-storyline.html#profile'],
       ['My Bookshelf', 'bookshelf.html'],
+      ['Discord Hub & Rewards', 'discord-hub.html'],
       ['The Inner Circle™', 'inner-circle.html#besties'],
-      ['My Reading Stats', 'brl-my-stats.html'],
+      ...(brlRetired ? [] : [['My Reading Stats', 'brl-my-stats.html']]),
       ['Settings', 'member.html#profilePrivacy'],
       ...(access.golden ? [['Golden Shelf™', 'golden-shelf.html']] : []),
       ...(access.admin ? [['Doll Headquarters', 'admin.html']] : []),
@@ -226,7 +233,7 @@ function mount(host) {
   async function refreshSocialCount(){
     if(!socialUser||document.hidden||socialBusy)return;
     const id=socialUser;socialBusy=true;
-    try{const c=await getSocialCounts(db,id);if(id===socialUser&&c.notifications!==null&&c.mail!==null){socialCount=c.notifications+c.mail;copyBadges();}}
+    try{const c=await getSocialCounts(db,id);if(id===socialUser){if(c.notifications!==null&&c.mail!==null){socialCount=c.notifications+c.mail;copyBadges();}await bell.refresh(id,c);}}
     finally{socialBusy=false;}
   }
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshSocialCount();});
@@ -243,19 +250,19 @@ function mount(host) {
       if (error) throw error;
       signedIn = Boolean(data?.session);
       if (!signedIn) {
-        socialUser=null;socialCount=null;
+        socialUser=null;socialCount=null;bell.setUser(null);
         if (version === sequence) setAccount({ signedIn:false });
         return;
       }
       const access = await getAccess();
       if (version !== sequence) return;
       if (!access.user || access.status !== 'approved') {
-        socialUser=null;socialCount=null;
+        socialUser=null;socialCount=null;bell.setUser(null);
         setAccount({ signedIn:true, approved:false });
         return;
       }
       if(socialUser!==access.user.id)socialCount=null;
-      socialUser=access.user.id;
+      socialUser=access.user.id;bell.setUser(socialUser);
       setAccount({ signedIn:true, approved:true, admin:access.admin });
       void refreshSocialCount();
       // These optional routes are exposed only if their own existing checks pass.
@@ -270,7 +277,7 @@ function mount(host) {
       });
     } catch {
       if (version !== sequence) return;
-      socialUser=null;socialCount=null;
+      socialUser=null;socialCount=null;bell.setUser(null);
       setAccount({ signedIn, approved:false });
       if (signedIn) showStatus('Account access could not be verified. Refresh to try again.');
     }
@@ -284,6 +291,7 @@ function mount(host) {
   document.documentElement.classList.add('tbb-nav-ready');
 }
 
+updateSiteFooter();
 const host = document.querySelector('tbb-site-nav');
 if (document.documentElement.hasAttribute('data-tbb-social-frame')) document.documentElement.classList.add('tbb-nav-ready');
 else if (host && !host.shadowRoot) mount(host);

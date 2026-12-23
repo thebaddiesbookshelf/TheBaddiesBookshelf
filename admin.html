@@ -596,7 +596,7 @@
         <a href="#activitiesStudio">🎲 Activities</a><a href="#roleDesk">💌 Role Desk</a><a href="#baddiePost">💌 Baddie
           Post</a>       
       <a href="#challengeDesignStudio">🎨 Challenge Design Studio</a>
-        <a href="#emojiVault">💋 Emoji Vault</a><a href="#headquarters">⚙️ Headquarters</a>
+        <a href="#emojiVault">💋 Emoji Vault</a><a href="#headquarters">⚙️ Headquarters</a><a id="legacyArchiveShortcut" href="legacy-archive.html" hidden>✦ Legacy Archive</a>
       </nav>
     </header>
 
@@ -941,6 +941,7 @@
     </section>
     <section class="admin-card" id="activitiesStudio">
       <h2>🎲 The Activities Studio™</h2>
+      <p><a href="annual-prompts-admin.html">Open 2027 Prompt Studio &amp; January Bingo settings →</a></p>
       <p>Plan monthly, <strong>every-two-months</strong>, seasonal, annual and custom activities. Draft, publish or
         archive your plans; dates stay attached to each activity.</p>
       <form id="activityForm" class="hq-form">
@@ -974,7 +975,7 @@
           <label><strong>Start date</strong><input id="activityStart" type="date" required></label>
           <label><strong>End date</strong><input id="activityEnd" type="date" required></label>
         </div>
-        <label><strong>Description</strong><textarea id="activityDescription" maxlength="6000" rows="3"
+        <div class="hq-form-grid"><label><strong>Artwork</strong><input id="activityArtwork" type="url"></label><label><strong>Link</strong><input id="activityLink" type="text"></label><label><strong>Resource</strong><input id="activityResource" type="url"></label><label><strong>Color</strong><input id="activityColor" type="text"></label><label><strong>Chapter</strong><input id="activityChapter" type="text"></label><label><strong>Order</strong><input id="activityOrder" type="number" value="0"></label></div><label><strong>Description</strong><textarea id="activityDescription" maxlength="6000" rows="3"
             placeholder="What is this activity about?"></textarea></label>
         <label><strong>Rules / instructions</strong><textarea id="activityRules" maxlength="6000" rows="4"
             placeholder="How members participate, win, or complete it"></textarea></label>
@@ -1255,7 +1256,7 @@
       </p>
     </section>
 
-  </main>
+  <p><a href="discord-hub.html">Discord Hub &amp; Rewards</a></p></main>
 
   <script type="module">
     import {
@@ -2658,7 +2659,7 @@ async function hqLoadEmojis() {
 
       try {
         let q = db.from('tbb_activities')
-          .select('id,title,activity_type,frequency,starts_on,ends_on,description,rules,status,created_at')
+          .select('id,title,activity_type,frequency,starts_on,ends_on,description,rules,status,created_at,artwork_url,destination_url,resource_url,accent_color,chapter_title,display_order')
           .order('starts_on', { ascending: false })
           .limit(200);
 
@@ -2709,9 +2710,9 @@ async function hqLoadEmojis() {
               ['Start', item.starts_on],
               ['End', item.ends_on],
               ['Description', item.description],
-              ['Rules', item.rules]
+              ['Rules', item.rules],['Artwork', item.artwork_url],['Link', item.destination_url],['Resource', item.resource_url],['Color', item.accent_color],['Chapter', item.chapter_title],['Order', item.display_order]
             ]) {
-              $('activity' + id).value = value || '';
+              $('activity' + id).value = value ?? '';
             }
 
             $('activitySave').textContent = '💗 Update Activity';
@@ -2781,6 +2782,7 @@ async function hqLoadEmojis() {
         const payload = {
           title: $('activityTitle').value.trim(), activity_type: $('activityType').value, frequency: $('activityFrequency').value,
           status: $('activityStatus').value, starts_on: start, ends_on: end, description: $('activityDescription').value.trim(), rules: $('activityRules').value.trim(),
+          artwork_url: $('activityArtwork').value.trim(),destination_url: $('activityLink').value.trim(),resource_url: $('activityResource').value.trim(),accent_color: $('activityColor').value.trim(),chapter_title: $('activityChapter').value.trim(),display_order: Number($('activityOrder').value || 0),
           updated_by: adminUser.id, updated_at: new Date().toISOString()
         };
         const id = $('activityId').value;
@@ -3195,6 +3197,6 @@ async function hqLoadEmojis() {
     init();
   </script>
   <script src="js/back-to-top.js" defer></script>
-</body>
+<script>if(Date.now()>=Date.parse("2027-01-02T06:00:00Z")){const el=document.getElementById("brlMissionControl");if(el)el.hidden=true;const archive=document.getElementById('legacyArchiveShortcut');if(archive)archive.hidden=false;document.querySelectorAll('.hq-nav a[href="brl-admin.html"]').forEach(a=>a.hidden=true)}</script><style>#brlMissionControl[hidden],.hq-nav a[hidden]{display:none!important}</style></body>
 
 </html>

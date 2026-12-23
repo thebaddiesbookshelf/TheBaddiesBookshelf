@@ -1,0 +1,15 @@
+TBB PHASE 09F | THE READING EDIT & ACTIVITY REFRESH
+Extract this incremental ZIP over your local existing repository after 09D.
+Preserve folders, review any edits to the same files.
+NO SQL / COMMIT / PUSH / DEPLOY UNTIL PHASE 10.
+See launch/PHASE09F-IMPLEMENTATION.md for setup, included and pending features.
+
+Final user decisions:
+- 27 in '27 = 27 curated prompts entered/published through HQ, not 27 automatic reads.
+- Annual A-Z title and author editions earn separate rewards.
+- Bookish Bucket List remains separate from The Dreambook.
+- The original main site nav remains untouched. Shared bubble subnavigation on all provided activity pages.
+
+Visuals use approved illustrated art as cropped decorative elements; controls are real HTML.
+January Bingo stays a draft until HQ confirms free center and mechanics and publishes it.
+No live backend or deployed-site verification. Complete staging QA before launch.

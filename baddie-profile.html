@@ -2969,6 +2969,7 @@ async function loadSharedPages(profileUserId, isOwner) {
       const name = profile.display_name?.trim() || "TBB Baddie";
 
       $("profileName").textContent = name;
+      void db.rpc('tbb_p7_profile_roles',{target:profile.user_id}).then(({data})=>{let el=document.getElementById('p7ProfileRoles');if(!el){el=document.createElement('p');el.id='p7ProfileRoles';$('profileName').after(el)}el.textContent=(data||[]).map(r=>r.label).join(' · ')});
 
       $("profileUsername").textContent = profile.username
         ? "@" + profile.username.replace(/^@/, "")

@@ -1,0 +1,30 @@
+THE BADDIES BOOKSHELF
+PHASE 09E | THE FINAL SPELL
+December 22, 2026 | Central time
+
+This package is a launch preparation kit, NOT a new website build.
+Extract into your existing project so the launch/ folder sits at the root.
+It adds documentation and an optional local read-only file checker only.
+No HTML, JS, CSS, existing SQL, images or database rows are replaced.
+
+Your current workflow is unchanged:
+  - Keep all Phase 06–09 changes local.
+  - Do not commit, push, deploy functions or execute SQL until Phase 10.
+  - Do not replace your existing database, accounts or storage.
+  - Do not reapply earlier migrations without verifying their state.
+
+READ IN THIS ORDER
+  01-MIGRATION-ORDER.md — final setup sequence, not instructions to run today
+  02-OPEN-ITEMS.md — exact unfinished features and known conflicts
+  03-LAUNCH-QA.md — acceptance tests and go/no-go release plan
+  qa/PACKAGE-INVENTORY.json — expected latest versions of phase files
+  qa/check_local_files.py — optional offline consistency check
+
+Next work:
+  09F — turn the existing 2027 Master Reading Challenge Tracker into
+         personal, digital challenge trackers; inspect the actual sheet.
+  Return to 09A visual approval before implementing the activity redesign.
+  Resolve the BRL archive regression and live admin logging.
+  Phase 10 — The Royal Reveal, after staging and approved launch gates.
+
+Status: planning kit complete. Production readiness is NOT established.

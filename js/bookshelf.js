@@ -1,3 +1,4 @@
+import {readingStory} from './phase6d-sharing.js';
 
 import { db, requireAccess, logout } from './auth.js';
 import {pageSlice,createCollectionPager} from './bookshelf-pager.js';
@@ -598,6 +599,7 @@ async function addBook(source,id) {
 
     await Promise.all([loadCollection(),stats()]);
     notify(`“${book.title}” was added to your Library! 💗`);
+    await readingStory(book,null,record);
   } catch(e) {
     console.error(e);
     notify(
@@ -726,6 +728,8 @@ async function saveEditor(ev) {
 
   try {
     const changes = edits();
+    const previous = entries.find(e=>e.id===id);
+    const storyBook = catalog.get(entryKey(previous));
 
     const {data,error} = await db.from('tbb_bookshelf_entries')
       .update(changes)
@@ -741,6 +745,7 @@ async function saveEditor(ev) {
     $('bookEditor').close();
     await Promise.all([loadCollection(),stats()]);
     notify('Your reading record was saved! 💗');
+    await readingStory(storyBook,previous,changes);
   } catch(e) {
     console.error(e);
     notify(e.message,true);

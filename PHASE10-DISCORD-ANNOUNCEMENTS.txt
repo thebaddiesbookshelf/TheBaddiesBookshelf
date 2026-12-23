@@ -1,0 +1,34 @@
+TBB • Discord → The Baddie Post
+Confirmed server: 1353176666171641917
+Confirmed source channel: 1452474198474625055 (#✦〢bookshelf⋅updates)
+Direction: Discord → website only. Never publishes back to Discord.
+
+STOP: Keep SQL and backend deployment until Phase 10.
+1. Inspect the actual tbb_post_announcements schema (including title/body limits,
+   created_by, published_at trigger, RLS and constraints). Confirm the existing
+   profiles.reader_type column and owner update permission. Existing data must stay intact.
+2. Review/apply phase09g-baddie-post-discord.sql after the other required migrations.
+3. Configure server-only DISCORD_BOT_TOKEN, TBB_DISCORD_IMPORT_SECRET (random
+   32+ characters), TBB_DISCORD_ANNOUNCEMENT_AUTHOR_ID (HQ-approved existing
+   account for imported announcement attribution). Never paste them into GitHub.
+4. Deploy the supplied Supabase function after reviewing and testing it using
+   a test environment. Merge only the following function-specific setting into
+   the existing Supabase config (do not overwrite other functions):
+   [functions.tbb-baddie-post-import]
+   verify_jwt = false
+   This endpoint validates its own server-only shared secret before any read or write.
+5. Give the existing Discord bot permission to view the single updates channel
+   and read message history. Confirm message content is available and configure
+   the message event / content intents as appropriate for that bot. Attach the
+   optional discord.js relay to the EXISTING bot or port that small adapter to
+   its framework. Supply its endpoint and the shared secret via secure environment variables.
+6. Post one test message to the authorized test channel/workflow, confirm the
+   website displays it, then repeat the same message ID to verify deduplication.
+   Verify no import outside the configured channel, no unauthorized access and
+   no changes to previously published or archived announcements.
+7. This initial adapter imports new textual messages and readable text embeds.
+   It does not backfill history, sync edits/deletes, copy attachments or push
+   announcements to Discord. Those behaviors are separate decisions.
+   The existing HQ post editor handles archive and edit. Failed deliveries need
+   a controlled retry; durable bot queue/catch-up can be added during Phase 10.
+   Pink bell reads published Baddie Post records automatically.

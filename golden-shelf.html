@@ -143,6 +143,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible 
 }
 </style>
 <link rel="stylesheet" href="css/site-navigation.css">
+<link rel="stylesheet" href="css/phase09g-golden.css">
 <script type="module" src="js/site-navigation.js"></script>
 </head>
 <body>
@@ -157,8 +158,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible 
 
 <header class="hero">
 <div class="eyebrow">✦ An Invitation-Only Baddie Experience ✦</div>
-<h1>👑 The Golden Shelf™</h1>
-<p>Where exclusive conversations spark our next big ideas. 💗</p>
+<h1><span aria-hidden="true" class="golden-crown">♕</span> The Golden Shelf™</h1>
+<p>Your invitation to the conversations, decisions &amp; sneak peeks behind TBB.</p>
 </header>
 
 <div id="notice" class="notice" role="status" aria-live="polite">
@@ -166,14 +167,33 @@ Checking your Golden Shelf invitation…
 </div>
 
 <div id="app" hidden>
+<div class="golden-workspace">
+<aside class="golden-rail">
+  <section class="golden-card membership-card">
+    <div class="golden-window-title">Golden membership <span aria-hidden="true">✧</span></div>
+    <div class="membership-emblem" aria-hidden="true">♕</div>
+    <strong>Golden Shelf Baddie</strong>
+    <span class="verified-gold">✦ Invitation verified</span>
+    <a class="btn golden-discord" href="https://discord.com/channels/1353176666171641917/1439762005388165150" target="_blank" rel="noopener noreferrer">Open Golden Shelf Discord</a>
+  </section>
+  <section class="golden-card overview">
+    <div class="golden-window-title">The Insider Edit <span aria-hidden="true">✦</span></div>
+    <button type="button" data-jump="polls"><span>Open ballots</span><b id="goldenOpenPolls">—</b></button>
+    <button type="button" data-jump="questions"><span>Think Tank topics</span><b id="goldenQuestionCount">—</b></button>
+    <button type="button" data-jump="exclusives"><span>Exclusive posts</span><b id="goldenExclusiveCount">—</b></button>
+    <small id="goldenOverviewStatus" role="status">Checking the lounge…</small>
+  </section>
+  <section class="golden-card golden-privacy"><div class="golden-window-title">Inside the velvet rope</div><p>Golden Shelf is invitation-only. Keep member conversations and early previews within this space.</p></section>
+</aside>
+<div class="golden-content">
 <div class="tabs" role="tablist" aria-label="Golden Shelf sections">
-<button class="tab active" data-tab="chat" type="button">💬 Golden Chat</button>
-<button class="tab" data-tab="polls" type="button">🗳️ Golden Ballots</button>
-<button class="tab" data-tab="questions" type="button">💭 Think Tank</button>
-<button class="tab" data-tab="exclusives" type="button">✨ Exclusives</button>
+<button class="tab active" data-tab="chat" type="button" role="tab" aria-controls="chat"><span aria-hidden="true">❦</span>Golden Chat</button>
+<button class="tab" data-tab="polls" type="button" role="tab" aria-controls="polls"><span aria-hidden="true">⊞</span>Golden Ballots</button>
+<button class="tab" data-tab="questions" type="button" role="tab" aria-controls="questions"><span aria-hidden="true">✧</span>Think Tank</button>
+<button class="tab" data-tab="exclusives" type="button" role="tab" aria-controls="exclusives"><span aria-hidden="true">♕</span>Exclusives</button>
 </div>
 
-<section id="chat" class="section">
+<section id="chat" class="section" role="tabpanel">
 <div class="panel">
 <h2>💬 The Golden Chat™</h2>
 <p class="muted">Your private corner to spill the tea, swap ideas, and connect with fellow Golden Shelf Baddies.</p>
@@ -183,10 +203,10 @@ Checking your Golden Shelf invitation…
 <button class="btn primary" type="submit">💌 Send to Golden Chat</button>
 </form>
 </div>
-<div id="chatFeed"></div>
+<div class="golden-feed-window"><h2 class="golden-window-title">Golden Chat Feed <span aria-hidden="true">✦</span></h2><div id="chatFeed" class="golden-feed" tabindex="0" aria-label="Golden Chat Feed"></div></div>
 </section>
 
-<section id="polls" class="section" hidden>
+<section id="polls" class="section" role="tabpanel" hidden>
 <div class="panel">
 <h2>🗳️ Golden Ballots™</h2>
 <p class="muted">Help shape upcoming TBB events, themes, activities, and giveaways.</p>
@@ -200,10 +220,10 @@ Checking your Golden Shelf invitation…
 </form>
 </div>
 </div>
-<div id="pollFeed"></div>
+<div class="golden-feed-window"><h2 class="golden-window-title">Golden Ballots <span aria-hidden="true">✦</span></h2><div id="pollFeed" class="golden-feed" tabindex="0" aria-label="Golden Ballots"></div></div>
 </section>
 
-<section id="questions" class="section" hidden>
+<section id="questions" class="section" role="tabpanel" hidden>
 <div class="panel">
 <h2>💭 Baddie Think Tank™</h2>
 <p class="muted">Your opinions help build the next chapter of The Baddies Bookshelf.</p>
@@ -215,10 +235,10 @@ Checking your Golden Shelf invitation…
 </form>
 </div>
 </div>
-<div id="questionFeed"></div>
+<div class="golden-feed-window"><h2 class="golden-window-title">Think Tank Topics <span aria-hidden="true">✦</span></h2><div id="questionFeed" class="golden-feed" tabindex="0" aria-label="Think Tank Topics"></div></div>
 </section>
 
-<section id="exclusives" class="section" hidden>
+<section id="exclusives" class="section" role="tabpanel" hidden>
 <div class="panel">
 <h2>✨ Baddie Exclusives™</h2>
 <p class="muted">Early previews, special announcements, and a little behind-the-scenes magic.</p>
@@ -232,11 +252,13 @@ Checking your Golden Shelf invitation…
 </form>
 </div>
 </div>
-<div id="exclusiveFeed"></div>
+<div class="golden-feed-window"><h2 class="golden-window-title">Exclusive Announcements <span aria-hidden="true">✦</span></h2><div id="exclusiveFeed" class="golden-feed" tabindex="0" aria-label="Exclusive Announcements"></div></div>
 </section>
-</div>
+</div><!-- golden-content -->
+</div><!-- golden-workspace -->
+</div><!-- app -->
 
-<footer>✦ The Baddies Bookshelf · Golden Shelf™ · Invitation Only ✦</footer>
+<footer>✦ The Baddies Bookshelf · Golden Shelf™ · Invitation Only · EST. 2023 ✦</footer>
 </main>
 
 <script type="module">
@@ -351,6 +373,24 @@ function selectTab(tab) {
 document.querySelectorAll(".tab").forEach(b => {
   b.onclick = () => selectTab(b.dataset.tab);
 });
+document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>selectTab(b.dataset.jump));
+let overviewBusy=false;
+async function refreshOverview(){
+  if(!user||overviewBusy)return;
+  overviewBusy=true;
+  try{
+    const entries=[
+      ["goldenOpenPolls",db.from("tbb_golden_polls").select("id",{head:true,count:"exact"}).eq("is_open",true)],
+      ["goldenQuestionCount",db.from("tbb_golden_questions").select("id",{head:true,count:"exact"})],
+      ["goldenExclusiveCount",db.from("tbb_golden_exclusives").select("id",{head:true,count:"exact"})]
+    ];
+    const values=await Promise.allSettled(entries.map(x=>x[1]));
+    let unavailable=false;
+    values.forEach((r,i)=>{const ok=r.status==="fulfilled"&&!r.value.error;$(entries[i][0]).textContent=ok?String(r.value.count??0):"—";if(!ok)unavailable=true;});
+    $("goldenOverviewStatus").textContent=unavailable?"Some counts are unavailable.":"Live lounge overview";
+  }finally{overviewBusy=false;}
+}
+
 
 /* ==========================================
    ADMIN MODERATION
@@ -1306,6 +1346,8 @@ async function init() {
     $("notice").hidden = true;
 
     selectTab("chat");
+    void refreshOverview();
+    setInterval(()=>{if(!document.hidden)void refreshOverview()},60000);
 
     setInterval(async () => {
   if (document.hidden || busy) return;

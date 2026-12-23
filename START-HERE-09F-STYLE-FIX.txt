@@ -1,0 +1,15 @@
+TBB Phase 09F — QUICK VISUAL CORRECTION
+Extract this small incremental ZIP over your local Phase 09F repository.
+Replace only the supplied files. No SQL or commit/push is needed for this style fix.
+
+- Homepage black (#030104) surrounds activities. Pink/white hero panels, card panels and glossy buttons.
+- Decorative artwork on all challenge/annual/program cards is replaced by compact emojis. Existing personal Dreambook collage and photos, member-added book covers, and TBB logo are preserved. Existing HQ artwork URL values are retained in the database, but do not render on these cards.
+- January/February themed colors are restricted to the actual game boards; the page chrome is pink/white. Rainbow prompt color swatches retained.
+- Same four bubble navigation links stay in one row; if a very small screen cannot fit them, the row scrolls horizontally instead of wrapping.
+- Fixes old auth stylesheet grid/panel width inheritance on the Activity Hub.
+- Existing site-navigation.js, site-navigation.css, SQL and activity data unchanged.
+- Final January Bingo 24 prompts and free-center approval decisions remain unchanged; approve/publish it in HQ after SQL setup.
+
+The previously supplied optional assets/phase09f/ WebP images are now unused by these activity pages. They can remain in your folder; the patch does not delete anyone's files.
+
+Local JS syntax and model checks passed. Browser rendering and live backend tests remain pending. 
