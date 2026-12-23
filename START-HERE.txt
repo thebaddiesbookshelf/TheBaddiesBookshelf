@@ -1,2 +1,155 @@
-PHASE 06A — A World of Possibilities
-Back up database and commit existing files. Run sql/phase6a-activities.sql in Supabase SQL Editor before copying HTML files. Migration uses existing tbb_activities and its existing RLS; verify approved members can read published plans and only admins can edit. If SQL errors, stop and share error (transaction rolls back). Copy admin.html and activity-hub.html to repository root. Existing Bingo page and active challenge links are preserved; no new Bingo mechanics. HQ Activities Studio can edit links, artwork URL, colors, chapter and order. Artwork uploads, exact palettes, role restrictions and future interactive phases are not included. Seed uses first approved admin as creator. Test member and admin access before pushing. No live database testing performed.
+THE BADDIES BOOKSHELF™
+THE ROYAL MAKEOVER — 2027
+MASTER START-HERE GUIDE
+Last updated: December 22, 2026
+
+========================================
+01. PROJECT INFORMATION
+========================================
+
+Production Website:
+https://thebaddiesbookshelf.com
+
+Development Branch:
+royal-makeover
+
+Production Branch:
+main
+
+Database & Authentication:
+Supabase
+
+Development Environment:
+Visual Studio Code
+
+Checkpoint:
+45c3275 — Royal Makeover Phases 05–10
+
+========================================
+02. CURRENT DEVELOPMENT STATUS
+========================================
+
+COMPLETED
+
+- Royal Makeover website restructuring
+- Activity Hub organization
+- Annual reading challenge trackers
+- Individual A–Z Challenge
+- Community Alphabet Affair
+- Activity classifications and descriptions
+- Dreambook implementation
+- Legacy Archive implementation
+- Discord account linking
+- Database migrations (14/14)
+- Targeted database security verification
+- Private audiobook and Dreambook storage
+- Initial local quality assurance
+- GitHub development checkpoint
+
+========================================
+03. REMAINING DEVELOPMENT TASKS
+========================================
+
+PHASE 10D — BEFORE THE CLOCK STRIKES MIDNIGHT
+
+[ ] Finalize audiobook player interface
+[ ] Test audiobook playback and resume functionality
+[ ] Implement Continue with Discord
+[ ] Verify existing account protection
+[ ] Complete Discord bot configuration with Angel
+[ ] Verify Discord membership and role synchronization
+[ ] Configure Discord announcement synchronization
+[ ] Verify currency integration
+[ ] Complete final desktop and mobile testing
+[ ] Review outstanding launch items
+
+DEFERRED OR SCHEDULED
+
+- Monthly activity visual redesigns pending mockup approval
+- Baddie Book Chain standalone website link
+- Remote push notification configuration
+- Baddie Reading League retirement scheduled for January 2, 2027
+
+PHASE 10E — THE ROYAL REVEAL
+
+[ ] Review development branch changes
+[ ] Confirm production deployment configuration
+[ ] Approve final launch
+[ ] Merge approved changes into main
+[ ] Verify production website
+[ ] Complete post-launch testing
+
+========================================
+04. DATABASE & SECURITY
+========================================
+
+Do not rerun completed migrations unnecessarily.
+
+Back up the database before additional structural changes.
+
+Never expose:
+
+- Supabase service-role keys
+- Discord bot tokens
+- Discord OAuth client secrets
+- Database passwords
+- Private member information
+
+Store sensitive credentials in the appropriate secure environment or secret manager.
+
+Verify permissions whenever database policies or authentication functionality are changed.
+
+========================================
+05. DEVELOPMENT WORKFLOW
+========================================
+
+1. Make changes on royal-makeover.
+2. Test changes locally.
+3. Verify member and administrator access.
+4. Review desktop and mobile layouts.
+5. Commit verified changes.
+6. Push changes to the development branch.
+7. Merge into main only after launch approval.
+
+========================================
+06. SUPPORTING DOCUMENTATION
+========================================
+
+launch/01-MIGRATION-ORDER.md
+Database migration reference.
+
+launch/02-OPEN-ITEMS.md
+Outstanding implementation requirements.
+
+launch/03-LAUNCH-QA.md
+Launch quality assurance checklist.
+
+launch/PHASE09F-IMPLEMENTATION.md
+Annual reading challenge implementation reference.
+
+launch/archive/phase-instructions/
+Historical phase instructions retained for reference.
+
+Historical instructions may contain superseded requirements. Review before following.
+
+========================================
+07. DESIGN REQUIREMENTS
+========================================
+
+Maintain The Baddies Bookshelf's established identity:
+
+- Feminine Y2K and MySpace-inspired aesthetic
+- Bratz-inspired personality
+- Compact, organized layouts
+- Consistent navigation
+- Mobile-friendly interfaces
+- Minimal unnecessary scrolling
+- Clear distinction between personal and community activities
+
+New activity visual redesigns require mockup approval before implementation.
+
+========================================
+
+THE ROYAL REVEAL AWAITS.
+
+========================================
