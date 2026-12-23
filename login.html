@@ -313,7 +313,62 @@
       color: #a48ba4;
       margin: 22px 0 0
     }
-  </style>
+
+    /* TBB Discord Sign-In */
+    .discord-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin: 5px 0;
+    }
+
+    .discord-divider::before,
+    .discord-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #76516f;
+    }
+
+    .discord-signin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #929aff;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #737efc, #5865f2);
+      color: white;
+      font: 800 14px 'DM Sans', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 4px 18px #5865f233;
+      transition: filter .2s ease;
+    }
+
+    .discord-signin:hover {
+      filter: brightness(1.12);
+    }
+
+    .discord-signin:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    .discord-note {
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0;
+    }
+
+</style>
 <link rel="stylesheet" href="css/site-navigation.css">
 <script type="module" src="js/site-navigation.js"></script>
 </head>
@@ -339,6 +394,24 @@
         <div><label for="signinPassword">Password</label><input id="signinPassword" type="password"
             autocomplete="current-password" required></div>
         <button class="primary" type="submit">Enter My Baddie Era ♡</button>
+        <div class="discord-divider">OR</div>
+
+        <button id="discordSignIn"
+                class="discord-signin"
+                type="button">
+          <svg width="22" height="22"
+               viewBox="0 0 24 24"
+               fill="currentColor"
+               aria-hidden="true">
+            <path d="M19.7 5.2a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.4.7 13.5 1.1 17.5a18 18 0 0 0 5.4 2.7l1.2-2a12 12 0 0 1-1.8-.9l.4-.3a13 13 0 0 0 11.4 0l.4.3a12 12 0 0 1-1.8.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.7-3.2-12.3ZM8.3 15.1c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm7.4 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/>
+          </svg>
+          Continue with Discord
+        </button>
+
+        <p class="discord-note">
+          Already a Baddie? Connect Discord through
+          The Vanity before using Discord sign-in.
+        </p>
       </form>
       <form id="signupForm" hidden>
         <div><label for="displayName">Display name</label><input id="displayName" maxlength="60" autocomplete="nickname"
@@ -463,6 +536,49 @@ $('resetButton').addEventListener('click', () => {
 
   window.location.href = url.href;
 });    $('signoutButton').addEventListener('click', async () => { const { error } = await supabase.auth.signOut(); if (error) { message(error.message, true); return } tab('signin'); await showSession(); message('Signed out successfully. ♡') });
+
+    // Discord sign-in for existing TBB accounts.
+    $('discordSignIn').addEventListener('click', async () => {
+      const button = $('discordSignIn');
+      button.disabled = true;
+      clearMessage();
+
+      try {
+        const { error } = await supabase.auth.signInWithOAuth({
+          provider: 'discord',
+          options: {
+            redirectTo: new URL('login.html', location.href).href
+          }
+        });
+
+        if (error) throw error;
+      } catch (error) {
+        message(
+          error?.message || 'Unable to open Discord sign-in. Please try again.',
+          true
+        );
+        button.disabled = false;
+      }
+    });
+
+    // Display OAuth callback errors.
+    const oauthParams = new URLSearchParams(location.search);
+    const oauthHash = new URLSearchParams(location.hash.slice(1));
+
+    const oauthError =
+      oauthParams.get('error_description') ||
+      oauthHash.get('error_description') ||
+      oauthParams.get('error') ||
+      oauthHash.get('error');
+
+    if (oauthError) {
+      message(
+        'Discord sign-in could not be completed. Please sign in with your existing TBB account and connect Discord through The Vanity.',
+        true
+      );
+      history.replaceState(null, '', location.pathname);
+    }
+
     supabase.auth.onAuthStateChange(() => { setTimeout(showSession, 0) });
     await showSession();
   </script>
