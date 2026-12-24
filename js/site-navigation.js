@@ -5,7 +5,7 @@ import {updateSiteFooter,mountPinkBell} from './site-polish.js';
 
 // A single site-wide header. Shadow DOM keeps old page-specific styles from
 // changing the navigation; old controls stay in the DOM for their listeners.
-const brlRetired = Date.now() >= Date.parse('2027-01-02T06:00:00Z');
+const brlRetired = Date.now() >= Date.parse('2027-01-01T18:00:00Z');
 const groups = [
   ['Activities', [
     ['Events', 'events.html'],

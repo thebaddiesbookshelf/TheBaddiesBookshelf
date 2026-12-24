@@ -1,3 +1,4 @@
+import {fetchRoleBadges,renderSocialRoles} from './tbb-role-badges.js';
 
 /* ============================================
    TBB — COVER STORY™ SHARED RENDERER
@@ -87,7 +88,7 @@ export function createCoverStoryRenderer({
 
     if (error) throw error;
 
-    return Object.fromEntries(
+    const roleMap = await fetchRoleBadges((data||[]).map(p=>p.user_id)); (data||[]).forEach(p=>{p.websiteRoles=roleMap.get(p.user_id)||[];}); return Object.fromEntries(
       (data || []).map(profile => [
         profile.user_id,
         profile
@@ -137,7 +138,7 @@ export function createCoverStoryRenderer({
     const nameLink = el("a", "story-member-link", name);
     nameLink.href = destination;
 
-    details.append(nameLink);
+    details.append(nameLink); renderSocialRoles(nameLink,profile?.websiteRoles||[]);
 
     if (profile?.username) {
       details.append(

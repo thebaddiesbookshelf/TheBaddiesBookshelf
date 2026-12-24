@@ -433,6 +433,7 @@
 <link rel="stylesheet" href="css/social-feature.css">
 <link rel="stylesheet" href="css/storyline-page.css">
 <script src="js/social-bridge.js"></script>
+<link rel="stylesheet" href="css/tbb-role-badges.css">
 </head>
 
 <body data-social-feature="cover-story">
@@ -618,6 +619,7 @@
   </footer>
 
   <script type="module">
+import {fetchRoleBadges,renderSocialRoles} from './js/tbb-role-badges.js';
 
     // Reuse the existing Phase 6 authentication and Supabase session.
     import { db, getAccess } from './js/auth.js';
@@ -1004,7 +1006,7 @@ function setPostType(type) {
         return {};
       }
 
-      const profiles = data || [];
+      const profiles = data || []; const roleMap = await fetchRoleBadges(profiles.map(p=>p.user_id)); profiles.forEach(p=>{p.websiteRoles=roleMap.get(p.user_id)||[];});
       await Promise.all(profiles.map(async profile => {
         profile.signedAvatarUrl = await getAvatarUrl(profile.avatar_path);
       }));
@@ -1042,7 +1044,7 @@ function setPostType(type) {
           ? 'Open My Vanity™'
           : `View ${name}'s Library Card`;
       }
-      details.append(link);
+      details.append(link); renderSocialRoles(link,profile?.websiteRoles||[]);
       if (!compact && profile?.username) {
         details.append(el('div', 'story-handle',
           '@' + profile.username.replace(/^@/, '')));

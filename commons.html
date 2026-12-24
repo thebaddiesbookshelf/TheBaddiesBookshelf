@@ -475,6 +475,7 @@
 <link rel="stylesheet" href="css/social-feature.css">
 <link rel="stylesheet" href="css/storyline-page.css">
 <script src="js/social-bridge.js"></script>
+<link rel="stylesheet" href="css/tbb-role-badges.css">
 </head>
 
 <body data-social-feature="commons">
@@ -532,6 +533,7 @@
     <footer>✦ The Baddies Bookshelf · For readers, by readers ✦</footer>
     <script type="module">
         import { db } from './js/auth.js';
+import {fetchRoleBadges,renderSocialRoles} from './js/tbb-role-badges.js';
         const $ = id => document.getElementById(id);
         const ROOM = {
             baddie_central: { name: '💖 Baddie Central™', subtitle: 'The main lounge for verified adult Baddies.' },
@@ -609,7 +611,7 @@
         async function getProfiles(ids) {
             if (!ids.length) return {};
             const { data } = await db.from('tbb_profiles').select('user_id,display_name,username').in('user_id', [...new Set(ids)]);
-            return Object.fromEntries((data || []).map(x => [x.user_id, x]));
+            const roleMap=await fetchRoleBadges((data||[]).map(p=>p.user_id)); (data||[]).forEach(p=>{p.websiteRoles=roleMap.get(p.user_id)||[];}); return Object.fromEntries((data || []).map(x => [x.user_id, x]));
         }
         async function getReactions(items, type) {
             if (!items.length) return [];
@@ -655,7 +657,7 @@
             for (const p of posts) {
                 const card = el('article', 'post');
                 const head = el('div', 'posthead'), identity = el('div');
-                const who = profiles[p.author_id]; identity.append(el('div', 'author', who?.display_name || 'TBB Baddie'), el('div', 'meta', time(p.created_at) + (p.is_pinned ? ' · 📌 Pinned' : '')));
+                const who = profiles[p.author_id]; const authorNode=el('div','author',who?.display_name||'TBB Baddie'); renderSocialRoles(authorNode,who?.websiteRoles||[]); identity.append(authorNode, el('div', 'meta', time(p.created_at) + (p.is_pinned ? ' · 📌 Pinned' : '')));
                 head.append(identity, button('⚑ Report', 'btn ghost small', () => report('post', p.id))); card.append(head, el('div', 'postbody', p.body));
                 const reactionWrap = el('div', 'reactions'); card.append(reactionWrap);
                 reactionArea(reactionWrap, 'post', p.id, reactions.filter(r => r.post_id === p.id));
@@ -694,7 +696,7 @@
             if (!comments.length) section.append(el('p', 'muted', 'No comments yet. Start the conversation!'));
             for (const c of comments) {
                 const item = el('div', 'comment'), header = el('div', 'posthead'), name = profiles[c.author_id]?.display_name || 'TBB Baddie';
-                header.append(el('span', 'author', name + ' · ' + time(c.created_at)), button('⚑', 'btn ghost small', () => report('comment', c.id)));
+                const commentAuthor=el('span','author',name); renderSocialRoles(commentAuthor,profiles[c.author_id]?.websiteRoles||[]); commentAuthor.append(document.createTextNode(' · '+time(c.created_at))); header.append(commentAuthor, button('⚑', 'btn ghost small', () => report('comment', c.id)));
                 item.append(header, el('p', '', c.body)); const row = el('div', 'reactions'); item.append(row); reactionArea(row, 'comment', c.id, reactions.filter(r => r.comment_id === c.id)); section.append(item);
             }
             const form = el('form', 'reply'), text = el('textarea'); text.maxLength = 2000; text.required = true; text.placeholder = 'Reply to your bestie…'; text.setAttribute('aria-label', 'Write a comment');

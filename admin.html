@@ -575,6 +575,89 @@
 <link rel="stylesheet" href="css/workspaces.css">
 <link rel="stylesheet" href="css/audiobook-studio.css">
 <link rel="stylesheet" href="css/vault-editor.css">
+<script>
+function studioElement(tag, text, className = '') {
+    const element = document.createElement(tag);
+    element.textContent = text ?? '';
+    if (className) element.className = className;
+    return element;
+}
+</script>
+<script>
+function hqLabelFrequency(value) {
+    const labels = {
+        monthly: 'Monthly',
+        bimonthly: 'Bi-Monthly',
+        bi_monthly: 'Bi-Monthly',
+        every_two_months: 'Bi-Monthly',
+        seasonal: 'Seasonal',
+        annual: 'Annual',
+        custom: 'Custom',
+        weekly: 'Weekly'
+    };
+    return labels[value] || String(value ?? '')
+        .replace(/[_-]/g, ' ')
+        .replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function hqLabelRole(value) {
+    const labels = {
+        golden: 'Golden Shelf',
+        golden_shelf: 'Golden Shelf',
+        staff: 'TBB Team Member (Staff)',
+        team_member: 'TBB Team Member (Staff)',
+        admin: 'Administrator',
+        member: 'Baddie'
+    };
+    return labels[value] || String(value ?? '')
+        .replace(/[_-]/g, ' ')
+        .replace(/\b\w/g, c => c.toUpperCase());
+}
+</script>
+<style id="hq-refinement-style">
+#roleDesk [hidden],#staffDesk [hidden]{display:none!important}
+.refine-heading{display:flex;justify-content:space-between;align-items:start;gap:16px;flex-wrap:wrap}
+.refine-heading h2{margin:0;color:#ff8bcd}
+.refine-heading p{margin:8px 0;color:#dabbd1}
+.refine-back{display:inline-block;padding:9px 14px;border:1px solid #a95388;border-radius:9px;color:#ffd2eb;text-decoration:none;background:#26122e}
+.refine-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.refine-tabs button{flex:1;min-width:120px;margin:0;padding:12px;background:#201025;border:1px solid #80426f;color:#f6c9e5;border-radius:9px}
+.refine-tabs button[aria-pressed="true"],.refine-tabs button.active{background:linear-gradient(135deg,#fa36ac,#ac226e);color:white;border-color:#ff86cf}
+.refine-panel{padding:20px;border:1px solid #754061;border-radius:14px;background:linear-gradient(155deg,#26132c,#170d1c);min-width:0}
+.refine-panel h3{margin-top:0;color:#ff9bd6}
+.refine-preview{max-width:560px;padding:15px;border-radius:10px;background:#160b1c;margin-bottom:15px}
+.refine-preview label{display:block;margin:10px 0}
+.refine-preview select,.refine-preview textarea{width:100%}
+.refine-pager{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px}
+#staffDesk .report{padding:16px;border:1px solid #754061;border-radius:12px;margin:12px 0;background:#24112b;overflow-wrap:anywhere}
+#staffDesk .body{white-space:pre-wrap;padding:12px;border-left:3px solid #ff65b6;border-radius:8px;background:#130a19}
+#staffDesk .commons-tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#512044;color:#ffd4ed}
+#staffDesk .report-meta{display:block;margin:8px 0;color:#d8b3cb}
+@media(max-width:600px){
+.refine-panel{padding:12px}
+.refine-tabs button{min-width:calc(50% - 8px)}
+}
+</style>
+<style>
+#roleDesk [hidden]{display:none!important}
+.rd-search{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.rd-search input{flex:1;min-width:180px}
+.rd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rd-card,.rd-editor{border:1px solid #774266;border-radius:13px;background:linear-gradient(145deg,#2b1632,#1b1022);padding:16px;min-width:0}
+.rd-editor{margin:16px 0}
+.rd-card h4{margin:6px 0;color:#ffc4e5}
+.rd-card p{font-size:13px;margin:7px 0;color:#d6b3cb}
+.rd-member-list{display:grid;gap:6px}
+.rd-member-list button{text-align:left;background:#2b1836;border:1px solid #754264}
+.rd-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid currentColor;padding:5px 10px;border-radius:999px;margin:4px;font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.rd-role-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #58334c;padding:7px 0}
+.rd-role-row button{padding:6px 12px;font-size:12px}
+.rd-editor label{display:block;margin:12px 0 6px;color:#f1c4e0;font-weight:700}
+.rd-editor textarea,.rd-editor select,.rd-editor input:not([type=checkbox]):not([type=color]){width:100%}
+.rd-editor input[type=color]{height:42px;width:75px;padding:3px;cursor:pointer}
+.rd-editor .rd-check{display:flex;align-items:center;gap:8px;font-size:13px}
+@media(max-width:600px){.rd-grid{grid-template-columns:1fr}}
+</style>
 </head>
 
 <body data-tbb-workspace="admin">
@@ -591,7 +674,7 @@
         <a href="pink-press-studio.html">📰 Pink Press Studio™</a>
         <a href="brl-admin.html">🐾 Fred's Mission Control™</a>
         <a href="#controlRoom">👑 Control Room</a><a href="#memberships">💗 Guest List</a>
-        <a href="#moderationSuite">🛡️ Moderation</a><a href="cover-story-moderation.html">🎬 Cover Story Reports</a><a href="staff.html">🛡️ Staff Desk</a><a href="#coverCloset">📚
+        <a href="#moderationSuite">🛡️ Moderation</a><a href="cover-story-moderation.html">🎬 Cover Story Reports</a><a href="#staffDesk">🛡️ Staff Desk</a><a href="#coverCloset">📚
           Cover Closet</a>
         <a href="#activitiesStudio">🎲 Activities</a><a href="#roleDesk">💌 Role Desk</a><a href="#baddiePost">💌 Baddie
           Post</a>       
@@ -1105,26 +1188,184 @@
 </section>
 
     <section class="admin-card" id="roleDesk">
-      <h2>💌 The Role Desk™</h2>
-      <p>Review requests for <strong>Golden Shelf™</strong> and <strong>TBB Team Member (Staff)</strong>. Staff means
-        actual TBB website staff, not reading league teams.</p>
-      <div class="hq-actions"><a href="role-requests.html">View the member application page ↗</a></div>
-      <div class="hq-toolbar"><label><strong>Request status</strong><select id="roleRequestFilter">
-            <option value="pending">Pending</option>
-            <option value="approved">Approved</option>
-            <option value="declined">Declined</option>
-            <option value="withdrawn">Withdrawn</option>
-            <option value="all">All requests</option>
-          </select></label><button id="roleRefresh">Refresh Requests</button></div>
-      <p id="roleListStatus" class="hq-small" role="status"></p>
-      <div id="roleRequestList"></div>
-      <h3>👑 Granted Roles</h3>
-      <p class="hq-small">Website role grants, separate from the existing admin accounts.</p>
-      <button id="roleRefreshGrants">Refresh Granted Roles</button>
-      <div id="roleGrantList"></div>
-      <p class="hq-note">Approving Team Member records the staff role only. Staff moderation access is deliberately
-        disabled until its limited, audited permissions are built. Salty's admin invitation can be handled later.</p>
-    </section>
+    <div class="refine-heading">
+        <div>
+            <h2>The Role Desk&trade;</h2>
+            <p>Manage website role requests and approvals.</p>
+        </div>
+        <a class="refine-back" href="#controlRoom">Back to Control Room</a>
+    </div>
+
+    <div class="refine-tabs">
+        <button type="button" data-refine-tab="roleInbox" aria-pressed="true">Role Requests</button>
+        <button type="button" data-refine-tab="roleGranted" aria-pressed="false">Granted Roles</button>
+        <button type="button" data-refine-tab="roleAssign" aria-pressed="false">Assign a Role</button>
+        <button type="button" data-refine-tab="roleManage" aria-pressed="false">Manage Roles</button>
+<button type="button" data-refine-tab="roleCenter" aria-pressed="false">Request Center</button>
+    </div>
+
+    <div id="roleInbox" class="refine-panel">
+        <h3>Role Requests</h3>
+        <div class="hq-toolbar">
+            <label>Request status
+                <select id="roleRequestFilter">
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="declined">Declined</option>
+                    <option value="withdrawn">Withdrawn</option>
+                    <option value="all">All requests</option>
+                </select>
+            </label>
+            <button id="roleRefresh" type="button">Refresh</button>
+        </div>
+        <p id="roleListStatus" role="status"></p>
+        <div id="roleRequestList"></div>
+    </div>
+
+    <div id="roleGranted" class="refine-panel" hidden>
+        <h3>Granted Roles</h3>
+        <button id="roleRefreshGrants" type="button">Refresh</button>
+        <div id="roleGrantList"></div>
+    </div>
+
+    <div id="roleAssign" class="refine-panel" hidden>
+    <h3>Assign a Website Role</h3>
+
+    <form id="rdSearchForm" class="rd-search">
+        <input id="rdSearch" type="search" placeholder="Search Baddie name or username">
+        <button type="submit">Search Baddies</button>
+    </form>
+
+    <div id="rdMembers" class="rd-member-list"></div>
+
+    <div id="rdSelectedMember" class="rd-editor" hidden>
+        <h3 id="rdMemberName"></h3>
+
+        <label>Current roles</label>
+        <div id="rdMemberRoles"></div>
+
+        <label>Add a role</label>
+        <select id="rdAssignRole"></select>
+
+        <label>Administrative reason</label>
+        <textarea id="rdReason" rows="2" maxlength="500" placeholder="Reason for adding or removing this role"></textarea>
+
+        <button id="rdAddRole" type="button">+ Add Role</button>
+    </div>
+
+    <p id="rdAssignStatus" role="status"></p>
+</div>
+
+<div id="roleManage" class="refine-panel" hidden>
+    <div class="refine-heading">
+        <h3>Manage Website Roles</h3>
+        <button id="rdCreateRole" type="button">+ Create Role</button>
+    </div>
+
+    <div id="rdCatalog" class="rd-grid"></div>
+    <div id="rdCatalogPager" class="rd-search"></div>
+
+    <form id="rdRoleForm" class="rd-editor" hidden>
+        <h3 id="rdEditorTitle">Create Role</h3>
+
+        <input id="rdEditKey" type="hidden">
+
+        <label>Role name</label>
+        <input id="rdRoleName" maxlength="80" required>
+
+        <label>Description</label>
+        <textarea id="rdDescription" rows="3" maxlength="1000"></textarea>
+
+        <div class="rd-grid">
+            <div>
+                <label>Badge color</label>
+                <input id="rdColor" type="color" value="#ff8acd">
+            </div>
+            <div>
+                <label>Badge icon</label>
+                <select id="rdIcon">
+                    <option value="heart">Heart</option>
+                    <option value="star">Star</option>
+                    <option value="gem">Gem</option>
+                    <option value="book-open">Book</option>
+                    <option value="sparkles">Sparkles</option>
+                    <option value="shield">Shield</option>
+                    <option value="flower">Flower</option>
+                    <option value="moon">Moon</option>
+                    <option value="bookmark">Bookmark</option>
+                </select>
+            </div>
+        </div>
+
+        <label class="rd-check">
+            <input id="rdShowProfile" type="checkbox" checked>
+            Display on Baddie profiles
+        </label>
+
+        <label class="rd-check">
+            <input id="rdActive" type="checkbox" checked>
+            Active role
+        </label>
+
+        <button type="submit">Save Role</button>
+        <button id="rdCancel" type="button">Cancel</button>
+    </form>
+
+    <p id="rdManageStatus" role="status"></p>
+</div>
+<div id="roleCenter" class="refine-panel" hidden>
+        <h3>The Role Request Center&trade;</h3>
+        <p>Member application preview</p>
+        <div class="refine-preview">
+            <label>Requested website role</label>
+            <select aria-label="Preview role">
+                <option>Golden Shelf</option>
+                <option>TBB Team Member (Staff)</option>
+            </select>
+            <label>Confirm your current TBB position</label>
+            <textarea readonly rows="3" placeholder="Members explain their current position here."></textarea>
+            <p>Applications are reviewed by TBB administration.</p>
+        </div>
+        <a class="refine-back" href="role-requests.html" target="_blank" rel="noopener">Open Member Request Center</a>
+    </div>
+</section>
+<section class="admin-card" id="staffDesk">
+    <div class="refine-heading">
+        <div>
+            <h2>The Staff Desk&trade;</h2>
+            <p>Manage reported Commons comments.</p>
+        </div>
+        <a class="refine-back" href="#controlRoom">Back to Control Room</a>
+    </div>
+
+    <p id="hqstaff-status" role="status">Verifying access...</p>
+
+    <div class="refine-tabs">
+        <button type="button" data-refine-tab="staffQueueTab" aria-pressed="true">Report Queue</button>
+        <button type="button" data-refine-tab="staffHistoryTab" aria-pressed="false">Moderation History</button>
+    </div>
+
+    <div id="staffQueueTab" class="refine-panel">
+        <div id="hqstaff-desk" hidden>
+            <h3>Open Comment Reports</h3>
+            <div id="hqstaff-filters" class="refine-tabs">
+                <button type="button" data-filter="all" class="active">All Commons</button>
+                <button type="button" data-filter="baddie_central">Baddie Central</button>
+                <button type="button" data-filter="junior_central">Junior Central</button>
+                <button type="button" data-filter="after_dark">After Dark</button>
+            </div>
+            <button id="hqstaff-refresh" type="button">Refresh Reports</button>
+            <div id="hqstaff-queue" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <div id="staffHistoryTab" class="refine-panel" hidden>
+        <div id="hqstaff-historyPanel" hidden>
+            <h3>My Moderation History</h3>
+            <div id="hqstaff-history"></div>
+        </div>
+    </div>
+</section>
     <section class="admin-card" id="baddiePost">
       <h2>💌 The Baddie Post™</h2>
       <p>Official TBB announcements and private admin-to-member Vanity™ mail. Members cannot message one another.</p>
@@ -3172,7 +3413,8 @@ async function hqLoadEmojis() {
         moderationSuite:()=>Promise.all([hqLoadReports(),hqLoadModLog()]),
         activitiesStudio:()=>activityLoad(),
         challengeDesignStudio:()=>loadChallengeCollection(),
-        roleDesk:()=>Promise.all([roleLoadRequests(),roleLoadGrants()]),
+        roleDesk:()=>Promise.all([roleLoadRequests(),roleLoadGrants(),import('./js/hq-role-management.js').then(m=>m.initRoleManagement())]),
+        staffDesk:()=>import('./js/hq-staff-desk.js').then(m=>m.loadStaffDesk()),
         baddiePost:async()=>{await Promise.all([postLoadAnnouncements(),postLoadRecipients()]);await postLoadSentMail();},
         emojiVault:()=>hqLoadEmojis(),
         homepageStudio:()=>{homepageEditor ||= mountHomepageEditor(); return homepageEditor.load();}
@@ -3197,6 +3439,63 @@ async function hqLoadEmojis() {
     init();
   </script>
   <script src="js/back-to-top.js" defer></script>
-<script>if(Date.now()>=Date.parse("2027-01-02T06:00:00Z")){const el=document.getElementById("brlMissionControl");if(el)el.hidden=true;const archive=document.getElementById('legacyArchiveShortcut');if(archive)archive.hidden=false;document.querySelectorAll('.hq-nav a[href="brl-admin.html"]').forEach(a=>a.hidden=true)}</script><style>#brlMissionControl[hidden],.hq-nav a[hidden]{display:none!important}</style></body>
+<script>if(Date.now()>=Date.parse("2027-01-01T18:00:00Z")){const archive=document.getElementById('legacyArchiveShortcut');if(archive)archive.hidden=false;}</script><style>#brlMissionControl[hidden],.hq-nav a[hidden]{display:none!important}</style><script>
+document.addEventListener('DOMContentLoaded',()=>{
+    for(const section of document.querySelectorAll('#roleDesk,#staffDesk')){
+        const tabs=[...section.querySelectorAll('[data-refine-tab]')];
+
+        function open(id){
+            for(const tab of tabs){
+                const active=tab.dataset.refineTab===id;
+                tab.setAttribute('aria-pressed',String(active));
+                document.getElementById(tab.dataset.refineTab).hidden=!active;
+            }
+        }
+
+        tabs.forEach(tab=>tab.addEventListener('click',()=>open(tab.dataset.refineTab)));
+        section.querySelectorAll('[data-refine-open]').forEach(button=>{
+            button.addEventListener('click',()=>open(button.dataset.refineOpen));
+        });
+    }
+
+    for(const id of ['roleRequestList','roleGrantList','hqstaff-queue','hqstaff-history']){
+        const list=document.getElementById(id);
+        if(!list)continue;
+
+        const pager=document.createElement('div');
+        pager.className='refine-pager';
+        pager.innerHTML='<button type="button">Previous</button><span></span><button type="button">Next</button>';
+        list.after(pager);
+
+        const [prev,label,next]=pager.children;
+        let page=0;
+        const size=4;
+
+        function render(){
+            const items=[...list.children];
+            const pages=Math.max(1,Math.ceil(items.length/size));
+            page=Math.max(0,Math.min(page,pages-1));
+            items.forEach((item,i)=>{
+                item.hidden=i<page*size||i>=(page+1)*size;
+            });
+            pager.hidden=pages<=1;
+            label.textContent=`Page ${page+1} of ${pages}`;
+            prev.disabled=page===0;
+            next.disabled=page>=pages-1;
+        }
+
+        prev.onclick=()=>{page--;render();};
+        next.onclick=()=>{page++;render();};
+
+        new MutationObserver(()=>{
+            page=0;
+            render();
+        }).observe(list,{childList:true});
+
+        render();
+    }
+});
+</script>
+</body>
 
 </html>

@@ -508,7 +508,7 @@
       <div><label>Amazon edition page count<input name="edition_pages" type="number" min="1" step="1" required></label></div>
       <div><label>Cumulative pages read<input name="pages" type="number" min="1" step="1" required></label><small>Enter the total pages read for this attempt, not just today's additional pages.</small></div>
       <div><label>Started on<input name="started" type="date" required></label></div>
-      <div id="manualFinishWrap"><label>Finished at (Baddie's confirmed timezone)<input name="finished" type="datetime-local" required></label><small>Completed reports must be within 72 hours.</small></div>
+      <div id="manualFinishWrap"><label>Finished at (Baddie's confirmed timezone)<input name="finished" type="datetime-local" required></label><small>Authorized admins may submit verified late reports. An administrative reason is required.</small></div>
       <div><label>Rating (optional)<input name="rating" type="number" min="0" max="5" step="0.5"></label></div>
     </div>
     <label>Administrative reason<textarea name="reason" minlength="10" maxlength="500" required placeholder="Explain why HQ is submitting this report."></textarea></label>
@@ -1512,7 +1512,7 @@ async function submitBrlScoreAdjustment(event) {
       if(!r.confirmed_timezone||!r.timezone_confirmed_at){showStatus('manualStatus','The selected Baddie must confirm their time zone first.',true);return;}
       try{
         const day=localDayInZone(r.confirmed_timezone);
-        if(season?.status!=='active'||day<season.starts_on||day>season.ends_on){showStatus('manualStatus','Competition reports are closed for this Baddie’s local date.',true);return;}
+        if(season?.status!=='active'||day<season.starts_on){showStatus('manualStatus','Competition reports are closed for this Baddie’s local date.',true);return;}
       }catch{showStatus('manualStatus','The selected timezone could not be verified.',true);return;}
       showStatus('manualStatus','Checking existing reading attempts…');
       let data,error;

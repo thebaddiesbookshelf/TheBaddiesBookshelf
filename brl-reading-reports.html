@@ -834,7 +834,7 @@ function getSeasonReportingState() {
     };
   }
 
-  if (today > season.ends_on || season.status === 'completed') {
+  if (Date.now() >= Date.parse('2026-12-31T06:00:00Z') || season.status === 'completed') {
     return {
       open: false,
       message:

@@ -1262,6 +1262,7 @@
 <link rel="stylesheet" href="css/social-feature.css">
 <link rel="stylesheet" href="css/storyline-page.css">
 <script src="js/social-bridge.js"></script>
+<link rel="stylesheet" href="css/tbb-role-badges.css">
 </head>
 
 <body data-social-feature="baddie-profile">
@@ -2969,6 +2970,7 @@ async function loadSharedPages(profileUserId, isOwner) {
       const name = profile.display_name?.trim() || "TBB Baddie";
 
       $("profileName").textContent = name;
+      void import('./js/tbb-role-badges.js').then(m => m.mountRoleBadges(document.getElementById('profileName'), profile.user_id));
       void db.rpc('tbb_p7_profile_roles',{target:profile.user_id}).then(({data})=>{let el=document.getElementById('p7ProfileRoles');if(!el){el=document.createElement('p');el.id='p7ProfileRoles';$('profileName').after(el)}el.textContent=(data||[]).map(r=>r.label).join(' · ')});
 
       $("profileUsername").textContent = profile.username

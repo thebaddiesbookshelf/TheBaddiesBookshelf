@@ -550,6 +550,7 @@ a{color:inherit;text-decoration:none}
 <script type="module" src="js/site-navigation.js"></script>
 <link rel="stylesheet" href="css/social-feature.css">
 <script src="js/social-bridge.js"></script>
+<link rel="stylesheet" href="css/tbb-role-badges.css">
 </head>
 
 <body data-social-feature="baddie-directory">
@@ -764,6 +765,7 @@ a{color:inherit;text-decoration:none}
 <script type="module">
 
 import {db,requireAccess,logout} from "./js/auth.js";
+import {fetchRoleBadges,renderRoleBadges} from "./js/tbb-role-badges.js";
 import {loadVanityDiary} from "./js/vanity-diary.js";
 import {loadVanityQuotes} from "./js/vanity-quotes.js";
 import {loadVanityWriting} from "./js/vanity-writing.js";
@@ -925,6 +927,8 @@ async function loadDirectory(){
     if(error) throw error;
 
     members = data || [];
+    const roleMap = await fetchRoleBadges(members.map(member => member.user_id));
+    members.forEach(member => { member.websiteRoles = roleMap.get(member.user_id) || []; });
 
     await Promise.all(
       members.map(async member=>{
@@ -1022,6 +1026,7 @@ profileLink.title =
 
 nameHeading.append(profileLink);
 card.append(nameHeading);
+renderRoleBadges(nameHeading, member.websiteRoles || []);
 
 // Keep the existing @username.
 card.append(el("div", "handle", handle(member)));
@@ -1128,6 +1133,7 @@ async function openProfile(member){
   $("modalFullProfile").href="baddie-profile.html?user="+encodeURIComponent(member.user_id);
 
   $("modalName").textContent = displayName(member);
+  renderRoleBadges(document.getElementById('modalName'), member.websiteRoles || []);
   $("modalHandle").textContent = handle(member);
   $("modalBio").textContent =
     member.bio?.trim() || "This Baddie hasn't added a bio yet.";

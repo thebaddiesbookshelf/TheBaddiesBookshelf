@@ -749,6 +749,7 @@ input:focus,textarea:focus,button:focus-visible {
 <link rel="stylesheet" href="css/site-navigation.css">
 <script type="module" src="js/site-navigation.js"></script>
 <link rel="stylesheet" href="css/workspaces.css">
+<link rel="stylesheet" href="css/tbb-role-badges.css">
 </head>
 <body data-tbb-workspace="vanity">
 <tbb-site-nav></tbb-site-nav>
@@ -2673,6 +2674,7 @@ try {
     }
 
     await loadProfile();
+    void import('./js/tbb-role-badges.js').then(m => m.mountRoleBadges(document.getElementById('cardName'), currentUser.id));
       await loadAnnouncements();
       await loadVanityDiary(currentUser.id);
       await loadVanityQuotes(currentUser.id);
@@ -2749,6 +2751,6 @@ window.addEventListener("pagehide",releasePreviewUrl);
 init();
 </script>
 <script type="module" src="js/writing-reader-bootstrap.js"></script>
-<script>if(Date.now() >= Date.parse("2027-01-02T06:00:00Z")){document.getElementById("legacyTile").hidden=false;document.querySelectorAll('.dashboard-card').forEach(card=>{if(card.querySelector('a[href^="brl-"]'))card.hidden=true;});}</script><style>.dashboard-card[hidden]{display:none!important}</style></body>
+<script>if(Date.now() >= Date.parse("2027-01-01T18:00:00Z")){document.getElementById("legacyTile").hidden=false;document.querySelectorAll('.dashboard-card').forEach(card=>{if(card.querySelector('a[href^="brl-"]'))card.hidden=true;});}</script><style>.dashboard-card[hidden]{display:none!important}</style></body>
 </html>
 
