@@ -86,10 +86,10 @@ const adminGroups = [
   { label:'Members', icon:'♙', links:[['Guest List','#memberships'],['Role Desk','#roleDesk'],['Staff Desk','#staffDesk'],['Team Studio','#teamStudio']] },
   { label:'Book Vault', icon:'▤', links:[['Library Management','#libraryManagement'],['Book Entry Studio','#bookEditor'],['Cover Closet','#coverCloset'],['Audiobook Studio','#audiobookStudio'],['Tag Studio','#tagStudio'],['CSV Import Studio','#csvImportStudio']] },
   { label:'Activities', icon:'◈', links:[['Activities Studio','#activitiesStudio'],['Challenge Design Studio','#challengeDesignStudio'],['Fred’s Mission Control','#brlMissionControl']] },
-  { label:'Moderation', icon:'◫', links:[['Moderation Suite','#moderationSuite'],['Cover Story Reports','cover-story-moderation.html'],['Vanity Mail Reports','vanity-mail-reports.html']] },
+  { label:'Moderation', icon:'◫', links:[['Moderation Desk','#moderationSuite']] },
   { label:'Communications', icon:'✉', links:[['Baddie Post','#baddiePost'],['Pink Press','#pinkPressStudio']] },
   { label:'Creative Studio', icon:'✦', links:[['Emoji Vault','#emojiVault'],['Homepage Studio','#homepageStudio']] },
-  { label:'Headquarters', icon:'⚙', links:[['Doll HQ Shortcuts','#headquarters'],['My Vanity','member.html']] },
+  { label:'Headquarters', icon:'⚙', links:[['Doll HQ Shortcuts','#headquarters'],['Discord Hub & Rewards','#discordRewardsDesk'],['My Vanity','member.html']] },
 ];
 
 export function mountAdminWorkspace({ onPanel } = {}) {
@@ -230,8 +230,9 @@ export function mountAdminWorkspace({ onPanel } = {}) {
 const memberGroups = [
   { label:'Overview', links:[['Overview','#campus']] },
   { label:'Profile & Library Card', links:[['Library Card','#libraryCard'],['Baddie Era','#baddieEra']] },
-  { label:'Shared Pages', links:[['Between Her Pages','#vanityDiarySection'],['Words Worth Keeping','#vanityQuoteSection'],['Her Written World','#vanityWritingSection']] },
-  { label:'Settings', links:[['Discord Account','#discordConnection'],['Friendship Preferences','#friendshipPreferences'],['Profile Privacy','#profilePrivacy']] },
+  { label:'Shared Pages', links:[['Shared Pages','#sharedPagesLanding'],['Between Her Pages','#vanityDiarySection'],['Words Worth Keeping','#vanityQuoteSection'],['Her Written World','#vanityWritingSection']] },
+  { label:'The Baddie Vault™', links:[['The Baddie Vault','#discordConnection']] },
+  { label:'Settings', links:[['Settings','#vanitySettingsLanding'],['Friendship Preferences','#friendshipPreferences'],['Profile Privacy','#profilePrivacy']] },
   { label:'Baddie Post', links:[['Announcements','#baddiePost']] },
 ];
 
@@ -259,11 +260,12 @@ function buildVanityOverview(campus) {
   avatar.hidden = true;
   const fallback = node('span','✦','vanity-mini-avatar');
   const words = node('div');
-  const name = node('h3','Your Baddie Name');
+  const name = node('p','Your Baddie Name','muted');
   const username = node('p','@username','muted');
-  words.append(name,username);
+  words.append(node('h3','My Library Card™'),name,username);
+  name.className='vanity-overview-real-name';
   identity.append(avatar,fallback,words);
-  mini.append(identity,node('p','Your Library Card and personal profile.','muted'));
+  mini.append(identity,node('p','My reader identity, favorites and personal profile.','muted'));
   const profileActions = node('div','','vanity-tile-actions');
   profileActions.append(anchor('View / edit library card','#libraryCard','vanity-quick-link'),anchor('My Profile','baddie-profile.html','vanity-quick-link'));
   mini.append(profileActions);
@@ -321,7 +323,35 @@ function buildVanityOverview(campus) {
   golden.classList.add('vanity-quick-tile');
   const description = golden.querySelector('p');
   if (description) description.textContent = 'Your invite-only space for exclusive conversations and polls.';
-  grid.replaceChildren(mini,bookshelf,social,league,activity,golden);
+  const wallet = node('article','','panel tbb-wallet vanity-rewards-overview');
+  const walletHeader = node('div','','tbb-wallet-header');
+  const walletTitle = node('div');
+  walletTitle.append(node('h3','The Baddie Vault™'),node('p','My little stash of TBB treasures.','muted'));
+  walletHeader.append(walletTitle,anchor('Open Vault →','#discordConnection','tbb-wallet-action'));
+  const balances = node('div','','tbb-wallet-grid');
+  for (const [label,key] of [['Bookmarks','bookmarks'],['Charms','charms'],['Trinkets','trinkets']]) {
+    const tile=node('div','','tbb-wallet-tile');
+    const value=node('strong','—');value.id='summary-reward-'+key;
+    const tileLabel=node('span',({'bookmarks':'♧ ','charms':'♡ ','trinkets':'◇ '})[key]+label);
+    tile.append(tileLabel,value);balances.append(tile);
+  }
+  const walletStatus=node('p','Checking your vault…','tbb-wallet-meta');walletStatus.id='summaryRewardStatus';
+  const walletMeta=node('div','','wallet-meta-row');walletMeta.append(node('p','♡ Powered by The Book Fairy','tbb-wallet-meta'),walletStatus);
+  wallet.append(walletHeader,balances,walletMeta);
+  const archives=node('article','','panel vanity-quick-tile vanity-archive-overview');
+  const archiveStatus=node('p','Checking your archives…','muted');archiveStatus.id='archivistPreviewStatus';
+  const archivePreview=node('div','','archive-grid');archivePreview.id='archivistPreview';
+  const archiveActions=node('div','','vanity-tile-actions');
+  archiveActions.append(anchor('View all badges →','#archivistCollection','vanity-quick-link'));
+  archives.append(node('h3','My Archives™'),node('p','Badges, achievements & keepsakes from The Archivist.','muted'),archiveStatus,archivePreview,archiveActions);
+  const pages=shortcut('Shared Pages','My diary, saved quotes and writing space.',[
+    ['Between Her Pages','#vanityDiarySection'],['Words Worth Keeping','#vanityQuoteSection'],['Her Written World','#vanityWritingSection']
+  ],'✧');
+  const legacy=byId('legacyTile');
+  const retired=Date.now()>=Date.parse('2027-01-01T18:00:00Z');
+  league.hidden=retired;
+  if(legacy)legacy.hidden=!retired;
+  grid.replaceChildren(wallet,mini,archives,bookshelf,social,activity,league,...(legacy?[legacy]:[]),pages,golden);
   campus.querySelector('h2').textContent = 'My Baddie Universe';
   return mini;
 }
@@ -353,10 +383,23 @@ export function mountVanityWorkspace() {
   if (originalPanel) {
     const editor = node('details','','workspace-editor vanity-profile-editor');
     editor.append(node('summary','Edit Library Card'));
-    originalPanel.before(editor);
+    const customizer=node('article','','panel profile-customizer');
+    customizer.append(node('h3','Personalize My Card'),node('p','Profile picture, display name, username, bio, reader type, favorites and current read.','muted'));
+    originalPanel.before(customizer);
     editor.append(originalPanel);
+    const era=node('div','','profile-customizer-era');
+    era.append(node('h3','Choose Your Baddie Era™'),node('p','Five Baddies. Five aesthetics. One family.','muted'),anchor('Change your aesthetic','#baddieEra','vanity-quick-link'));
+    customizer.append(editor,era);
   }
-  if (hero) hero.classList.add('vanity-compact-hero');
+  if (hero) {
+    hero.classList.add('vanity-compact-hero');
+    const greeting=node('div','','vanity-hero-greeting');
+    const mark=node('span','✧','vanity-hero-avatar');mark.setAttribute('aria-hidden','true');
+    const greetingText=node('div');
+    greetingText.append(node('strong','Hey, Baddie!'),node('span','Welcome home','muted'));
+    greeting.append(mark,greetingText);
+    hero.append(greeting);
+  }
   main.classList.add('workspace-ready');
   panelRouter({
     main, panels, defaultId:'campus',
@@ -367,7 +410,7 @@ export function mountVanityWorkspace() {
         else a.removeAttribute('aria-current');
       });
       subtabs.replaceChildren();
-      subtabs.hidden = group.links.length<2;
+      subtabs.hidden = group.links.length<2 || ['libraryCard','sharedPagesLanding','vanitySettingsLanding'].includes(id);
       for (const [label,href] of group.links) {
         const a = anchor(label,href,'vanity-subtab');
         if (target(href)===id) a.setAttribute('aria-current','page');

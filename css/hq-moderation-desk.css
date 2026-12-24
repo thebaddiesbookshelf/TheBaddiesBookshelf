@@ -1,0 +1,32 @@
+/* Native Doll Headquarters moderation desk. Existing dark/pink TBB palette. */
+#moderationSuite [hidden]{display:none!important}
+#moderationSuite .refine-heading{margin-bottom:14px}
+#moderationSuite .refine-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#moderationSuite .refine-tabs button{min-width:0;line-height:1.25;padding:12px 8px;overflow-wrap:anywhere}
+#moderationSuite .refine-panel{padding:18px;min-width:0}
+#moderationSuite .mod-case{margin:9px 0;padding:0;border:1px solid #774266;overflow:hidden;background:linear-gradient(135deg,#2b1632,#211124)}
+#moderationSuite .mod-case-summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;padding:13px 36px 13px 15px;min-width:0}
+#moderationSuite .mod-case-summary::-webkit-details-marker{display:none}
+#moderationSuite .mod-case-summary::after{content:'+';position:absolute;right:13px;color:#ff96cf;font-weight:800;font-size:20px}
+#moderationSuite .mod-case[open]>.mod-case-summary::after{content:'−'}
+#moderationSuite .mod-case[open]>.mod-case-summary{border-bottom:1px solid #794467;background:#3c2040}
+#moderationSuite .mod-case-title{display:grid;gap:3px;min-width:0}
+#moderationSuite .mod-case-title strong{color:#ffe2f4;overflow-wrap:anywhere}
+#moderationSuite .mod-status{display:inline-block;border-radius:999px;padding:5px 10px;color:#ffb8dd;background:#4b2247;font-size:12px;border:1px solid #985685;white-space:nowrap}
+#moderationSuite .mod-case-body{padding:15px;overflow-wrap:anywhere}
+#moderationSuite .mod-case-body p{margin:8px 0}
+#moderationSuite .mod-toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:10px 0}
+#moderationSuite .mod-toolbar label{flex:1;min-width:140px;max-width:300px;font-weight:700}
+#moderationSuite .mod-toolbar select{display:block;width:100%;margin:6px 0 0}
+#moderationSuite .mod-actions,#moderationSuite .closet-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#moderationSuite .mod-detail{margin:8px 0;padding:9px 12px;background:#190d20;border-radius:8px;min-width:0}
+#moderationSuite .mod-detail small{font-weight:700;color:#e2acd0}
+#moderationSuite .mod-detail p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#moderationSuite .hq-report-body{overflow-wrap:anywhere;margin:10px 0}
+#moderationSuite .mod-danger{background:#6f2948;border-color:#d687a1}
+#moderationSuite .mod-ids{margin:12px 0}
+#moderationSuite .mod-ids summary{cursor:pointer;color:#edb9d8;font-size:13px}
+#moderationSuite .mod-empty{padding:22px;text-align:center;border:1px dashed #794467;border-radius:10px;color:#e0bfd4}
+#moderationSuite .refine-pager,#moderationSuite .closet-pager{flex-wrap:wrap}
+#moderationSuite :is(button,summary,a):focus-visible{outline:2px solid #ffb5e0;outline-offset:2px}
+@media(max-width:700px){#moderationSuite .refine-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#moderationSuite .refine-panel{padding:12px}#moderationSuite .mod-toolbar label{max-width:none}#moderationSuite .mod-case-summary{gap:7px;padding:12px 29px 12px 10px}#moderationSuite .mod-case-body{padding:10px}#moderationSuite .mod-status{white-space:normal;text-align:center}}

@@ -189,7 +189,7 @@ function mount(host) {
       ['My Vanity™', 'member.html'],
       ['My Storyline™', 'my-storyline.html#profile'],
       ['My Bookshelf', 'bookshelf.html'],
-      ['Discord Hub & Rewards', 'discord-hub.html'],
+      ['The Baddie Vault', 'member.html#discordConnection'],
       ['The Inner Circle™', 'inner-circle.html#besties'],
       ...(brlRetired ? [] : [['My Reading Stats', 'brl-my-stats.html']]),
       ['Settings', 'member.html#profilePrivacy'],

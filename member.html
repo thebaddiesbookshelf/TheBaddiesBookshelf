@@ -749,6 +749,9 @@ input:focus,textarea:focus,button:focus-visible {
 <link rel="stylesheet" href="css/site-navigation.css">
 <script type="module" src="js/site-navigation.js"></script>
 <link rel="stylesheet" href="css/workspaces.css">
+<link rel="stylesheet" href="css/discord-rewards.css">
+<link rel="stylesheet" href="css/vanity-archives.css">
+<link rel="stylesheet" href="css/vanity-polish.css">
 <link rel="stylesheet" href="css/tbb-role-badges.css">
 </head>
 <body data-tbb-workspace="vanity">
@@ -806,15 +809,29 @@ input:focus,textarea:focus,button:focus-visible {
 
 <p id="message" class="notice" role="status" aria-live="polite"></p>
 <section class="section panel" id="discordConnection" aria-labelledby="discordConnectionTitle">
-  <h2 id="discordConnectionTitle">Discord Account</h2><p><a href="discord-hub.html">Discord Hub &amp; Rewards</a></p>
+  <div class="tbb-wallet" id="rewardWallet">
+    <div class="tbb-wallet-header">
+      <div><h2 id="discordConnectionTitle">The Baddie Vault&trade;</h2><p>My little stash of TBB treasures.</p></div>
+      <button type="button" class="tbb-wallet-action" id="rewardRefresh">Refresh balances</button>
+    </div>
+    <div class="tbb-wallet-grid">
+      <div class="tbb-wallet-tile"><span><i class="fa-solid fa-bookmark" aria-hidden="true"></i> Bookmarks</span><strong id="reward-bookmarks">—</strong></div>
+      <div class="tbb-wallet-tile"><span><i class="fa-solid fa-heart" aria-hidden="true"></i> Charms</span><strong id="reward-charms">—</strong></div>
+      <div class="tbb-wallet-tile"><span><i class="fa-solid fa-gem" aria-hidden="true"></i> Trinkets</span><strong id="reward-trinkets">—</strong></div>
+    </div>
+    <div class="wallet-meta-row"><p class="tbb-wallet-meta">♡ Powered by The Book Fairy &middot; Last synced: <span id="rewardLastReceived">—</span></p><p id="rewardWalletStatus" role="status">Checking your vault…</p></div>
+  </div>
+  <div class="panel discord-account-card"><h3>↗ Discord Account</h3>
   <p class="muted">Link Discord to your existing TBB account — no new account needed.</p>
   <button class="btn" id="connectDiscord" type="button" disabled>Connect Discord</button>
   <p id="discordLinkStatus" class="muted" role="status" aria-live="polite">Checking your connection…</p>
+  <p><a href="discord-hub.html">Other Discord features</a></p>
+  </div>
 </section>
 
 <section class="section" id="libraryCard">
   <div class="section-head">
-    <h2>💋 My Library Card</h2>
+    <h2>My Library Card&trade;</h2>
     <span class="pill">My Profile</span>
   </div>
 
@@ -831,6 +848,7 @@ input:focus,textarea:focus,button:focus-visible {
         <div class="preview-handle" id="cardUsername">@username</div>
         <p class="preview-bio muted" id="cardBio">Your bookish bio goes here.</p>
 
+        <div class="profile-fields">
         <div class="preview-label">Reader Type</div>
         <p class="preview-value" id="cardReaderType">—</p>
         <div class="preview-label">Favorite Genres</div>
@@ -844,6 +862,7 @@ input:focus,textarea:focus,button:focus-visible {
 
         <div class="preview-label">Currently Reading</div>
         <p class="preview-value" id="cardReading">—</p>
+        </div>
 
         <p class="helper">✦ Your card updates as you type. Save to keep your changes.</p>
       </div>
@@ -1032,6 +1051,16 @@ input:focus,textarea:focus,button:focus-visible {
     </div>
 
   </div>
+  <article class="archive-collection" id="archivistCollection">
+    <div class="tbb-wallet-header">
+      <div><h2>My Archives&trade;</h2><p class="muted">Badges, achievements and keepsakes collected around TBB.</p></div>
+      <button class="tbb-wallet-action" id="archivistRefresh" type="button">Refresh badges</button>
+    </div>
+    <p id="archivistStatus" role="status">Checking your archives…</p>
+    <div id="archivistBadges" class="archive-grid"></div>
+    <p class="tbb-wallet-meta">Powered by The Archivist &middot; Last synced: <span id="archivistLastReceived">—</span></p>
+    <p class="tbb-wallet-meta">Visit The Library &rarr; #library-card in Discord for badge claims.</p>
+  </article>
 </section>
 
 <section class="section" id="baddieEra">
@@ -1541,6 +1570,22 @@ input:focus,textarea:focus,button:focus-visible {
 
 <!-- END BADDIE PROFILES™ PRIVACY SETTINGS -->
 
+<section class="section" id="sharedPagesLanding">
+  <div class="section-head"><h2>Shared Pages</h2><span class="pill">My personal spaces</span></div>
+  <div class="vanity-landing-grid">
+    <article class="panel vanity-quick-tile"><div class="vanity-tile-title"><span class="vanity-tile-icon" aria-hidden="true">✎</span><h3>Between Her Pages&trade;</h3></div><p>My diary entries, memories and reflections.</p><div class="vanity-tile-actions"><a class="vanity-quick-link" href="#vanityDiarySection">Diary</a></div></article>
+    <article class="panel vanity-quick-tile"><div class="vanity-tile-title"><span class="vanity-tile-icon" aria-hidden="true">❞</span><h3>Words Worth Keeping&trade;</h3></div><p>Quotes and little pieces of stories I love.</p><div class="vanity-tile-actions"><a class="vanity-quick-link" href="#vanityQuoteSection">Quote vault</a></div></article>
+    <article class="panel vanity-quick-tile landing-wide"><div class="vanity-tile-title"><span class="vanity-tile-icon" aria-hidden="true">✧</span><h3>Her Written World&trade;</h3></div><p>My original writing, drafts and shared pieces.</p><div class="vanity-tile-actions"><a class="vanity-quick-link" href="#vanityWritingSection">Writing space</a></div></article>
+  </div>
+</section>
+<section class="section" id="vanitySettingsLanding">
+  <div class="section-head"><h2>Settings</h2><span class="pill">My account</span></div>
+  <div class="vanity-landing-grid">
+    <article class="panel vanity-quick-tile"><h3>Friendship Preferences</h3><p>Choose how other Baddies can connect with you.</p><div class="vanity-tile-actions"><a class="vanity-quick-link" href="#friendshipPreferences">Edit preferences</a></div></article>
+    <article class="panel vanity-quick-tile"><h3>Profile Privacy&trade;</h3><p>Control what others can see on your Library Card and shared pages.</p><div class="vanity-tile-actions"><a class="vanity-quick-link" href="#profilePrivacy">Privacy settings</a></div></article>
+    <article class="panel vanity-quick-tile landing-wide"><h3>Discord Account</h3><p>Manage your identity used for treasures and archives.</p><div class="vanity-tile-actions"><a class="vanity-quick-link" href="#discordConnection">Open The Baddie Vault</a></div></article>
+  </div>
+</section>
 <section class="section" id="vanityDiarySection">
   <div class="section-head">
     <h2>💌 Between Her Pages™</h2>
@@ -1629,10 +1674,11 @@ input:focus,textarea:focus,button:focus-visible {
 
 <section class="section" id="baddiePost">
   <div class="section-head">
-    <h2>📣 The Baddie Post™</h2>
+    <h2>The Baddie Post™</h2><span class="pill">Announcements</span>
   </div>
   <div class="panel">
-    <p class="muted">Straight from the TBB administration desk.</p>
+    <h3>♧ Community announcements</h3>
+    <p class="muted">Published bookshelf updates and notices from TBB.</p>
     <div id="announcements" aria-live="polite">
       Loading announcements...
     </div>
@@ -2638,6 +2684,8 @@ async function init() {
     currentUser = access.user;
     mountVanityWorkspace();
     void initializeDiscordLink(currentUser.id);
+    void import('./js/discord-rewards.js').then(m=>m.mountRewardWallet(currentUser.id)).catch(()=>{ document.getElementById('rewardWalletStatus').textContent='Rewards unavailable. Please refresh.'; });
+    void import('./js/archivist-wallet.js').then(m=>m.mountArchivist(currentUser.id)).catch(()=>{ document.getElementById('archivistStatus').textContent='Archives unavailable. Please refresh.'; });
     void refreshMailBadge();
     
 // ==========================================

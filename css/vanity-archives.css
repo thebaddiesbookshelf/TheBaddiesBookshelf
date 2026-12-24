@@ -1,0 +1,22 @@
+.vanity-workspace-content #campus .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vanity-workspace-content .dashboard-grid .vanity-rewards-overview{grid-column:1/-1;margin:0;min-height:0}
+.vanity-rewards-overview .tbb-wallet-grid{grid-template-columns:1.35fr 1fr 1fr}
+.vanity-rewards-overview .tbb-wallet-tile strong{font-size:clamp(1.3rem,3vw,2.2rem)}
+.vanity-rewards-overview .tbb-wallet-header h3{font-family:Georgia,serif;font-size:24px;color:#ffe3f1}
+.vanity-archive-overview,.archive-collection{background:linear-gradient(135deg,#34203a,#241727);border:1px solid #825474;border-radius:14px;color:#ffeaf5}
+.vanity-archive-overview .archive-grid{display:flex;gap:14px;flex-wrap:wrap}
+.archive-collection{padding:clamp(15px,3vw,25px);margin-top:18px;scroll-margin-top:90px}
+.archive-collection h3,.vanity-archive-overview h3{color:#ffcee6}
+.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:14px;margin:14px 0}
+.archive-badge{text-align:center;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border:1px solid #6d4869;border-radius:10px;background:#2b1c33;overflow-wrap:anywhere}
+.vanity-archive-overview .archive-badge{width:85px;padding:5px;border:0;background:transparent;font-size:12px}
+.archive-medal{width:78px;height:78px;display:grid;place-items:center;position:relative;margin:0 auto}
+.vanity-archive-overview .archive-medal{width:52px;height:52px}
+.archive-medal img{width:100%;height:100%;object-fit:contain;grid-area:1/1}
+.archive-medal-fallback{grid-area:1/1;border:2px solid #d6a5dd;color:#f7c8e9;background:#55375d;width:100%;height:100%;display:grid;place-items:center;border-radius:50%;font-size:24px}
+.archive-medal-fallback[hidden]{display:none}
+.archive-description,.archive-date{color:#e0bed5;font-size:12px;line-height:1.45;margin:0}
+.archive-collection .tbb-wallet-header{margin-bottom:8px}
+@media(max-width:600px){.vanity-workspace-content #campus .dashboard-grid{grid-template-columns:minmax(0,1fr)}.vanity-rewards-overview .tbb-wallet-grid{grid-template-columns:1fr 1fr}.vanity-rewards-overview .tbb-wallet-tile:first-child{grid-column:1/-1}.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vanity-workspace-content #campus .dashboard-grid > [hidden]{display:none!important}
+#archivistDeskLast{font-size:1rem;overflow-wrap:anywhere}

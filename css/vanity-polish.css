@@ -1,0 +1,123 @@
+/* Vanity only. Override the standalone sign-in stylesheet's width and centering. */
+body[data-tbb-workspace="vanity"]{display:block;place-items:initial;padding:0;margin:0;min-height:100vh;overflow-x:hidden;color:var(--text);background:radial-gradient(ellipse at 92% 0%,color-mix(in srgb,var(--accent) 15%,var(--bg)),transparent 60%),var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body[data-tbb-workspace="vanity"] main.shell.workspace-ready{width:min(1200px,calc(100% - 48px));max-width:1200px;margin:0 auto;padding:26px 0 40px;min-width:0;display:block}
+body[data-tbb-workspace="vanity"] main.shell .vanity-workspace-content{min-width:0;width:100%}
+body[data-tbb-workspace="vanity"] main.shell :is(.panel,.preview,.workspace-editor){width:100%;max-width:none;min-width:0;box-sizing:border-box}
+body[data-tbb-workspace="vanity"] main.shell .panel{border-radius:13px;padding:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 90%,var(--light) 10%),var(--surface));border:1px solid var(--border);box-shadow:none;margin:0}
+body[data-tbb-workspace="vanity"] main.shell .panel p{font-size:13px;line-height:1.55}
+body[data-tbb-workspace="vanity"] main.shell :is(h1,h2){font-family:Georgia,"Times New Roman",serif;letter-spacing:-.35px;color:var(--light)}
+body[data-tbb-workspace="vanity"] main.shell h2{font-size:24px;color:color-mix(in srgb,var(--light) 75%,white)}
+body[data-tbb-workspace="vanity"] main.shell h3{font-size:16px;color:var(--light)}
+body[data-tbb-workspace="vanity"] main.shell .section-head{margin:0 0 12px;align-items:center}
+body[data-tbb-workspace="vanity"] main.shell .vanity-workspace-content > .section{width:100%;max-width:none;margin:0}
+body[data-tbb-workspace="vanity"] main.shell .vanity-compact-hero{width:100%;border:0;padding:6px 0 18px;margin:0;background:transparent;display:flex;flex-direction:column;align-items:flex-start;box-shadow:none}
+body[data-tbb-workspace="vanity"] main.shell .vanity-compact-hero .eyebrow{display:none}
+body[data-tbb-workspace="vanity"] main.shell .vanity-compact-hero h1{font-size:clamp(32px,5vw,49px);margin:0 0 7px;color:color-mix(in srgb,var(--light) 75%,white)}
+body[data-tbb-workspace="vanity"] main.shell .vanity-compact-hero p{margin:0 0 8px;color:var(--muted);font-size:14px}
+body[data-tbb-workspace="vanity"] main.shell .vanity-compact-hero .pill{padding:3px 9px;font-size:11px}
+body[data-tbb-workspace="vanity"] main.shell .vanity-tabs{margin:0 0 20px;padding:0 0 13px;gap:7px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:none;justify-content:flex-start}
+body[data-tbb-workspace="vanity"] main.shell .vanity-tab{flex:0 0 auto;min-height:38px;justify-content:center;padding:9px 15px;font-weight:600;font-size:13px;background:var(--surface);border:1px solid var(--border);border-radius:8px}
+body[data-tbb-workspace="vanity"] main.shell .vanity-tab[aria-current="page"]{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 52%,var(--surface)),color-mix(in srgb,var(--accent) 30%,var(--surface)));border-color:color-mix(in srgb,var(--light) 65%,var(--border));color:#fff6fb}
+body[data-tbb-workspace="vanity"] main.shell .vanity-subtabs{margin-top:0;background:transparent;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:0 0 10px;gap:7px}
+body[data-tbb-workspace="vanity"] main.shell .vanity-subtab{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:8px 12px;font-weight:500}
+body[data-tbb-workspace="vanity"] main.shell .vanity-subtab[aria-current="page"]{background:color-mix(in srgb,var(--accent) 33%,var(--surface));color:#fff6fb}
+body[data-tbb-workspace="vanity"] #campus .dashboard-grid{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;justify-items:stretch}
+body[data-tbb-workspace="vanity"] #campus .dashboard-grid>.vanity-quick-tile{width:100%;max-width:none;min-height:0;margin:0;padding:16px;gap:8px}
+body[data-tbb-workspace="vanity"] #campus .dashboard-grid>.vanity-rewards-overview{grid-column:1/-1;width:100%;max-width:none}
+body[data-tbb-workspace="vanity"] #campus .vanity-quick-tile .vanity-tile-actions{margin:10px 0 0;gap:6px}
+body[data-tbb-workspace="vanity"] #campus .vanity-quick-link{font-size:12px;font-weight:500;border-radius:20px;padding:6px 10px;background:color-mix(in srgb,var(--alt) 85%,var(--light));color:var(--text)}
+body[data-tbb-workspace="vanity"] #campus .vanity-profile-tile .vanity-quick-link{border-radius:7px}
+body[data-tbb-workspace="vanity"] #campus .vanity-profile-tile .vanity-quick-link:first-child{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 55%,var(--surface)),color-mix(in srgb,var(--accent) 32%,var(--surface)));border-color:var(--light)}
+body[data-tbb-workspace="vanity"] #campus .vanity-mini-identity>:is(img,.vanity-mini-avatar){width:50px;height:50px;flex-basis:50px;border-radius:50%;border:2px solid color-mix(in srgb,var(--light) 70%,var(--border))}
+body[data-tbb-workspace="vanity"] #campus .vanity-tile-icon{width:20px;height:20px;flex:0 0 20px;background:transparent;border:0;font-size:18px;line-height:1}
+body[data-tbb-workspace="vanity"] #campus .vanity-quick-tile .vanity-tile-title{gap:7px}
+body[data-tbb-workspace="vanity"] #campus .vanity-archive-overview .archive-grid{min-height:68px;margin:3px 0;gap:10px}
+body[data-tbb-workspace="vanity"] #campus .vanity-archive-overview .archive-grid:empty{min-height:0;margin:0}
+body[data-tbb-workspace="vanity"] #campus .golden-shelf-card{border-color:#b18d62}
+body[data-tbb-workspace="vanity"] main.shell :is(.vanity-rewards-overview,#rewardWallet){width:100%;max-width:none;background:radial-gradient(ellipse at 0% 0%,#5b2d4e,#2c1c35 65%,#26192e);border:1px solid #965e84;border-radius:14px;padding:18px;margin:0;box-shadow:none}
+body[data-tbb-workspace="vanity"] main.shell .tbb-wallet-header h2,body[data-tbb-workspace="vanity"] main.shell .vanity-rewards-overview h3{font:600 24px/1.2 Georgia,serif;color:#ffe4f3}
+body[data-tbb-workspace="vanity"] main.shell .tbb-wallet-header p{margin:5px 0 0;color:#dfc0d7;font-size:12px}
+body[data-tbb-workspace="vanity"] main.shell .tbb-wallet-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+body[data-tbb-workspace="vanity"] main.shell .tbb-wallet-grid{grid-template-columns:1.35fr 1fr 1fr;gap:12px;margin:14px 0}
+body[data-tbb-workspace="vanity"] main.shell .tbb-wallet-tile{border-radius:10px;padding:13px;background:linear-gradient(135deg,#663b56,#38273e);border-color:#976582}
+body[data-tbb-workspace="vanity"] main.shell .tbb-wallet-tile:nth-child(2){background:linear-gradient(135deg,#604978,#3a2b46)}
+body[data-tbb-workspace="vanity"] main.shell .tbb-wallet-tile:nth-child(3){background:linear-gradient(135deg,#72465c,#402b40)}
+body[data-tbb-workspace="vanity"] main.shell .tbb-wallet-tile span{text-transform:uppercase;font-size:11px;letter-spacing:.45px;font-weight:500;color:#fbe0ee}
+body[data-tbb-workspace="vanity"] main.shell .tbb-wallet-tile strong{font-size:clamp(22px,3.4vw,34px);line-height:1.2;font-weight:700;margin-top:5px}
+body[data-tbb-workspace="vanity"] main.shell .tbb-wallet-action{margin:0;background:linear-gradient(135deg,#a13e79,#783c6b);border:1px solid #bd7aa4;color:#fff6fb;border-radius:8px;white-space:normal;padding:8px 13px;font-size:13px;font-weight:600}
+body[data-tbb-workspace="vanity"] main.shell .wallet-meta-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+body[data-tbb-workspace="vanity"] main.shell .wallet-meta-row p{margin:0;font-size:12px;color:#dfc5d8}
+body[data-tbb-workspace="vanity"] main.shell #discordConnection{border:0;background:none;padding:0}
+body[data-tbb-workspace="vanity"] main.shell #discordConnection .discord-account-card{margin-top:12px}
+body[data-tbb-workspace="vanity"] main.shell #discordConnection .discord-account-card p{margin:8px 0;color:var(--muted)}
+body[data-tbb-workspace="vanity"] main.shell #discordConnection #connectDiscord{margin:6px 0 0;padding:8px 12px;border-radius:20px;font-size:12px}
+body[data-tbb-workspace="vanity"] main.shell .library-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+body[data-tbb-workspace="vanity"] main.shell .preview{position:static;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 85%,var(--light)),var(--surface));overflow:hidden}
+body[data-tbb-workspace="vanity"] main.shell .preview-banner{height:118px;background:radial-gradient(ellipse at 14% 28%,color-mix(in srgb,var(--accent) 45%,#f9d5eb),transparent 65%),linear-gradient(110deg,color-mix(in srgb,var(--accent) 65%,var(--surface)),#7a509b,color-mix(in srgb,var(--light) 65%,var(--accent)))}
+body[data-tbb-workspace="vanity"] main.shell .preview-banner::after{content:"The Baddies Bookshelf ✦";font:italic 24px Georgia,serif;text-transform:none;letter-spacing:0;position:absolute;inset:0;display:grid;place-items:center;color:#fff0f8}
+body[data-tbb-workspace="vanity"] main.shell .preview-content{padding:16px 18px 20px}
+body[data-tbb-workspace="vanity"] main.shell .avatar-wrap{width:78px;height:78px;border-radius:50%;margin-top:-50px;border:3px solid color-mix(in srgb,var(--light) 65%,var(--border));font-size:28px}
+body[data-tbb-workspace="vanity"] main.shell .preview-name{font-family:system-ui,sans-serif;font-size:23px;margin:9px 0 3px}
+body[data-tbb-workspace="vanity"] main.shell .preview-bio{font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+body[data-tbb-workspace="vanity"] main.shell .profile-fields{display:grid;grid-template-columns:minmax(100px,32%) minmax(0,1fr);gap:9px 10px;margin:15px 0}
+body[data-tbb-workspace="vanity"] main.shell .profile-fields .preview-label{margin:0;text-transform:none;letter-spacing:0;font-size:12px;line-height:1.5;font-weight:600}
+body[data-tbb-workspace="vanity"] main.shell .profile-fields :is(.preview-value,.genre-tags){margin:0;font-size:12px;line-height:1.55}
+body[data-tbb-workspace="vanity"] main.shell .profile-fields .genre-tags{align-items:flex-start;gap:4px}
+body[data-tbb-workspace="vanity"] main.shell .profile-fields .genre-tags span{padding:3px 6px;font-size:11px}
+body[data-tbb-workspace="vanity"] main.shell .profile-customizer{align-self:stretch}
+body[data-tbb-workspace="vanity"] main.shell .profile-customizer p{color:var(--muted);margin:5px 0 10px}
+body[data-tbb-workspace="vanity"] main.shell .profile-customizer .vanity-profile-editor{border:0;border-radius:0;background:none;margin:12px 0}
+body[data-tbb-workspace="vanity"] main.shell .profile-customizer .vanity-profile-editor summary{background:transparent;border:0;color:var(--light);padding:7px 0;font-weight:500}
+body[data-tbb-workspace="vanity"] main.shell .profile-customizer .profile-customizer-era{border-top:1px solid var(--border);padding-top:13px;margin-top:12px}
+body[data-tbb-workspace="vanity"] main.shell .profile-customizer .profile-customizer-era a{display:inline-flex;border-radius:20px;padding:5px 10px}
+body[data-tbb-workspace="vanity"] main.shell .profile-customizer .vanity-profile-editor>.panel{padding:8px 0 0;background:transparent;border:0}
+body[data-tbb-workspace="vanity"] main.shell .archive-collection{width:100%;max-width:none;margin:14px 0 0;padding:17px;border:1px solid var(--border);border-radius:13px;background:linear-gradient(135deg,var(--alt),var(--surface))}
+body[data-tbb-workspace="vanity"] main.shell .archive-collection .tbb-wallet-header h2{font-family:Georgia,serif}
+body[data-tbb-workspace="vanity"] main.shell .archive-collection .archive-grid:empty{margin:0}
+body[data-tbb-workspace="vanity"] main.shell .vanity-landing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body[data-tbb-workspace="vanity"] main.shell .vanity-landing-grid .landing-wide{grid-column:1/-1}
+body[data-tbb-workspace="vanity"] main.shell .vanity-landing-grid .vanity-quick-tile{min-height:0}
+body[data-tbb-workspace="vanity"] main.shell .vanity-landing-grid .vanity-tile-icon{width:20px;height:20px;flex:0 0 20px;background:none;font-size:18px}
+body[data-tbb-workspace="vanity"] main.shell .vanity-landing-grid .vanity-tile-actions{margin-top:10px}
+body[data-tbb-workspace="vanity"] main.shell .vanity-landing-grid .vanity-quick-link{border-radius:20px;font-weight:500;padding:5px 10px}
+body[data-tbb-workspace="vanity"] main.shell #baddiePost>.panel{padding:18px}
+body[data-tbb-workspace="vanity"] main.shell #baddiePost>.panel>.muted{margin:5px 0 12px}
+body[data-tbb-workspace="vanity"] main.shell #baddiePost #announcements .announcement{border-top:1px solid var(--border);border-bottom:0;padding:14px 0}
+body[data-tbb-workspace="vanity"] main.shell [hidden]{display:none!important}
+@media(max-width:780px){body[data-tbb-workspace="vanity"] main.shell.workspace-ready{width:calc(100% - 28px);padding:18px 0 32px}body[data-tbb-workspace="vanity"] main.shell .vanity-tabs{gap:6px}body[data-tbb-workspace="vanity"] main.shell .vanity-tab{flex:0 1 auto;padding:9px 10px;min-height:40px;font-size:12px}body[data-tbb-workspace="vanity"] main.shell .library-layout{grid-template-columns:1fr}}
+@media(max-width:600px){body[data-tbb-workspace="vanity"] #campus .dashboard-grid,body[data-tbb-workspace="vanity"] main.shell .vanity-landing-grid{grid-template-columns:minmax(0,1fr)}body[data-tbb-workspace="vanity"] main.shell .tbb-wallet-grid{grid-template-columns:1fr 1fr}body[data-tbb-workspace="vanity"] main.shell .tbb-wallet-tile:first-child{grid-column:1/-1}body[data-tbb-workspace="vanity"] main.shell :is(.vanity-rewards-overview,#rewardWallet){padding:14px}body[data-tbb-workspace="vanity"] main.shell .preview-banner::after{font-size:22px}body[data-tbb-workspace="vanity"] main.shell .profile-fields{grid-template-columns:minmax(90px,32%) minmax(0,1fr)}}
+body[data-tbb-workspace="vanity"] main.shell .vanity-compact-hero{position:relative}
+body[data-tbb-workspace="vanity"] main.shell .vanity-hero-greeting{position:absolute;right:0;top:15px;display:flex;align-items:center;gap:10px;font-size:14px}
+body[data-tbb-workspace="vanity"] main.shell .vanity-hero-avatar{display:grid;place-items:center;width:43px;height:43px;border:2px solid color-mix(in srgb,var(--light) 70%,var(--border));border-radius:50%;background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--accent) 55%,var(--light)),var(--alt));color:var(--light);font-size:24px}
+body[data-tbb-workspace="vanity"] main.shell .vanity-hero-greeting span.muted{display:block;font-size:12px}
+@media(min-width:781px){body[data-tbb-workspace="vanity"] main.shell .vanity-compact-hero{padding-right:180px}}
+@media(max-width:780px){body[data-tbb-workspace="vanity"] main.shell .vanity-hero-greeting{display:none}}
+
+/* Original Vanity navigation */
+body[data-tbb-workspace="vanity"] main.shell .vanity-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 8px;
+    background: #201526;
+    border: 1px solid #65405b;
+    border-radius: 12px;
+}
+
+body[data-tbb-workspace="vanity"] main.shell .vanity-tab {
+    flex: 1 1 0;
+    background: transparent;
+    border-color: transparent;
+    font-weight: 700;
+}
+
+body[data-tbb-workspace="vanity"] main.shell .vanity-tab[aria-current="page"] {
+    background: #61334f;
+    border-color: #9b547a;
+}
+
+@media (max-width: 760px) {
+    body[data-tbb-workspace="vanity"] main.shell .vanity-tab {
+        flex: 1 1 130px;
+    }
+}
