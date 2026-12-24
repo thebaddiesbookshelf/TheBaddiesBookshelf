@@ -1,0 +1,59 @@
+/* TBB Book of the Month – one homepage feature, managed inside Homepage Studio. */
+.tbb-bom-section[hidden],.bom-studio [hidden],.bom-dialog[hidden]{display:none!important}
+.tbb-bom-section{box-sizing:border-box;max-width:1100px;margin:34px auto 48px;padding:0 20px;color:#ffe8f5;font:15px/1.55 system-ui,sans-serif}
+.tbb-bom-heading{text-align:center;margin-bottom:16px}
+.tbb-bom-heading h2{font-family:Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.65rem);color:#ffb5dd}
+.bom-card{--bom-pink:#ff9ad0;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);align-items:start;gap:24px;padding:24px;border:1px solid #995482;border-radius:20px;background:radial-gradient(ellipse at 0 0,#50224655,transparent 75%),#21132a;color:#ffe8f5;box-shadow:0 12px 32px #0004;min-width:0;text-align:left}
+.bom-card *, .bom-studio *, .bom-dialog *{box-sizing:border-box}
+.bom-book-cover{width:100%;height:auto;max-width:190px;max-height:300px;object-fit:contain;display:block;border:1px solid #98708e;border-radius:9px;background:#140c19}
+.bom-cover-empty{width:100%;max-width:190px;aspect-ratio:2/3;border-radius:9px;background:linear-gradient(150deg,#52264b,#281c35);display:grid;place-items:center;color:#e5b6d4;text-align:center;padding:12px}
+.bom-info{min-width:0}
+.bom-month{display:inline-block;color:#f49ac2;font-weight:800;letter-spacing:.11em;font-size:12px;text-transform:uppercase;margin:0 0 6px}
+.bom-card h3{margin:0 0 4px;color:#ffe3f2;font:700 clamp(1.55rem,4vw,2.2rem)/1.15 Georgia,serif;overflow-wrap:anywhere}
+.bom-byline{margin:6px 0 10px;color:#e7b8d5;font-size:14px;overflow-wrap:anywhere}
+.bom-synopsis{margin:10px 0;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.bom-synopsis details{margin-top:8px}
+.bom-synopsis summary{cursor:pointer;color:#ffadd6;font-weight:700}
+.bom-dates-display{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.bom-dates-display span{display:inline-block;border:1px solid #774664;background:#190e20;padding:5px 10px;border-radius:10px;color:#f4cedf;font-size:12px}
+.bom-link,.bom-studio button,.bom-dialog button{display:inline-flex;justify-content:center;align-items:center;gap:7px;font:700 14px/1.3 system-ui,sans-serif;text-decoration:none;color:#fff2fa;background:linear-gradient(135deg,#b9367e,#84316a);border:1px solid #b6649e;border-radius:9px;padding:10px 14px;cursor:pointer}
+.bom-link:hover,.bom-studio button:hover,.bom-dialog button:hover{background:#a74089}
+.bom-link:focus-visible,.bom-studio button:focus-visible,.bom-dialog button:focus-visible{outline:2px solid #ffbce2;outline-offset:3px}
+.bom-studio button:disabled{opacity:.45;cursor:not-allowed}
+.bom-studio{margin-top:22px;border:1px solid #8a4b76;border-radius:14px;padding:16px;background:#25152b;font:14px/1.5 system-ui,sans-serif;color:#ffe8f5}
+.bom-studio>summary{cursor:pointer;color:#f49ac2;font-weight:750;font-size:17px}
+.bom-studio p{margin:8px 0;color:#deb8d0}
+.bom-toolbar,.bom-actions,.bom-editor-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.bom-toolbar{margin-bottom:12px;align-items:end}
+.bom-toolbar label{flex:1;min-width:145px}
+.bom-editor-head{justify-content:space-between;margin:12px 0}
+.bom-editor-head h2,.bom-editor-head h3{margin:0;color:#ffb5dd}
+.bom-form{display:grid;gap:12px}
+.bom-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bom-dates{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bom-studio label{display:block;font-weight:650;color:#f2cbe2}
+.bom-studio :is(input,select,textarea){display:block;margin:5px 0 0;width:100%;min-width:0;box-sizing:border-box;font:inherit;background:#170e1f;color:#ffe8f5;border:1px solid #895978;padding:9px;border-radius:8px}
+.bom-cover-preview{max-width:130px;min-width:0}
+.bom-publish-live{color:#a2efb7;font-weight:700}
+.bom-publish-draft{color:#edc18c;font-weight:700}
+dialog.bom-dialog[open]{position:fixed!important;inset:0!important;margin:auto!important;transform:none!important;width:min(740px,calc(100vw - 26px));height:fit-content;max-height:88dvh;overflow:auto;background:#24152d;color:#ffe7f5;border:1px solid #aa699b;padding:18px;border-radius:15px;font:14px/1.5 system-ui,sans-serif}
+dialog.bom-dialog::backdrop{background:#0d0716d9;backdrop-filter:blur(5px)}
+@media(max-width:600px){.bom-card{grid-template-columns:1fr;text-align:center;padding:16px;gap:12px}.bom-book-cover,.bom-cover-empty{margin-inline:auto;max-width:160px}.bom-synopsis{text-align:left}.bom-dates-display{justify-content:center}.bom-fields,.bom-dates{grid-template-columns:1fr}.bom-cover-preview .bom-book-cover,.bom-cover-preview .bom-cover-empty{margin-inline:0}.tbb-bom-section{padding:0 12px}}
+
+.bom-dates{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.bom-card button.bom-synopsis-toggle {
+    background: transparent;
+    border: 0;
+    padding: 5px 0;
+    color: #ffadd6;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.bom-synopsis-toggle::before {
+    content: "+";
+}
+.bom-synopsis-toggle[aria-expanded="true"]::before {
+    content: "-";
+}

@@ -13,10 +13,13 @@ const PRIVACY_FIELDS = [
   ['profileVisibility', 'profile_visibility'],
   ['bookshelfVisibility', 'bookshelf_visibility'],
   ['activityVisibility', 'activity_visibility'],
-  ['favoritesVisibility', 'favorites_visibility']
+  ['favoritesVisibility', 'favorites_visibility'],
+  ['readingStoryMode', 'reading_story_mode']
 ];
 
 const ALLOWED_VALUES = new Set(['members', 'friends']);
+const READING_MODES = new Set(['ask','auto','off']);
+const isAllowed=(column,value)=>(column==='reading_story_mode'?READING_MODES:ALLOWED_VALUES).has(value);
 
 let loadVersion = 0;
 let privacyReady = false;
@@ -61,7 +64,7 @@ function readPrivacyValues() {
       );
     }
 
-    if (!ALLOWED_VALUES.has(select.value)) {
+    if (!isAllowed(columnName,select.value)) {
       throw new Error(
         `Unsupported privacy value for ${columnName}.`
       );
@@ -100,7 +103,7 @@ export async function loadProfilePrivacy(userId) {
         'profile_visibility,' +
         'bookshelf_visibility,' +
         'activity_visibility,' +
-        'favorites_visibility'
+        'favorites_visibility,reading_story_mode'
       )
       .eq('user_id', userId)
       .maybeSingle();
@@ -126,7 +129,7 @@ export async function loadProfilePrivacy(userId) {
 
       const value = data[columnName];
 
-      if (!ALLOWED_VALUES.has(value)) {
+      if (!isAllowed(columnName,value)) {
         throw new Error(
           `Unsupported privacy value for ${columnName}.`
         );
@@ -211,7 +214,7 @@ export async function saveProfilePrivacy() {
         'profile_visibility,' +
         'bookshelf_visibility,' +
         'activity_visibility,' +
-        'favorites_visibility'
+        'favorites_visibility,reading_story_mode'
       )
       .single();
 

@@ -62,6 +62,7 @@
     </style>
 <link rel="stylesheet" href="css/site-navigation.css">
 <script type="module" src="js/site-navigation.js"></script>
+<link rel="stylesheet" href="css/monthly-book.css">
 </head>
 
 <body>
@@ -348,7 +349,12 @@
              WHATS ON OUR SHELVES
         ======================================================= -->
 
-        <section class="content-section currently-reading-section">
+        <section id="tbbMonthlyBook" class="tbb-bom-section" aria-labelledby="tbbBomTitle" hidden>
+    <div class="tbb-bom-heading"><h2 id="tbbBomTitle">TBB Book of the Month™</h2></div>
+    <div id="tbbBomContent"></div>
+</section>
+
+<section class="content-section currently-reading-section">
 
             <div class="section-heading">
                 <span class="heading-decoration">✦</span>
@@ -1445,5 +1451,6 @@
     <script src="js/back-to-top.js" defer></script>
 
 <script type="module" src="js/homepage-content.js"></script>
+<script type="module" src="js/monthly-book.js"></script>
 </body>
 </html>

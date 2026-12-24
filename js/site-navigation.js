@@ -219,7 +219,7 @@ function mount(host) {
     copyBadges();
   }
 
-  let socialUser=null,socialBusy=false,socialCount=null,socialTimer=null;
+  let socialUser=null,socialBusy=false,socialCount=null,socialTimer=null,socialPending=false,socialDebounce=null,socialChannel=null,socialChannelSerial=0;
   function copyBadges(){
     if(socialCount===null)return;
     const link=account.querySelector('a[href="inner-circle.html#besties"]');
@@ -231,15 +231,97 @@ function mount(host) {
       badge.setAttribute('aria-label',socialCount+' unread social updates');
     }
   }
-  async function refreshSocialCount(){
-    if(!socialUser||document.hidden||socialBusy)return;
-    const id=socialUser;socialBusy=true;
-    try{const c=await getSocialCounts(db,id);if(id===socialUser){if(c.notifications!==null&&c.mail!==null){socialCount=c.notifications+c.mail;copyBadges();}await bell.refresh(id,c);}}
-    finally{socialBusy=false;}
+  // TBB live bell: private refresh signals, original RLS-protected counts.
+  function queueSocialRefresh(){
+    if(!socialUser||document.hidden)return;
+    if(socialDebounce!==null)return;
+    socialDebounce=setTimeout(()=>{
+      socialDebounce=null;
+      void refreshSocialCount();
+    },250);
   }
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshSocialCount();});
-  window.addEventListener('pagehide',()=>clearInterval(socialTimer));
-  socialTimer=setInterval(refreshSocialCount,25000);
+  async function refreshSocialCount(){
+    if(!socialUser||document.hidden)return;
+    if(socialBusy){socialPending=true;return;}
+    const id=socialUser;socialBusy=true;
+    try{
+      const c=await getSocialCounts(db,id);
+      if(id===socialUser){
+        if(c.notifications!==null&&c.mail!==null){
+          socialCount=c.notifications+c.mail;copyBadges();
+        }
+        await bell.refresh(id,c);
+      }
+    }catch(error){
+      console.warn('TBB notification refresh unavailable:',error?.message||error);
+    }finally{
+      socialBusy=false;
+      if(socialPending){socialPending=false;queueSocialRefresh();}
+    }
+  }
+  function stopSocialLive(){
+    const previous=socialChannel;
+    socialChannel=null;
+    if(previous)void db.removeChannel(previous).catch(()=>{});
+    if(socialDebounce!==null)clearTimeout(socialDebounce);
+    socialDebounce=null;
+    socialPending=false;
+  }
+  function startSocialLive(){
+    if(!socialUser||socialChannel)return;
+    const id=socialUser;
+    try{
+      const channel=db.channel('tbb-bell-'+id+'-'+(++socialChannelSerial));
+      socialChannel=channel;
+      for(const topic of [id,'announcements']){
+        for(const event of ['INSERT','UPDATE']){
+          channel.on('postgres_changes',{
+            event,schema:'public',table:'tbb_bell_refresh_signals',
+            filter:'topic=eq.'+topic
+          },()=>{
+            if(socialUser===id&&socialChannel===channel)queueSocialRefresh();
+          });
+        }
+      }
+      channel.subscribe(state=>{
+        if(socialUser!==id||socialChannel!==channel)return;
+        if(state==='SUBSCRIBED')queueSocialRefresh();
+        // Supabase reconnects automatically; polling covers disconnects.
+      });
+    }catch(error){
+      stopSocialLive();
+      console.warn('TBB live bell unavailable; polling remains active.');
+    }
+  }
+  function setSocialUser(id){
+    if(socialUser!==id){
+      stopSocialLive();
+      socialUser=id;
+      socialCount=null;
+      account.querySelectorAll('.badge').forEach(b=>b.remove());
+    }
+    bell.setUser(id);
+    if(id)startSocialLive();
+  }
+  const startSocialTimer=()=>{
+    if(socialTimer===null)socialTimer=setInterval(refreshSocialCount,25000);
+  };
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden){startSocialLive();queueSocialRefresh();}
+  });
+  window.addEventListener('focus',queueSocialRefresh);
+  window.addEventListener('online',()=>{startSocialLive();queueSocialRefresh();});
+  window.addEventListener('storage',e=>{
+    if(socialUser&&e.key==='tbb-notifications-announcement-seen-v1:'+socialUser)
+      queueSocialRefresh();
+  });
+  window.addEventListener('pagehide',()=>{
+    clearInterval(socialTimer);socialTimer=null;stopSocialLive();
+  });
+  window.addEventListener('pageshow',()=>{
+    startSocialTimer();startSocialLive();queueSocialRefresh();
+  });
+  startSocialTimer();
 
   setAccount({ signedIn:false });
   let sequence = 0;
@@ -250,20 +332,20 @@ function mount(host) {
       const { data, error } = await db.auth.getSession();
       if (error) throw error;
       signedIn = Boolean(data?.session);
+      if (version !== sequence) return;
       if (!signedIn) {
-        socialUser=null;socialCount=null;bell.setUser(null);
+        setSocialUser(null);
         if (version === sequence) setAccount({ signedIn:false });
         return;
       }
       const access = await getAccess();
       if (version !== sequence) return;
       if (!access.user || access.status !== 'approved') {
-        socialUser=null;socialCount=null;bell.setUser(null);
+        setSocialUser(null);
         setAccount({ signedIn:true, approved:false });
         return;
       }
-      if(socialUser!==access.user.id)socialCount=null;
-      socialUser=access.user.id;bell.setUser(socialUser);
+      setSocialUser(access.user.id);
       setAccount({ signedIn:true, approved:true, admin:access.admin });
       void refreshSocialCount();
       // These optional routes are exposed only if their own existing checks pass.
@@ -278,7 +360,7 @@ function mount(host) {
       });
     } catch {
       if (version !== sequence) return;
-      socialUser=null;socialCount=null;bell.setUser(null);
+      setSocialUser(null);
       setAccount({ signedIn, approved:false });
       if (signedIn) showStatus('Account access could not be verified. Refresh to try again.');
     }

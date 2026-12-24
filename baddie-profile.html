@@ -1786,6 +1786,7 @@
   <script type="module">
 import {loadDirectoryFriendship} from "./js/directory-friends.js";
     import { db, requireAccess } from "./js/auth.js";
+    import {attachLiveStoryFeed} from "./js/reading-live-feed.js";
     
     import {
     fetchCoverStoryPosts
@@ -2652,6 +2653,7 @@ let timelinePage = 0;
 let timelinePosts = [];
 let timelineRenderer = null;
 let timelineLoading = false;
+let stopLiveTimeline=null;
 
 /* ============================================
    TBB — BADDIE PROFILE™ READING TAB
@@ -3072,6 +3074,19 @@ $("notice").hidden = true;
 $("profileApp").hidden = false;
 
 await loadProfileTimeline(false);
+stopLiveTimeline?.();
+stopLiveTimeline=attachLiveStoryFeed({
+ db,feed:$("timelineFeed"),authorId:profile.user_id,
+ currentId:()=>timelinePosts[0]?.id??null,
+ isBusy:()=>timelineLoading,
+ canAuto:()=>timelinePage===0,
+ canView:async()=>{
+   const {data,error}=await db.rpc("tbb_can_view_profile_activity",{target_user_id:profile.user_id});
+   if(error)throw error;
+   return data===true;
+ },
+ refresh:()=>loadProfileTimeline(false)
+});
 
 } // Closes loadProfile()
 

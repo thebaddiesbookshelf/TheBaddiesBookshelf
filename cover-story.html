@@ -623,6 +623,7 @@ import {fetchRoleBadges,renderSocialRoles} from './js/tbb-role-badges.js';
 
     // Reuse the existing Phase 6 authentication and Supabase session.
     import { db, getAccess } from './js/auth.js';
+    import {attachLiveStoryFeed} from './js/reading-live-feed.js';
 
     const $ = id => document.getElementById(id);
 
@@ -631,6 +632,7 @@ import {fetchRoleBadges,renderSocialRoles} from './js/tbb-role-badges.js';
     let posts = [];
     let page = 0;
     let hasMore = false;
+    let postsLoading = false;
 
     const LIMIT = 12;
 
@@ -1062,6 +1064,9 @@ function setPostType(type) {
     }
 
     async function loadPosts(append = false) {
+      if(postsLoading)return;
+      postsLoading=true;
+      try {
       const offset = append ? page * LIMIT : 0;
 
       if (!append) {
@@ -1096,6 +1101,7 @@ function setPostType(type) {
       $('more').hidden = !hasMore;
 
       await renderPosts();
+      } finally {postsLoading=false;}
     }
 
     async function renderPosts() {
@@ -1755,12 +1761,13 @@ item.append(replyButton);
     // -------------------------------------------------
 
     $('refresh').addEventListener('click', () => {
+      if(postsLoading)return;
       page = 0;
       loadPosts(false);
     });
 
     $('more').addEventListener('click', async () => {
-      if (!hasMore) return;
+      if (!hasMore||postsLoading) return;
 
       page++;
       await loadPosts(true);
@@ -1795,6 +1802,13 @@ item.append(replyButton);
         clearNotice();
 
         await loadPosts(false);
+        attachLiveStoryFeed({
+          db,feed:$('feed'),
+          currentId:()=>posts[0]?.id??null,
+          isBusy:()=>postsLoading,
+          canAuto:()=>page===0,
+          refresh:()=>{page=0;return loadPosts(false);}
+        });
 
       } catch (error) {
         showError(error);

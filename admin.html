@@ -551,7 +551,7 @@
       scroll-margin-top: 22px
     }
 
-    
+
 .challenge-studio-link {
   display: inline-block;
   padding: 11px 17px;
@@ -659,6 +659,7 @@ function hqLabelRole(value) {
 @media(max-width:600px){.rd-grid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="css/team-studio.css">
+<link rel="stylesheet" href="css/monthly-book.css">
 </head>
 
 <body data-tbb-workspace="admin">
@@ -678,7 +679,7 @@ function hqLabelRole(value) {
         <a href="#moderationSuite">🛡️ Moderation</a><a href="cover-story-moderation.html">🎬 Cover Story Reports</a><a href="#staffDesk">🛡️ Staff Desk</a><a href="#coverCloset">📚
           Cover Closet</a>
         <a href="#activitiesStudio">🎲 Activities</a><a href="#roleDesk">💌 Role Desk</a><a href="#baddiePost">💌 Baddie
-          Post</a>       
+          Post</a>
       <a href="#challengeDesignStudio">🎨 Challenge Design Studio</a>
         <a href="#emojiVault">💋 Emoji Vault</a><a href="#headquarters">⚙️ Headquarters</a><a id="legacyArchiveShortcut" href="legacy-archive.html" hidden>✦ Legacy Archive</a>
       </nav>
@@ -1080,7 +1081,7 @@ function hqLabelRole(value) {
         completion, and member progress will be connected in the next activity build; saving a plan does not yet create
         a playable board.</p>
     </section>
-    
+
 <!-- ==========================================
      PHASE 10 — CHALLENGE DESIGN STUDIO™
      ========================================== -->
@@ -1127,7 +1128,7 @@ function hqLabelRole(value) {
       and member experience.
     </p>
 
-    
+
     <a
       href="challenge-studio.html?type=bingo"
       class="challenge-studio-link"
@@ -1417,7 +1418,7 @@ function hqLabelRole(value) {
       <div id="postMailList" aria-live="polite"></div>
       <p class="hq-note">Recipient inbox and read/unread controls will appear when The Vanity™ is built. Sending mail here stores it securely now.</p>
     </section>
-    
+
 <section class="admin-card" id="emojiVault">
   <h2>💋 The Emoji Vault™</h2>
   <p>Upload, name, publish, and manage TBB's custom reactions. A little extra attitude for every Baddie! 💗</p>
@@ -1464,7 +1465,7 @@ function hqLabelRole(value) {
   <div id="hqEmojiList" class="closet-results"></div>
 </section>
 
-    
+
     <section class="admin-card" id="teamStudio">
   <div class="team-studio">
     <div class="team-toolbar"><div><h2>Team Studio™</h2><p>Manage the Meet the Team directory and member introductions.</p></div><a class="team-button" href="meet-team.html" target="_blank" rel="noopener">View team page ↗</a></div>
@@ -1526,7 +1527,48 @@ function hqLabelRole(value) {
         <div class="hq-actions"><button id="saveHomepageContent" type="submit" disabled>Save homepage changes</button><button id="refreshHomepageContent" type="button">Reload saved content</button></div>
         <p id="homepageContentStatus" class="hq-small" role="status"></p>
       </form>
-    </section>
+<details class="bom-studio" id="bomStudio" open>
+    <summary>Book of the Month Studio™</summary>
+    <p>Select a month to edit its book. Publishing a new selection replaces the featured book on Home; prior months remain saved here.</p>
+    <div class="bom-toolbar">
+        <label>Month<input id="bomMonth" type="month" required></label>
+        <button id="bomLoad" type="button">Load / Start Month</button>
+        <label>Previous selections<select id="bomSavedMonths"><option value="">Select a saved month</option></select></label>
+    </div>
+    <p id="bomStudioStatus" role="status"></p>
+    <form id="bomForm" class="bom-form">
+        <div class="bom-editor-head">
+            <h3 id="bomEditorTitle">Monthly Selection</h3>
+            <span id="bomPublishState"></span>
+        </div>
+        <div class="bom-fields">
+            <label>Book title<input name="title" maxlength="250"></label>
+            <label>Author<input name="author" maxlength="200"></label>
+            <label>Genre<input name="genre" maxlength="150"></label>
+            <label>Fable discussion link<input name="fable_url" type="url" maxlength="2000" placeholder="https://..."></label>
+        </div>
+        <label>Synopsis<textarea name="synopsis" rows="4" maxlength="5000"></textarea></label>
+        <div class="bom-fields bom-dates">
+            <label>Reading starts<input name="reading_start" type="date"></label>
+            <label>Reading ends<input name="reading_end" type="date"></label>
+
+        </div>
+        <label>Book cover image URL<input name="cover_url" type="url" maxlength="2000" placeholder="https://..." ></label><p>Paste an HTTPS image URL or upload a cover below.</p><label>Book cover (PNG, JPEG or WebP; maximum 10 MB)<input id="bomCoverFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <div id="bomCoverPreview" class="bom-cover-preview"></div>
+        <div class="bom-actions">
+            <button type="submit" id="bomSave">Save Selection</button>
+            <button type="button" id="bomPreview">Preview</button>
+            <button type="button" id="bomPublish">Publish on Home</button>
+            <button type="button" id="bomUnpublish">Unpublish</button>
+        </div>
+    </form>
+</details>
+<dialog id="bomPreviewDialog" class="bom-dialog" aria-labelledby="bomPreviewTitle">
+    <div class="bom-editor-head"><h2 id="bomPreviewTitle">Book of the Month Preview</h2><button type="button" id="bomPreviewClose" aria-label="Close preview">✕</button></div>
+    <div id="bomPreviewContent"></div>
+</dialog>
+
+</section>
 
     <section class="admin-card" id="headquarters">
       <h2>⚙️ Doll HQ Shortcuts</h2>
@@ -2527,7 +2569,7 @@ for (const [label, status] of [
       }
       table.append(body); wrap.append(table);
     }
-    
+
 /* ==========================================
    THE EMOJI VAULT™
    ADMIN UPLOAD + REACTION MANAGEMENT
@@ -2934,7 +2976,7 @@ async function hqLoadEmojis() {
   );
 }
 
-    
+
     /* ACTIVITIES STUDIO — RESTORED FUNCTIONS */
 
     function activityReset() {
@@ -3468,7 +3510,7 @@ async function hqLoadEmojis() {
         baddiePost:async()=>{await Promise.all([postLoadAnnouncements(),postLoadRecipients()]);await postLoadSentMail();},
         emojiVault:()=>hqLoadEmojis(),
         teamStudio:()=>import('./js/team-studio.js').then(m=>m.initTeamStudio()),
-        homepageStudio:()=>{homepageEditor ||= mountHomepageEditor(); return homepageEditor.load();}
+        homepageStudio:()=>{homepageEditor ||= mountHomepageEditor(); return Promise.all([homepageEditor.load(),import('./js/monthly-book.js').then(m=>m.initMonthlyBookStudio())]);}
       };
       if(loaders[id]) return safeLoad(loaders[id]);
     }

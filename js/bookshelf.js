@@ -599,7 +599,8 @@ async function addBook(source,id) {
 
     await Promise.all([loadCollection(),stats()]);
     notify(`“${book.title}” was added to your Library! 💗`);
-    await readingStory(book,null,record);
+    const shareStatus=await readingStory(book,null,record,user.id);
+    if(shareStatus)notify(shareStatus);
   } catch(e) {
     console.error(e);
     notify(
@@ -745,7 +746,8 @@ async function saveEditor(ev) {
     $('bookEditor').close();
     await Promise.all([loadCollection(),stats()]);
     notify('Your reading record was saved! 💗');
-    await readingStory(storyBook,previous,changes);
+    const shareStatus=await readingStory(storyBook,previous,changes,user.id);
+    if(shareStatus)notify(shareStatus);
   } catch(e) {
     console.error(e);
     notify(e.message,true);
@@ -1472,6 +1474,7 @@ async function submitCommunity(ev) {
   }
 
   submitBusy = true;
+  const existingEntries=new Set(entries.map(e=>e.id));
 
   const btn = $('submitCommunityBook');
   btn.disabled = true;
@@ -1524,6 +1527,16 @@ async function submitCommunity(ev) {
     notify(
       `“${title}” is in your Library and the shared community catalog! 🎀`
     );
+
+    const createdEntry=entries.find(e=>{
+      if(!e.community_book_id||existingEntries.has(e.id))return false;
+      const book=catalog.get(entryKey(e));
+      return book?.title?.trim()===title&&book?.author?.trim()===author;
+    });
+    if(createdEntry){
+      const shareStatus=await readingStory(catalog.get(entryKey(createdEntry)),null,createdEntry,user.id);
+      if(shareStatus)notify(shareStatus);
+    }
 
     if ($('bookSearch').value.trim().length >= 2) {
       await search();
