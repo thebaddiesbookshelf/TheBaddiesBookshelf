@@ -83,7 +83,7 @@ function panelRouter({ main, panels, defaultId, onSelect }) {
 
 const adminGroups = [
   { label:'Control Room', icon:'⌂', links:[['Overview','#controlRoom']] },
-  { label:'Members', icon:'♙', links:[['Guest List','#memberships'],['Role Desk','#roleDesk'],['Staff Desk','#staffDesk']] },
+  { label:'Members', icon:'♙', links:[['Guest List','#memberships'],['Role Desk','#roleDesk'],['Staff Desk','#staffDesk'],['Team Studio','#teamStudio']] },
   { label:'Book Vault', icon:'▤', links:[['Library Management','#libraryManagement'],['Book Entry Studio','#bookEditor'],['Cover Closet','#coverCloset'],['Audiobook Studio','#audiobookStudio'],['Tag Studio','#tagStudio'],['CSV Import Studio','#csvImportStudio']] },
   { label:'Activities', icon:'◈', links:[['Activities Studio','#activitiesStudio'],['Challenge Design Studio','#challengeDesignStudio'],['Fred’s Mission Control','#brlMissionControl']] },
   { label:'Moderation', icon:'◫', links:[['Moderation Suite','#moderationSuite'],['Cover Story Reports','cover-story-moderation.html'],['Vanity Mail Reports','vanity-mail-reports.html']] },

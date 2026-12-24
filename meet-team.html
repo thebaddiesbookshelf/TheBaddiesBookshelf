@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meet the Team™ | The Baddies Bookshelf</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/site-navigation.css">
+<link rel="stylesheet" href="css/team-studio.css">
+<script type="module" src="js/site-navigation.js"></script>
+</head>
+<body class="tbb-team-page">
+<tbb-site-nav></tbb-site-nav>
+<main class="team-page">
+  <header class="team-hero">
+    <a class="team-back" href="about.html">← About TBB</a>
+    <h1>Meet the <span>Team™</span></h1>
+    <p>The Baddies behind The Baddies Bookshelf.</p>
+  </header>
+  <div id="teamPublicStatus" role="status" class="team-status">Loading our team…</div>
+  <section id="teamFounder" aria-label="Founder" hidden></section>
+  <section aria-label="Team directory">
+    <div class="team-toolbar">
+      <h2>Our Team</h2>
+      <input id="teamPublicSearch" type="search" aria-label="Search team members" placeholder="Find a Baddie">
+    </div>
+    <nav id="teamFilters" class="team-filters" aria-label="Filter team by position"></nav>
+    <div id="teamPublicGrid" class="team-grid"></div>
+    <div id="teamPublicPager" class="team-pager"></div>
+  </section>
+  <details class="team-departments">
+    <summary>Get to know our departments</summary>
+    <div id="teamDeptGrid" class="team-dept-grid"></div>
+    <p>While each role has its own responsibilities, TBB is a team. We all work toward the same goal: creating a community where people can read, connect, have fun and feel at home!</p>
+  </details>
+</main>
+<dialog id="teamPublicDialog" class="team-dialog" aria-labelledby="teamPublicDialogTitle">
+  <div class="team-dialog-top"><h2 id="teamPublicDialogTitle">Meet the Baddie</h2><button type="button" id="teamPublicClose" aria-label="Close introduction">✕</button></div>
+  <div id="teamPublicIntro"></div>
+</dialog>
+<footer class="team-footer">The Baddies Bookshelf · EST. 2023</footer>
+<script type="module" src="js/meet-team.js"></script>
+</body>
+</html>

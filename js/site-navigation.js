@@ -21,6 +21,7 @@ const groups = [
   ]],
   ['About', [
     ['About TBB', 'about.html'],
+    ['Meet the Team', 'meet-team.html'],
     ['Partners', 'partners.html'],
     ['Join Us', 'joinus.html'],
     ['Newsletter', 'https://the-baddies-newsletter.beehiiv.com/'],

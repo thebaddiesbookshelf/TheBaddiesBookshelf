@@ -658,6 +658,7 @@ function hqLabelRole(value) {
 .rd-editor .rd-check{display:flex;align-items:center;gap:8px;font-size:13px}
 @media(max-width:600px){.rd-grid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="css/team-studio.css">
 </head>
 
 <body data-tbb-workspace="admin">
@@ -1464,7 +1465,56 @@ function hqLabelRole(value) {
 </section>
 
     
-    <section class="admin-card" id="homepageStudio">
+    <section class="admin-card" id="teamStudio">
+  <div class="team-studio">
+    <div class="team-toolbar"><div><h2>Team Studio™</h2><p>Manage the Meet the Team directory and member introductions.</p></div><a class="team-button" href="meet-team.html" target="_blank" rel="noopener">View team page ↗</a></div>
+    <div class="team-studio-tabs"><button type="button" data-team-tab="teamStudioList" aria-pressed="true">Team Members</button><button type="button" data-team-tab="teamStudioEdit" aria-pressed="false">Edit Listing</button><button type="button" data-team-tab="teamStudioDept" aria-pressed="false">Departments</button></div>
+    <p id="teamStudioStatus" class="team-status" role="status"></p>
+    <div id="teamStudioList">
+      <div class="team-toolbar"><input id="teamStudioSearch" type="search" placeholder="Find team member" aria-label="Find team member"><button id="teamStudioNew" type="button" class="team-primary">+ Add Team Member</button><button id="teamStudioReload" type="button">Refresh</button></div>
+      <div id="teamStudioGrid" class="team-grid"></div><div id="teamStudioPager" class="team-pager"></div>
+    </div>
+    <div id="teamStudioEdit" hidden>
+      <form id="teamStudioForm" class="team-editor">
+        <h3 id="teamStudioEditorTitle">New Team Member</h3>
+        <label for="teamName">Display name</label><input id="teamName" required maxlength="100">
+        <label>Website departments</label><div id="teamPositions" class="team-checks"></div>
+        <p>These control the public team listing only. Assign account roles separately through Role Desk.</p>
+        <div class="team-intro-grid"><div><label for="teamOrder">Display order</label><input id="teamOrder" type="number" min="0" max="99999" value="100" required></div><div><label for="teamAccent">Personal accent color</label><input id="teamAccent" type="color" value="#f49ac2"><label class="team-check"><input id="teamUseAccent" type="checkbox">Use personal accent</label></div></div>
+        <label for="teamArtwork">Original team graphic (PNG, JPEG, WebP; up to 10 MB)</label>
+        <div id="teamArtworkPreview"></div><input id="teamArtwork" type="file" accept="image/png,image/jpeg,image/webp">
+        <button id="teamPrefillJaiyah" type="button" hidden>Use Jaiyah's supplied introduction</button>
+        <details open><summary>⁺ ⋆ ✧ The Essentials</summary><div id="teamFieldsEssentials" class="team-intro-grid"></div></details>
+        <details><summary>⁺ ⋆ ✧ Between the Pages</summary><div id="teamFieldsReading"></div></details>
+        <details><summary>⁺ ⋆ ✧ Beyond the Bookshelf</summary><div id="teamFieldsBeyond"></div></details>
+        <details><summary>⁺ ⋆ ✧ A Little Note from Me</summary><div id="teamFieldsNote"></div></details>
+        <details><summary>⁺ ⋆ ✧ My Little Corner</summary><div id="teamFieldsCorner"></div></details>
+        <label class="team-check"><input id="teamPublished" type="checkbox">Publish name, team positions and original graphic publicly; introduction remains approved-members-only.</label>
+        <p>Publish only artwork and introduction details the team member has agreed to share. Unpublishing preserves the listing and intro.</p>
+        <div class="team-editor-actions"><button type="submit" class="team-primary">Save Listing</button><button id="teamPreview" type="button">Preview Introduction</button><button id="teamUnpublish" type="button" hidden>Unpublish</button><button id="teamCancel" type="button">Back to Team Members</button></div>
+      </form>
+    </div>
+    <div id="teamStudioDept" hidden>
+      <form id="teamDeptForm" class="team-editor team-dept-editor">
+        <h3>Edit department description</h3>
+        <label for="teamDeptSelect">Department</label><select id="teamDeptSelect"></select>
+        <label for="teamDeptName">Label</label><input id="teamDeptName" required maxlength="80">
+        <label for="teamDeptTag">Tagline</label><input id="teamDeptTag" maxlength="180">
+        <label for="teamDeptDescription">Description</label><textarea id="teamDeptDescription" rows="5" maxlength="4000"></textarea>
+        <label for="teamDeptColor">Department color</label><input id="teamDeptColor" type="color">
+        <label class="team-check"><input id="teamDeptPublic" type="checkbox">Show in public directory</label>
+        <div class="team-editor-actions"><button type="submit" class="team-primary">Save Department</button></div>
+        <p>Changes here affect directory presentation, not permissions or assigned Role Desk badges.</p>
+      </form>
+    </div>
+    <dialog id="teamStudioPreviewDialog" class="team-dialog" aria-labelledby="teamStudioPreviewTitle">
+      <div class="team-dialog-top"><h2 id="teamStudioPreviewTitle">Introduction preview</h2><button id="teamStudioPreviewClose" type="button" aria-label="Close preview">✕</button></div>
+      <div id="teamStudioPreviewBody"></div>
+    </dialog>
+  </div>
+</section>
+
+<section class="admin-card" id="homepageStudio">
       <h2>✦ Homepage Studio</h2>
       <p>Update the homepage welcome and monthly theme without editing HTML. These fields are public text.</p>
       <form id="homepageContentForm" class="hq-form">
@@ -3417,6 +3467,7 @@ async function hqLoadEmojis() {
         staffDesk:()=>import('./js/hq-staff-desk.js').then(m=>m.loadStaffDesk()),
         baddiePost:async()=>{await Promise.all([postLoadAnnouncements(),postLoadRecipients()]);await postLoadSentMail();},
         emojiVault:()=>hqLoadEmojis(),
+        teamStudio:()=>import('./js/team-studio.js').then(m=>m.initTeamStudio()),
         homepageStudio:()=>{homepageEditor ||= mountHomepageEditor(); return homepageEditor.load();}
       };
       if(loaders[id]) return safeLoad(loaders[id]);
