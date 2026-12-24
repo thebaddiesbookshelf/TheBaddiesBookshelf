@@ -6,7 +6,7 @@ const fields = {
   theme_title: '.monthly-theme-content h2',
   theme_description: '.monthly-theme-content p',
 };
-const columns = Object.keys(fields).join(',');
+const columns = Object.keys(fields).join(',') + ',community_count';
 async function fetchContent() {
   const {data,error} = await db.from('tbb_homepage_content').select(columns).eq('id',1).maybeSingle();
   if (error) throw error;
@@ -17,14 +17,14 @@ async function fetchContent() {
 // Public text only: unchanged HTML is the fallback if migration is not installed.
 async function renderHomepage() {
   try {
-    const row = await fetchContent();
+    const row = await fetchContent(); if(Number.isInteger(row.community_count)) document.querySelectorAll('[data-community-count]').forEach(el=>{el.textContent=(Math.floor(row.community_count / 50) * 50).toLocaleString('en-US') + '+';});
     for(const [key,selector] of Object.entries(fields)) {
       const el=document.querySelector(selector);
       if(el && typeof row[key]==='string' && row[key].trim()) el.textContent=row[key];
     }
   } catch { /* The original homepage remains available. */ }
 }
-if(document.querySelector('.monthly-theme-content')) void renderHomepage();
+if(document.querySelector('.monthly-theme-content, [data-community-count]')) void renderHomepage();
 
 export function mountHomepageEditor() {
   const form=document.getElementById('homepageContentForm');
@@ -40,7 +40,7 @@ export function mountHomepageEditor() {
     try {
       const row=await fetchContent();
       for(const key of Object.keys(fields)) form.elements.namedItem(key).value=row[key]??'';
-      loaded=true;setStatus('Ready to edit. Save to publish your changes.');
+      form.elements.namedItem('community_count').value=row.community_count; loaded=true;setStatus('Ready to edit. Save to publish your changes.');
     } catch(error) {setStatus('Homepage Studio is unavailable. Run the included SQL migration, then reload. '+error.message,true);}
     finally {busy=false;disable();}
   }
@@ -51,7 +51,7 @@ export function mountHomepageEditor() {
     try {
       const access=await getAccess();
       if(!access.user||access.status!=='approved'||!access.admin) throw new Error('Admin access is required.');
-      const payload={};
+      const count=Number(form.elements.namedItem('community_count').value); if(!Number.isInteger(count)||count<0||count>2147483647) throw new Error('Enter a valid Baddie count.'); const payload={community_count:count};
       for(const key of Object.keys(fields)) payload[key]=form.elements.namedItem(key).value.trim()||null;
       const {data,error}=await db.from('tbb_homepage_content').update(payload).eq('id',1).select('id').maybeSingle();
       if(error) throw error;

@@ -1517,7 +1517,7 @@ function hqLabelRole(value) {
 <section class="admin-card" id="homepageStudio">
       <h2>✦ Homepage Studio</h2>
       <p>Update the homepage welcome and monthly theme without editing HTML. These fields are public text.</p>
-      <form id="homepageContentForm" class="hq-form">
+      <form id="homepageContentForm" class="hq-form"><label>Baddie community count<input name="community_count" type="number" min="0" max="2147483647" step="1" required></label><p class="hq-small">Updates Home and About Us together.</p>
         <label>Welcome description<textarea name="hero_description" maxlength="200" rows="3" placeholder="Leave blank to use the original homepage text"></textarea></label>
         <label>Current month<input name="theme_month" maxlength="30" placeholder="January"></label>
         <label>Theme title<input name="theme_title" maxlength="80" placeholder="Once Upon a Time"></label>
