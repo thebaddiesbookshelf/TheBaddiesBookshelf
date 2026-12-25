@@ -1,0 +1,18 @@
+.tbb-maintenance-banner,.tbb-maintenance-preview{box-sizing:border-box;color:#fff0fa;background:linear-gradient(110deg,#4b233e,#2a2038);border:1px solid #9b668c;border-radius:12px;padding:12px 18px;font:inherit;line-height:1.5}
+.tbb-maintenance-banner{width:min(1180px,calc(100% - 32px));margin:12px auto;display:flex;flex-direction:column;gap:3px}
+.tbb-maintenance-banner strong,.tbb-maintenance-preview strong{color:#ffc4e6;display:block;font-size:1rem}
+.tbb-maintenance-banner span{font-size:.9rem}
+.tbb-maintenance-banner small,.tbb-maintenance-preview small{color:#edc6e1;font-size:.8rem}
+.tbb-maintenance-preview p{margin:4px 0}
+.tbb-maintenance-banner[hidden],.tbb-maintenance-preview[hidden],#maintenanceFeatureFields[hidden],#maintenanceReturn[hidden]{display:none!important}
+.maintenance-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:8px 0}
+.maintenance-checks label{display:flex!important;align-items:center;gap:8px;padding:8px;border:1px solid #754968;border-radius:8px}
+.maintenance-checks input[type=checkbox]{width:auto!important;margin:0;accent-color:#e778b2}
+.maintenance-page{background:radial-gradient(ellipse at top,#39233c 0,#170d1c 45%,#0f0a13 100%);color:#fae8f6;margin:0;min-height:100dvh;font-family:system-ui,sans-serif;display:grid;place-items:center;padding:16px;box-sizing:border-box}
+.maintenance-page main{box-sizing:border-box;width:min(100%,620px);padding:28px;text-align:center;border:1px solid #855478;border-radius:18px;background:#26192e;box-shadow:0 20px 70px #0005}
+.maintenance-page img{width:80px;height:80px;object-fit:contain;border-radius:10px;margin:0 auto 16px}
+.maintenance-page h1{font-family:Georgia,serif;color:#ffd1e9;font-size:clamp(1.7rem,4vw,2.5rem);margin:12px 0}
+.maintenance-page p{line-height:1.65;margin:12px 0}
+.maintenance-page .maintenance-page-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0}
+.maintenance-page a{color:#ffe7f5;background:#65314f;border:1px solid #a96391;border-radius:8px;padding:9px 14px;text-decoration:none}
+.maintenance-page small{color:#dfbbd9}

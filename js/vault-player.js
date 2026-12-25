@@ -1,6 +1,6 @@
 
 import { db } from './auth.js';
-import { AUDIO_BUCKET } from './vault-model.js';
+import { AUDIO_BUCKET, safeAudioUrl } from './vault-model.js';
 
 export function createVaultPlayer(userId) {
     const $ = id => document.getElementById(id);
@@ -235,21 +235,20 @@ export function createVaultPlayer(userId) {
         status.textContent = 'Loading chapter...';
 
         try {
-            const { data, error } = await db.storage
-                .from(AUDIO_BUCKET)
-                .createSignedUrl(
-                    tracks[index].storage_path,
-                    3600
-                );
-
-            if (request !== serial) return;
-
-            if (error || !data?.signedUrl) {
-                throw error ||
-                    new Error('Playback URL unavailable.');
+            const track=tracks[index];
+            let playbackUrl;
+            if(track.external_url){
+                playbackUrl=safeAudioUrl(track.external_url);
+                if(!playbackUrl)throw new Error('Invalid direct audio URL.');
+                expiresAt=0;
+            }else{
+                const {data,error}=await db.storage.from(AUDIO_BUCKET).createSignedUrl(track.storage_path,3600);
+                if(request!==serial)return;
+                if(error||!data?.signedUrl)throw error||new Error('Playback URL unavailable.');
+                playbackUrl=data.signedUrl;
+                expiresAt=Date.now()+3600000;
             }
-
-            expiresAt = Date.now() + 3600000;
+            if(request!==serial)return;
 
             pending = {
                 request,
@@ -257,7 +256,7 @@ export function createVaultPlayer(userId) {
                 autoplay
             };
 
-            audio.src = data.signedUrl;
+            audio.src = playbackUrl;
             audio.load();
 
         } catch {
@@ -757,7 +756,7 @@ export function createVaultPlayer(userId) {
 
     // Open audiobook
 
-    function open(book, bookTracks, coverUrl) {
+    function open(book, bookTracks, coverUrl, options = {}) {
         if (!bookTracks?.length) return;
 
         if (
@@ -781,6 +780,11 @@ export function createVaultPlayer(userId) {
         clearSleep();
 
         currentBook = book;
+        const external=$('player-external-link'),redirect=safeAudioUrl(book.audio_redirect_url);
+        if(external){
+            external.hidden=!redirect;
+            if(redirect)external.href=redirect;else external.removeAttribute('href');
+        }
 
         tracks = [...bookTracks].sort(
             (a, b) => a.track_no - b.track_no
@@ -832,6 +836,25 @@ export function createVaultPlayer(userId) {
         );
 
         index = savedIndex < 0 ? 0 : savedIndex;
+        // Pop-out handoff restores the existing player's controls and deadline.
+        const handoffRate=Number(options.rate);
+        if([.75,1,1.25,1.5,1.75,2].includes(handoffRate)){
+            speed.value=String(handoffRate);
+            audio.defaultPlaybackRate=handoffRate;
+            audio.playbackRate=handoffRate;
+        }
+        let shouldAutoplay=options.autoplay!==false;
+        if(options.sleepAtChapter){
+            sleepAtChapter=true;sleep.value='chapter';
+        }else if(Number.isFinite(options.sleepDeadline)&&options.sleepDeadline>0){
+            const remaining=options.sleepDeadline-Date.now();
+            if(remaining>0&&remaining<=3600000){
+                sleepDeadline=options.sleepDeadline;
+                sleep.value=['5','10','15','30','45','60'].includes(String(options.sleepSelection))?String(options.sleepSelection):'60';
+                sleepTimeout=setTimeout(checkSleep,remaining);
+            }else if(remaining<=0){shouldAutoplay=false;}
+        }
+        updateSleepStatus();
 
         panel.hidden = false;
 
@@ -850,7 +873,7 @@ export function createVaultPlayer(userId) {
                     ? 0
                     : saved.seconds,
 
-            autoplay: true
+            autoplay: shouldAutoplay
         });
     }
 
@@ -916,5 +939,10 @@ export function createVaultPlayer(userId) {
 
     panel.classList.add('is-enhanced');
 
-    return { open, close };
+    function handoffState() {
+        saveProgress(true);
+        return {playing:!audio.paused&&!audio.ended,rate:audio.playbackRate,
+            sleepAtChapter,sleepDeadline,sleepSelection:sleep.value};
+    }
+    return { open, close, handoffState };
 }

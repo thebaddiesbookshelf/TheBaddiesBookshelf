@@ -89,7 +89,7 @@ const adminGroups = [
   { label:'Moderation', icon:'◫', links:[['Moderation Desk','#moderationSuite']] },
   { label:'Communications', icon:'✉', links:[['Baddie Post','#baddiePost'],['Pink Press','#pinkPressStudio']] },
   { label:'Creative Studio', icon:'✦', links:[['Emoji Vault','#emojiVault'],['Homepage Studio','#homepageStudio']] },
-  { label:'Headquarters', icon:'⚙', links:[['Doll HQ Shortcuts','#headquarters'],['Discord Hub & Rewards','#discordRewardsDesk'],['My Vanity','member.html']] },
+  { label:'Headquarters', icon:'⚙', links:[['Doll HQ Shortcuts','#headquarters'],['Site Maintenance','#maintenanceControl'],['Discord Hub & Rewards','#discordRewardsDesk'],['My Vanity','member.html']] },
 ];
 
 export function mountAdminWorkspace({ onPanel } = {}) {

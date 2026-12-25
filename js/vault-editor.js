@@ -1,5 +1,6 @@
 import {db,getAccess} from './auth.js';
 import {isAdult,normalize} from './vault-model.js';
+import {mountAudioEntry} from './vault-audio-entry.js';
 import {DETAILS,TAGS,LINKS,GENRE_MAP,HEX,tagLabel,paintTag,contrast,tagKind} from './vault-tags-model.js';
 const $=id=>document.getElementById(id);
 const n=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
@@ -126,16 +127,18 @@ export function mountTagStudio(){
 export function mountBookEntry({onContinue}={}){
  const form=$('bookEntryForm'),core=$('bookEntryCore'),tagWrap=$('bookEntryTags');
  let selected=null,tagCatalog=[],assigned=new Set(),series=[],busy=false,setup=false,selectionSerial=0,searchSerial=0,loadingSetup=null;
+ const audioEntry=mountAudioEntry();
  const field=name=>fields(form,name);
  function sync(){
   core.disabled=busy||Boolean(selected);
+  audioEntry.setBusy(busy);
   const seriesMode=field('collection').value.endsWith('series');
   $('bookEntrySeriesWrap').hidden=!seriesMode;$('bookEntryNumberWrap').hidden=!seriesMode;
   field('series_name').required=seriesMode&&!selected;
   for(const id of ['bookEntrySave','bookEntryNew','bookEntryFindExisting','bookEntrySearchButton','bookEntryOpenCover','bookEntryOpenAudio','bookEntrySynopsis','bookEntryTagSearch'])$(id).disabled=busy;
   $('bookEntrySave').disabled=busy||!setup;
   $('bookEntryOpenCover').hidden=!selected;$('bookEntryOpenAudio').hidden=!selected;
-  $('bookEntrySave').textContent=selected?'Save synopsis & tags':'Create book';
+  $('bookEntrySave').textContent=selected?'Save book details':'Create book';
   for(const checkbox of tagWrap.querySelectorAll('input'))checkbox.disabled=busy;
  }
  function renderTags(){
@@ -182,14 +185,14 @@ export function mountBookEntry({onContinue}={}){
  }
  async function openNew(){
   if(busy)return;
-  ++selectionSerial;selected=null;assigned.clear();form.reset();
+  ++selectionSerial;selected=null;assigned.clear();form.reset();audioEntry.reset();
   $('bookEntryMode').textContent='New title';$('bookEntrySearchPanel').hidden=true;
   say('bookEntryStatus','');renderTags();sync();if(!setup)await load();
  }
  async function openExisting(book){
   if(busy)return;
   const run=++selectionSerial;
-  busy=true;selected=book;assigned.clear();form.reset();$('bookEntryMode').textContent='Edit existing title';sync();
+  busy=true;selected=book;assigned.clear();form.reset();audioEntry.reset();$('bookEntryMode').textContent='Edit existing title';sync();
   try{
    if(!setup)await load();
    if(!setup)throw new Error('Book Entry Studio is not set up yet.');
@@ -201,12 +204,13 @@ export function mountBookEntry({onContinue}={}){
    if(run!==selectionSerial)return;
    if(coreResult.error||detailResult.error||linkResult.error)throw coreResult.error||detailResult.error||linkResult.error;
    selected=coreResult.data;
+   await audioEntry.load(selected.id);
    for(const k of ['title','author','collection','download_url','book_number'])field(k).value=String(selected[k]??'');
    field('series_name').value=series.find(s=>String(s.id)===String(selected.series_id))?.name||'';
    field('synopsis').value=detailResult.data?.synopsis||'';
    assigned=new Set((linkResult.data||[]).map(t=>String(t.tag_id)));
    $('bookEntryMode').textContent='Edit details: '+selected.title;
-   $('bookEntrySearchPanel').hidden=true;renderTags();say('bookEntryStatus','Existing title preserved. Edit its synopsis and tags below.');
+   $('bookEntrySearchPanel').hidden=true;renderTags();say('bookEntryStatus','Existing title preserved. Update its synopsis, tags or audio below.');
   }catch(error){selected=null;form.reset();assigned.clear();setup=false;say('bookEntryStatus',fail(error),true);}
   finally{busy=false;sync();}
  }
@@ -250,6 +254,9 @@ export function mountBookEntry({onContinue}={}){
  form.onsubmit=async event=>{
   event.preventDefault();if(busy||!setup||!form.reportValidity())return;
   const synopsis=read(form,'synopsis');if(synopsis.length>5000||assigned.size>60){say('bookEntryStatus','Synopsis or tag limit exceeded.',true);return;}
+  let audioDraft;
+  try{audioDraft=audioEntry.draft();}catch(error){say('bookEntryStatus',fail(error),true);return;}
+  if((audioDraft.files.length||audioDraft.links.length||audioDraft.redirect)&&!confirm('Confirm that you have permission to share these audiobook files or links with TBB members.'))return;
   busy=true;sync();let created=false;
   try{
    await requireAdmin();
@@ -276,9 +283,10 @@ export function mountBookEntry({onContinue}={}){
    }
    const {error}=await db.rpc('tbb_vault_save_book_details',{p_book_id:String(selected.id),p_synopsis:synopsis||null,p_tag_ids:[...assigned]});
    if(error)throw error;
-   say('bookEntryStatus',created?'Book created! Continue to Cover Closet or Audiobook Studio.':'Synopsis and tags saved.');
+   await audioEntry.save(selected.id,audioDraft);
+   say('bookEntryStatus',created?'Book created! Your selected formats are saved.':'Book details and selected audio changes saved.');
   }catch(error){
-   say('bookEntryStatus',(created?'Book created, but its synopsis/tags could not be saved. Retry Save synopsis & tags; do not create a duplicate. ':'')+fail(error),true);
+   say('bookEntryStatus',(created?'Book created, but some details or audio could not be saved. Check attached chapters and retry Save book details; do not create a duplicate. ':'')+fail(error),true);
   }finally{busy=false;sync();}
  };
  sync();return {load,openNew,openExisting,refreshTags};

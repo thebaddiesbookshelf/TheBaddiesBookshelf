@@ -9,7 +9,7 @@
 
   <title>Baddie Profile™ | The Baddies Bookshelf</title>
 
-  <link rel="icon" href="favicon.ico">
+
 
   <link
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
@@ -302,7 +302,7 @@
       }
       .panel { padding: 18px; }
     }
-    
+
 /* ============================================
    TBB — BADDIE PROFILE™
    COVER STORY™ TIMELINE
@@ -1263,7 +1263,7 @@
 <link rel="stylesheet" href="css/storyline-page.css">
 <script src="js/social-bridge.js"></script>
 <link rel="stylesheet" href="css/tbb-role-badges.css">
-</head>
+<link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script></head>
 
 <body data-social-feature="baddie-profile">
 <tbb-site-nav></tbb-site-nav>
@@ -1481,9 +1481,9 @@
         </button>
       </nav>
 
-      
+
 <section class="panel" data-panel="timeline">
-    
+
 <!-- OWNER-ONLY COVER STORY™ COMPOSER -->
 <form id="profileComposer" class="profile-composer" hidden>
 
@@ -1651,7 +1651,7 @@
   </div>
 </section>
 
-      
+
 <section class="panel" data-panel="shared" hidden>
 
   <div class="shared-pages-heading">
@@ -1787,7 +1787,7 @@
 import {loadDirectoryFriendship} from "./js/directory-friends.js";
     import { db, requireAccess } from "./js/auth.js";
     import {attachLiveStoryFeed} from "./js/reading-live-feed.js";
-    
+
     import {
     fetchCoverStoryPosts
     } from "./js/cover-story-shared.js";
@@ -1796,7 +1796,7 @@ import {loadDirectoryFriendship} from "./js/directory-friends.js";
     createCoverStoryRenderer
     } from "./js/cover-story-renderer.js";
 
-    
+
     import {
     publishCoverStory,
     validateCoverStoryPhotos
@@ -2466,8 +2466,8 @@ $("removeCoverPhoto").addEventListener(
 
     let currentUser = null;
     let profile = null;
-    
-    
+
+
 /* ============================================
    TBB — PROFILE COVER STORY™ COMPOSER
    ============================================ */
@@ -2698,16 +2698,28 @@ function renderReadingItems(containerId, value, emptyMessage) {
   }
 }
 
+let readingFetchSerial=0;
+async function refreshCurrentReads(targetId,isOwner){
+  const request=++readingFetchSerial;
+  try{
+    const {data,error}=await db.rpc('tbb_profile_current_reads',{target_user_id:targetId});
+    if(request!==readingFetchSerial)return;
+    if(error)throw error;
+    const books=(data||[]).map(row=>row.book_title+(row.book_author?' — '+row.book_author:''));
+    renderReadingItems('readingCurrent',books,isOwner?'No books marked Currently Reading in your Bookshelf.':'No current reads shared.');
+  }catch(error){
+    if(request!==readingFetchSerial)return;
+    console.warn('Current reading records unavailable:',error?.message);
+    renderReadingItems('readingCurrent',[],'Current reads are temporarily unavailable.');
+  }
+}
 function loadReadingTab(profile, isOwner) {
   $("readingTitle").textContent = isOwner
     ? "📚 My Reading Era"
     : "📚 Her Reading Era";
 
-  renderReadingItems(
-    "readingCurrent",
-    profile.current_read,
-    "No current read shared yet."
-  );
+  renderReadingItems("readingCurrent",[],"Loading current reads…");
+  void refreshCurrentReads(profile.user_id,isOwner);
 
   renderReadingItems(
     "readingBooks",
@@ -2852,7 +2864,7 @@ $("timelineMore").addEventListener("click", () => {
       return data?.signedUrl || null;
     }
 
-    
+
 /* ============================================
    TBB — BADDIE PROFILE™ ABOUT ME
    ============================================ */
@@ -2948,7 +2960,7 @@ async function loadSharedPages(profileUserId, isOwner) {
         current_read: allowedFavorites.current_read ?? null
         };
 
-      
+
         const isOwner = profile.user_id === currentUser.id;
         $("ownConnections").hidden=!isOwner;
         $("otherConnections").hidden=isOwner;
@@ -2962,7 +2974,7 @@ async function loadSharedPages(profileUserId, isOwner) {
 
         await loadSharedPages(profile.user_id, isOwner);
 
-      
+
         $("profileComposer").hidden = !isOwner;
 
         if (isOwner) {
@@ -3046,7 +3058,7 @@ async function loadSharedPages(profileUserId, isOwner) {
 
       actions.append(vanityLink);
 
-      
+
 document.title = name + " | TBB Baddie Profile™";
 
 $("timelineTitle").textContent = isOwner
@@ -3097,6 +3109,7 @@ document.querySelectorAll('[data-shared-tab]').forEach(button=>button.addEventLi
 document.querySelectorAll("[data-tab]").forEach(button => {
       button.addEventListener("click", () => {
         const selected = button.dataset.tab;
+        if(selected==='reading'&&profile?.user_id)void refreshCurrentReads(profile.user_id,profile.user_id===currentUser?.id);
 
         document.querySelectorAll("[data-tab]").forEach(tab => {
           tab.classList.toggle(
@@ -3110,6 +3123,14 @@ document.querySelectorAll("[data-tab]").forEach(button => {
         });
       });
     });
+
+    function refreshVisibleReading(){
+      if(!document.hidden&&profile?.user_id&&document.querySelector('[data-tab="reading"].active'))
+        void refreshCurrentReads(profile.user_id,profile.user_id===currentUser?.id);
+    }
+    window.addEventListener('focus',refreshVisibleReading);
+    document.addEventListener('visibilitychange',refreshVisibleReading);
+    setInterval(refreshVisibleReading,15000);
 
     async function init() {
       try {
@@ -3134,4 +3155,3 @@ document.querySelectorAll("[data-tab]").forEach(button => {
 <script src="js/storyline-page.js" defer></script>
 </body>
 </html>
-

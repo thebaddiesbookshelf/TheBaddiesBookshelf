@@ -15,7 +15,9 @@ export async function offerStory(body,{bestiesOnly=false,expectedUserId=null}={}
 const READING_LABELS={
  want_to_read:'Added to my TBR',
  currently_reading:'Currently reading',
- finished:'Just finished reading'
+ finished:'Just finished reading',
+ on_hold:'Paused reading',
+ dnf:'Did not finish'
 };
 export function readingMilestone(before,after){
  if(before?.reading_status===after?.reading_status)return null;
@@ -26,41 +28,46 @@ export function readingAudience(settings){
  if(values.some(v=>!['members','friends'].includes(v)))return null;
  return values.includes('friends')?'besties_only':'all_baddies';
 }
-export async function readingStory(book,before,after,expectedUserId){
- if(!book?.title||!after)return;
- const milestone=readingMilestone(before,after);
- const names={...READING_LABELS,on_hold:'Paused reading',dnf:'Did not finish'};
- const lines=[];
- if(before?.reading_status!==after.reading_status)lines.push(names[after.reading_status]||'Updated my reading status');
- else if(before?.started_at!==after.started_at&&after.started_at)lines.push('Updated my reading start date');
- if(before&&before.current_page!==after.current_page)lines.push('Reading progress: '+after.current_page+(after.total_pages?' / '+after.total_pages:'')+' pages');
- if(before&&before.rating!==after.rating&&after.rating)lines.push('Rated '+after.rating+'/5');
- if(!lines.length)return;
- try{
+export async function loadReadingSharingSettings(expectedUserId){
   const {data:auth,error:authError}=await db.auth.getUser();
-  if(authError||!auth?.user||auth.user.id!==expectedUserId)throw Error('Account could not be verified.');
+  if(authError||auth?.user?.id!==expectedUserId)throw Error('Account could not be verified.');
   const {data:settings,error}=await db.from('tbb_vanity_settings')
     .select('reading_story_mode,profile_visibility,bookshelf_visibility,activity_visibility')
-    .eq('user_id',auth.user.id).maybeSingle();
-  if(error)throw error;
-  const audience=readingAudience(settings);
-  if(!audience||!['ask','auto','off'].includes(settings?.reading_story_mode))
-    return 'Reading record saved. Sharing preferences could not be verified; no story was sent.';
-  if(settings.reading_story_mode==='off')return;
-  const bookLine=String(book.title).trim().slice(0,500)+' — '+String(book.author||'Unknown author').trim().slice(0,300);
-  if(settings.reading_story_mode==='auto'){
-    if(!milestone)return;
-    const body='My Library · '+milestone+'\n'+bookLine;
-    const {error:postError}=await db.rpc('tbb_publish_post',{
-      p_type:'text',p_body:body,p_visibility:audience
-    });
+    .eq('user_id',expectedUserId).maybeSingle();
+  if(error||!settings||!['ask','auto','off'].includes(settings.reading_story_mode))throw error||Error('Sharing preferences are unavailable.');
+  return settings;
+}
+export function readingUpdateLines(before,after){
+  if(!after)return [];
+  const lines=[];
+  if(before?.reading_status!==after.reading_status)lines.push(READING_LABELS[after.reading_status]||'Updated my reading status');
+  const different=(key)=>String(before?.[key]??'')!==String(after[key]??'');
+  if(before&&different('current_page'))lines.push('Reading progress: '+(after.current_page??0)+(after.total_pages?' / '+after.total_pages:'')+' pages');
+  if(before&&different('rating'))lines.push(after.rating?('Rated '+after.rating+'/5'):'Updated my rating');
+  if(before&&before.reading_status===after.reading_status){
+    if(different('started_at')&&after.started_at)lines.push('Updated my reading start date');
+    if(different('finished_at')&&after.finished_at)lines.push('Updated my finish date');
+  }
+  if(!before&&after.rating)lines.push('Rated '+after.rating+'/5');
+  return lines;
+}
+export async function readingStory(book,before,after,expectedUserId,{share=false}={}){
+  if(!share||!book?.title||!after)return;
+  const lines=readingUpdateLines(before,after);
+  if(!lines.length)return;
+  try{
+    const settings=await loadReadingSharingSettings(expectedUserId);
+    const audience=readingAudience(settings);
+    if(!audience)return 'Reading record saved privately. Your sharing audience could not be verified.';
+    if(settings.reading_story_mode==='off')return 'Reading record saved privately. Sharing is turned off in your Vanity.';
+    const bookLine=String(book.title).trim().slice(0,500)+' — '+String(book.author||'Unknown author').trim().slice(0,300);
+    const body='My Library · '+lines.join(' · ')+'\n'+bookLine;
+    const {error:postError}=await db.rpc('tbb_publish_post',{p_type:'text',p_body:body,p_visibility:audience});
     if(postError)throw postError;
     return 'Reading record saved and shared to My Storyline™ / Cover Story™!';
+  }catch(error){
+    console.warn('Reading story could not be confirmed:',error?.message);
+    return 'Reading record saved. Story publication could not be confirmed. Check Cover Story before sharing again.';
   }
-  return offerStory('My Library · '+lines.join(' · ')+'\n'+bookLine+(after.rating?'\nRating: '+after.rating+'/5':''),{bestiesOnly:audience==='besties_only',expectedUserId});
- }catch(error){
-  console.warn('Reading story could not be confirmed:',error?.message);
-  return 'Reading record saved. Story publication could not be confirmed. Check Cover Story before sharing again.';
- }
 }
 export function dreamStory(d){return offerStory('The Dreambook™ · Dream fulfilled! ✨\n'+d.title+'\nCompleted: '+d.completed_on);}

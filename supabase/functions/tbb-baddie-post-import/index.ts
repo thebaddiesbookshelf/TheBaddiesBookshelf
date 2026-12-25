@@ -38,13 +38,18 @@ Deno.serve(async req=>{
     if(!Number.isFinite(date.getTime()))return reply({error:'Missing source date'},422);
     const title=(content.split('\n').find((x:string)=>x.trim())||'Discord announcement').replace(/^\s*#+\s*/,'').trim().slice(0,140)||'Discord announcement';
     const source='https://discord.com/channels/'+GUILD+'/'+CHANNEL+'/'+message.id;
+    const suffix='\n\nDiscord: '+source;
+    const maxLength=10000-suffix.length;
+    const body=content.length>maxLength?content.slice(0,maxLength-100)+'\n\n[Preview shortened; open Discord for the full announcement.]'+suffix:content+suffix;
     const db=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false}});
     // Explicitly configured existing HQ attribution account; do not represent the
     // Discord author as a different member. Verify this account during setup.
     const {data:member,error:membershipError}=await db.from('tbb_memberships').select('status').eq('user_id',creator).maybeSingle();
     if(membershipError||member?.status!=='approved')return reply({error:'Configured attribution account is not approved'},503);
+    const {data:adminRole,error:roleError}=await db.from('tbb_user_roles').select('user_id').eq('user_id',creator).eq('role','admin').maybeSingle();
+    if(roleError||!adminRole)return reply({error:'Configured attribution account is not an administrator'},503);
     const {error}=await db.from('tbb_post_announcements').upsert({
-      discord_message_id:message.id,title,body:content+'\n\nDiscord: '+source,
+      discord_message_id:message.id,title,body,
       created_by:creator,status:'published',is_pinned:false,published_at:date.toISOString()
     },{onConflict:'discord_message_id',ignoreDuplicates:true});
     if(error)return reply({error:'Announcement import failed; check phase 10 schema and constraints'},500);

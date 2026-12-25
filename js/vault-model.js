@@ -25,7 +25,11 @@ export const isAdult = book => String(book.collection??'').toLowerCase().startsW
 export function ebookUrl(book) {
   try {const u=new URL(String(book.download_url??'').trim());return u.protocol==='https:'?u.href:null;}catch{return null;}
 }
-export const bookCanListen = (book,tracks) => (tracks.get(String(book.id))||[]).length>0;
+export function safeAudioUrl(value) {
+  try {const u=new URL(String(value??'').trim());return u.protocol==='https:'&&!u.username&&!u.password&&u.href.length<=2048?u.href:null;}catch{return null;}
+}
+export const AUDIO_REDIRECT_TABLE='tbb_vault_audio_redirects';
+export const bookCanListen = (book,tracks) => (tracks.get(String(book.id))||[]).length>0 || Boolean(safeAudioUrl(book.audio_redirect_url));
 export function filterBooks(books,seriesNames,tracks,filters) {
   const {adultAllowed,search='',genre='all',format='all',collection='all'}=filters;
   const term=normalize(search);

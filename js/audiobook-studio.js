@@ -8,7 +8,7 @@ const extension=file=>String(file.name).split('.').pop().toLowerCase();
 const fileTitle=file=>String(file.name).replace(/\.[^.]+$/,'').slice(0,200).trim()||'Audiobook chapter';
 const sizeText=bytes=>bytes>=1024*1024?(bytes/1024/1024).toFixed(1)+' MB':Math.ceil(bytes/1024)+' KB';
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
-function validateFile(file){
+export function validateFile(file){
   if(!file||!TYPES[extension(file)])throw new Error('Choose an MP3, M4A, M4B, AAC, OGG, WAV or FLAC audio file.');
   if(file.size<=0||file.size>MAX_BYTES)throw new Error(file.name+' must be smaller than or equal to 500 MB.');
 }
@@ -22,7 +22,7 @@ function uploadEndpoint(){
   if(/^[a-z0-9]+\.supabase\.co$/i.test(url.hostname))url.hostname=url.hostname.replace('.supabase.co','.storage.supabase.co');
   return new URL('/storage/v1/upload/resumable',url).href;
 }
-async function uploadAudio(path,file,onProgress){
+export async function uploadAudio(path,file,onProgress){
   const type=TYPES[extension(file)];
   if(file.size<=CHUNK){
     const {error}=await db.storage.from(AUDIO_BUCKET).upload(path,file,{contentType:type,upsert:false,cacheControl:'0'});
@@ -120,7 +120,7 @@ export function mountAudiobookStudio({onEditBook}={}){
     const serial=++trackSerial,selected=book;
     trackReady=false;sync();say(trackStatus,'Loading existing chapters…');$('audioTrackRows').replaceChildren();
     try{
-      const {data,error}=await db.from(AUDIO_TABLE).select('id,book_id,track_no,label,storage_path,byte_size').eq('book_id',selected.id).order('track_no',{ascending:true});
+      const {data,error}=await db.from(AUDIO_TABLE).select('id,book_id,track_no,label,storage_path,byte_size,external_url').eq('book_id',selected.id).order('track_no',{ascending:true});
       if(serial!==trackSerial||book!==selected)return;
       if(error)throw error;
       tracks=data||[];trackReady=true;
@@ -133,7 +133,8 @@ export function mountAudiobookStudio({onEditBook}={}){
   function renderRow(track){
     const row=node('article',undefined,'audio-track-row');
     const orderLabel=node('label','Order'),order=node('input');order.type='number';order.min='1';order.max='100000';order.step='1';order.value=String(track.track_no);orderLabel.append(order);
-    const nameLabel=node('label','Chapter / file name'),name=node('input');name.maxLength=200;name.value=track.label;nameLabel.append(name);
+    const nameLabel=node('label',track.external_url?'Linked chapter':'Chapter / file name'),name=node('input');name.maxLength=200;name.value=track.label;nameLabel.append(name);
+    if(track.external_url)nameLabel.append(node('small','External audio link · remove/re-add to replace.','hq-small'));
     const actions=node('div',undefined,'audio-row-actions');
     const save=node('button','Save');save.type='button';
     const remove=node('button','Remove');remove.type='button';
@@ -158,7 +159,7 @@ export function mountAudiobookStudio({onEditBook}={}){
         await ensureAdmin();
         const {data,error}=await db.from(AUDIO_TABLE).delete().eq('id',track.id).select('id').maybeSingle();
         if(error||!data)throw error||new Error('No chapter was removed.');
-        const {error:storageError}=await db.storage.from(AUDIO_BUCKET).remove([track.storage_path]);
+        const {error:storageError}=track.storage_path?await db.storage.from(AUDIO_BUCKET).remove([track.storage_path]):{error:null};
         await loadTracks();
         say(trackStatus,storageError?'Chapter removed from the Vault, but file cleanup failed. Ask an admin to remove the orphaned file in Storage: '+track.storage_path:'Chapter removed.',Boolean(storageError));
       }catch(error){say(trackStatus,error.message||'Could not remove chapter.',true);}

@@ -1,4 +1,4 @@
-import {readingStory} from './phase6d-sharing.js';
+import {readingStory,loadReadingSharingSettings,readingAudience} from './phase6d-sharing.js';
 
 import { db, requireAccess, logout } from './auth.js';
 import {pageSlice,createCollectionPager} from './bookshelf-pager.js';
@@ -43,6 +43,21 @@ let searchBusy = false;
 let submitBusy = false;
 let editBusy = false;
 let addBusy = false;
+let readingShareSettings=null,readingShareLoaded=false;
+const readingShareIds=['shareCatalogReading','shareCommunityReading','shareEditReading'];
+function resetReadingShare(id){
+  const box=$(id),hint=$(id+'Hint');if(!box)return;
+  const audience=readingAudience(readingShareSettings),enabled=readingShareLoaded&&audience&&readingShareSettings?.reading_story_mode!=='off';
+  box.checked=Boolean(enabled);box.disabled=!enabled;
+  if(hint)hint.textContent=enabled?'Posts to Cover Story and your timeline using your privacy settings. Uncheck to save without posting. Your Reading tab follows your Bookshelf privacy separately.':
+    readingShareSettings?.reading_story_mode==='off'?'Sharing is off in your Vanity privacy settings.':'Sharing preferences could not be verified. Your book can still be saved privately.';
+}
+async function refreshReadingSharing(){
+  try{readingShareSettings=await loadReadingSharingSettings(user.id);readingShareLoaded=true;}
+  catch{readingShareSettings=null;readingShareLoaded=false;}
+  for(const id of readingShareIds)resetReadingShare(id);
+}
+const shareSelected=id=>Boolean($(id)?.checked&&!$(id)?.disabled);
 
 // CUSTOM SHELVES™
 let shelves = [];
@@ -478,7 +493,7 @@ function renderResults(){
   $('catalogPageLabel').textContent='Page '+(data.page+1)+' of '+data.pages;
 }
 function openCatalogSearch(){
- const dialog=$('catalogSearchDialog');if(!dialog.open)dialog.showModal();
+ const dialog=$('catalogSearchDialog');if(!dialog.open){$('catalogAddStatus').value='want_to_read';resetReadingShare('shareCatalogReading');dialog.showModal();}
  $('catalogSearchNotice').textContent='';
 }
 function searchAdult(book){
@@ -582,13 +597,14 @@ async function addBook(source,id) {
   }
 
   addBusy = true;
-
+  const share=shareSelected('shareCatalogReading');
+  const requested=$('catalogAddStatus').value;
   try {
     const record = {
       user_id:user.id,
       book_id:source === 'official' ? id : null,
       community_book_id:source === 'community' ? id : null,
-      reading_status:'want_to_read',
+      reading_status:Object.hasOwn(statuses,requested)?requested:'want_to_read',
       current_page:0
     };
 
@@ -599,7 +615,7 @@ async function addBook(source,id) {
 
     await Promise.all([loadCollection(),stats()]);
     notify(`“${book.title}” was added to your Library! 💗`);
-    const shareStatus=await readingStory(book,null,record,user.id);
+    const shareStatus=await readingStory(book,null,record,user.id,{share});
     if(shareStatus)notify(shareStatus);
   } catch(e) {
     console.error(e);
@@ -640,6 +656,7 @@ function openEditor(source,id) {
   $('editStartedAt').value = e.started_at || '';
   $('editFinishedAt').value = e.finished_at || '';
 
+  resetReadingShare('shareEditReading');
   $('bookEditor').showModal();
 }
 
@@ -729,6 +746,7 @@ async function saveEditor(ev) {
 
   try {
     const changes = edits();
+    const share=shareSelected('shareEditReading');
     const previous = entries.find(e=>e.id===id);
     const storyBook = catalog.get(entryKey(previous));
 
@@ -746,7 +764,7 @@ async function saveEditor(ev) {
     $('bookEditor').close();
     await Promise.all([loadCollection(),stats()]);
     notify('Your reading record was saved! 💗');
-    const shareStatus=await readingStory(storyBook,previous,changes,user.id);
+    const shareStatus=await readingStory(storyBook,previous,changes,user.id,{share});
     if(shareStatus)notify(shareStatus);
   } catch(e) {
     console.error(e);
@@ -1433,6 +1451,7 @@ function openCommunity() {
   if (!user) return;
 
   $('communityBookForm').reset();
+  resetReadingShare('shareCommunityReading');
 
   releaseCommunityCoverPreview();
 
@@ -1474,6 +1493,7 @@ async function submitCommunity(ev) {
   }
 
   submitBusy = true;
+  const share=shareSelected('shareCommunityReading'),requested=$('communityAddStatus').value;
   const existingEntries=new Set(entries.map(e=>e.id));
 
   const btn = $('submitCommunityBook');
@@ -1534,7 +1554,14 @@ async function submitCommunity(ev) {
       return book?.title?.trim()===title&&book?.author?.trim()===author;
     });
     if(createdEntry){
-      const shareStatus=await readingStory(catalog.get(entryKey(createdEntry)),null,createdEntry,user.id);
+      const storyBook=catalog.get(entryKey(createdEntry));
+      let report=createdEntry;
+      if(Object.hasOwn(statuses,requested)&&createdEntry.reading_status!==requested){
+        const {data:updated,error:updateError}=await db.from('tbb_bookshelf_entries').update({reading_status:requested}).eq('id',createdEntry.id).eq('user_id',user.id).select(entryCols).maybeSingle();
+        if(updateError||!updated){notify('Book added, but its reading status could not be updated. Edit it in My Collection. No story was sent.',true);return;}
+        report=updated;await Promise.all([loadCollection(),stats()]);
+      }
+      const shareStatus=await readingStory(storyBook,null,report,user.id,{share});
       if(shareStatus)notify(shareStatus);
     }
 
@@ -3929,6 +3956,7 @@ async function init() {
     try{const age=await db.from('tbb_member_age_groups').select('age_group').eq('user_id',user.id).maybeSingle();adultAllowed ||= !age.error&&age.data?.age_group==='adult';}catch(error){console.warn('Age check unavailable',error.message);}
     goals=mountReadingGoals(user);void goals.load();
     await owner();
+    await refreshReadingSharing();
 
     await Promise.all([
       loadCollection(),

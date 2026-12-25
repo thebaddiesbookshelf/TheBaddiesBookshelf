@@ -1,0 +1,22 @@
+html,body.tbb-listening-room {width:100%;height:100%;margin:0;overflow:hidden;background:#160e1b;color:#ffeaf6;font-family:system-ui,sans-serif}
+body.tbb-listening-room {display:flex;flex-direction:column;height:100dvh;padding:0!important;min-width:0}
+#listening-page {flex:1 1 0;min-width:0;min-height:0;width:100%;border:0;background:#160e1b}
+.tbb-listening-room [hidden] {display:none!important}
+.listening-tools {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:6px 14px;background:#211527;border-top:1px solid #754967;flex:0 0 auto}
+.listening-tools p {margin:0;font-size:.78rem;color:#eac3dc}
+.listening-actions {display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.listening-actions button {border:1px solid #986587;border-radius:7px;padding:5px 10px;background:#40233c;color:#ffeaf6;cursor:pointer;font:inherit;font-size:.76rem}
+.listening-actions button:disabled{opacity:.5;cursor:not-allowed}
+body.tbb-listening-room #vault-player {position:relative!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;flex:0 0 auto;width:100%!important;max-width:none!important;margin:0!important;border-radius:0!important;box-shadow:none;max-height:52dvh;overflow:auto;box-sizing:border-box}
+body.tbb-listening-room #vault-player.is-minimized {max-height:35dvh}
+body.tbb-listening-room #player-external-link {display:inline-flex;color:#ffc9e9;font-size:.85rem;padding:5px 0}
+body.tbb-listening-room.is-popout {justify-content:center;overflow:auto}
+body.tbb-listening-room.is-popout #vault-player {max-height:none!important;overflow:visible}
+body.tbb-listening-room.is-popout .listening-tools {border-top:0}
+@media(max-width:520px){
+ .listening-tools{padding:5px 8px;gap:4px}
+ .listening-tools p {font-size:.7rem}
+ .listening-actions button{padding:4px 7px;font-size:.7rem}
+ body.tbb-listening-room #vault-player {max-height:48dvh;padding:6px 8px max(8px,env(safe-area-inset-bottom))}
+ body.tbb-listening-room #vault-player.is-minimized {max-height:32dvh}
+}

@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/site-navigation.css">
   <link rel="stylesheet" href="css/bookshelf-workspace.css">
 <script type="module" src="js/site-navigation.js"></script>
-</head>
+<link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script></head>
 <body>
 <tbb-site-nav></tbb-site-nav>
 
@@ -680,6 +680,11 @@
       <div class="shelf-card-heading"><h3 id="catalogSearchHeading">Add from the catalog</h3><button id="closeCatalogSearch" type="button" class="library-action-btn library-secondary-btn">Close</button></div>
       <p id="catalogSearchSummary" class="library-helper" aria-live="polite">Search to add books to My Library.</p>
       <p id="catalogSearchNotice" class="library-helper" role="status"></p>
+      <div class="library-form-grid" style="margin-bottom:12px">
+        <label>Add as<select id="catalogAddStatus"><option value="want_to_read">Want to Read</option><option value="currently_reading">Currently Reading</option><option value="finished">Finished</option><option value="on_hold">On Hold</option><option value="dnf">DNF</option></select></label>
+        <label style="display:flex;gap:8px;align-items:center"><input id="shareCatalogReading" type="checkbox" checked disabled style="width:auto!important"> Share this reading update to My Storyline™</label>
+      </div>
+      <p id="shareCatalogReadingHint" class="library-helper"></p>
       <div id="catalogResults" class="library-book-grid" aria-live="polite"></div>
       <nav id="catalogPager" class="shelf-pager" hidden aria-label="Catalog result pages">
         <button id="catalogPrev" class="library-action-btn library-secondary-btn" type="button">← Previous</button>
@@ -835,6 +840,9 @@
           💗 Community books are shared with approved TBB members.
           Your personal reading progress and ratings remain separate.
         </p>
+        <label>Add as<select id="communityAddStatus"><option value="want_to_read">Want to Read</option><option value="currently_reading">Currently Reading</option><option value="finished">Finished</option><option value="on_hold">On Hold</option><option value="dnf">DNF</option></select></label>
+        <label style="display:flex;gap:8px;align-items:center"><input id="shareCommunityReading" type="checkbox" checked disabled style="width:auto!important"> Share this reading update to My Storyline™</label>
+        <p id="shareCommunityReadingHint" class="library-helper"></p>
         <div class="library-dialog-actions">
           <button type="button" id="cancelCommunityBook">Cancel</button>
           <button type="submit" id="submitCommunityBook">
@@ -907,6 +915,8 @@
           </label>
         </div>
 
+        <label style="display:flex;gap:8px;align-items:center"><input id="shareEditReading" type="checkbox" checked disabled style="width:auto!important"> Share this reading update to My Storyline™</label>
+        <p id="shareEditReadingHint" class="library-helper"></p>
         <div class="library-dialog-actions">
           <button type="button" id="cancelBookEditor">Cancel</button>
           <button type="submit" id="saveBookEditor">

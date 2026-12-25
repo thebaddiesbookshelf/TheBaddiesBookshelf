@@ -663,7 +663,7 @@ function hqLabelRole(value) {
 </style>
 <link rel="stylesheet" href="css/team-studio.css">
 <link rel="stylesheet" href="css/monthly-book.css">
-<link rel="stylesheet" href="css/monthly-activity-themes.css"></head>
+<link rel="stylesheet" href="css/monthly-activity-themes.css"><link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"></head>
 
 <body data-tbb-workspace="admin">
 <tbb-site-nav></tbb-site-nav>
@@ -684,7 +684,7 @@ function hqLabelRole(value) {
         <a href="#activitiesStudio">🎲 Activities</a><a href="#roleDesk">💌 Role Desk</a><a href="#baddiePost">💌 Baddie
           Post</a>
       <a href="#challengeDesignStudio">🎨 Challenge Design Studio</a>
-        <a href="#emojiVault">💋 Emoji Vault</a><a href="#headquarters">⚙️ Headquarters</a><a id="legacyArchiveShortcut" href="legacy-archive.html" hidden>✦ Legacy Archive</a>
+        <a href="#emojiVault">💋 Emoji Vault</a><a href="#headquarters">⚙️ Headquarters</a><a href="#maintenanceControl">Site Maintenance</a><a id="legacyArchiveShortcut" href="legacy-archive.html" hidden>✦ Legacy Archive</a>
       </nav>
     </header>
 
@@ -896,7 +896,7 @@ function hqLabelRole(value) {
         <section class="hq-form audio-track-editor" id="audioBookEditor" hidden>
           <h3 id="audioSelectedTitle">Selected title</h3>
           <p id="audioSelectedMeta" class="hq-small"></p>
-          <div class="hq-actions"><button id="audioEditDetails" type="button">Edit synopsis &amp; tags</button><button id="audioCloseEditor" type="button">Close title</button></div>
+          <div class="hq-actions"><button id="audioEditDetails" type="button">Edit details &amp; audio links</button><button id="audioCloseEditor" type="button">Close title</button></div>
           <h3>Existing chapters</h3>
           <p class="hq-small">Edit a chapter's label or order. Each number must be unique for this title.</p>
           <div id="audioTrackRows" class="audio-track-rows"></div>
@@ -916,7 +916,7 @@ function hqLabelRole(value) {
 
     <section class="admin-card" id="bookEditor">
       <h2>📖 Book Entry Studio</h2>
-      <p>Add an individual title without importing a spreadsheet, or edit the synopsis and catalog tags of an existing title.</p>
+      <p>Add a title with an eBook, audiobook, or both. Edit existing book details, tags and audiobook links.</p>
       <div class="vault-admin-toolbar"><button type="button" id="bookEntryNew">＋ New book</button><button type="button" id="bookEntryFindExisting">Find existing book</button><a href="#tagStudio">Manage tags ↗</a></div>
       <div id="bookEntrySearchPanel" class="hq-form" hidden>
         <div class="vault-admin-search"><label>Find by title or author<input id="bookEntrySearch" type="search" placeholder="Search book catalog" autocomplete="off"></label><button id="bookEntrySearchButton" type="button">Search</button></div>
@@ -935,6 +935,21 @@ function hqLabelRole(value) {
             <label id="bookEntryNumberWrap" hidden>Book number<input name="book_number" type="number" step="any" min="0" placeholder="1"></label>
             <label class="vault-admin-wide">eBook link (optional)<input name="download_url" type="url" placeholder="https://…"><span class="hq-small">Leave blank for an audiobook-only title.</span></label>
           </div>
+        </fieldset>
+        <fieldset id="bookEntryAudioFields" class="hq-form">
+          <h3>🎧 Audiobook</h3>
+          <label>Audio source<select id="bookEntryAudioSource"><option value="none">No additional audio / attach later</option><option value="links">Add direct audio links</option><option value="files">Upload audio files</option></select></label>
+          <div id="bookEntryAudioLinksWrap" hidden>
+            <label>Audio chapter links<textarea id="bookEntryAudioLinks" rows="4" placeholder="Chapter 1 | https://example.org/chapter-1.mp3"></textarea></label>
+            <p class="hq-small">One HTTPS audio file URL per line. Optional chapter name before |. Direct, browser-playable audio only.</p>
+          </div>
+          <div id="bookEntryAudioFilesWrap" hidden>
+            <label>Upload audio files<input id="bookEntryAudioFiles" type="file" multiple accept=".mp3,.m4a,.m4b,.aac,.ogg,.oga,.wav,.flac,audio/*"></label>
+            <p class="hq-small">Files are added in filename order. Maximum 500 MB per file, subject to project upload limits.</p>
+          </div>
+          <label>External listening page (optional)<input id="bookEntryAudioRedirect" type="url" maxlength="2048" placeholder="https://…"></label>
+          <p class="hq-small">Shows Open external audiobook in the Vault and player when available. Only add audio you have permission to share. External URLs are not protected by TBB private storage.</p>
+          <p id="bookEntryAudioSummary" class="hq-small" role="status"></p>
         </fieldset>
         <label for="bookEntrySynopsis">Synopsis</label>
         <textarea id="bookEntrySynopsis" name="synopsis" rows="6" maxlength="5000" placeholder="A short description of this book…"></textarea>
@@ -1389,6 +1404,7 @@ function hqLabelRole(value) {
       <h2>💌 The Baddie Post™</h2>
       <p>Official TBB announcements and private admin-to-member Vanity™ mail. Members cannot message one another.</p>
       <h3>📣 Announcement Studio</h3>
+      <div class="hq-actions"><a href="#discordRewardsDesk">View Discord announcement sync status</a></div>
       <form id="postAnnouncementForm" class="hq-form">
         <input id="postAnnouncementId" type="hidden">
         <label for="postAnnouncementTitle"><strong>Announcement title</strong></label>
@@ -1610,6 +1626,25 @@ function hqLabelRole(value) {
 
 </section>
 
+    <section class="admin-card" id="maintenanceControl">
+      <h2>Site Maintenance</h2>
+      <p id="maintenanceAdminState" role="status">Loading website status…</p>
+      <form id="maintenanceForm" class="hq-form">
+        <label>Website status<select id="maintenanceMode"><option value="live">Live — normal access</option><option value="notice">Maintenance notice — all features open</option><option value="limited">Limited access — selected features unavailable</option></select></label>
+        <fieldset id="maintenanceFeatureFields" hidden>
+          <legend>Temporarily unavailable features</legend>
+          <div id="maintenanceFeatureList" class="maintenance-checks"></div>
+          <p class="hq-small">Home, The Vanity, sign-in and admin access remain open. Selected destinations are closed to members on their next visit.</p>
+        </fieldset>
+        <label>Maintenance message<textarea id="maintenanceMessage" maxlength="500" rows="3"></textarea></label>
+        <label>Expected reopening (optional; your local time)<input id="maintenanceReopen" type="datetime-local"></label>
+        <p class="hq-small">Reopening time is informational. Use Go live to restore access.</p>
+        <div class="tbb-maintenance-preview" id="maintenancePreview" hidden></div>
+        <div class="hq-actions"><button type="submit" id="maintenanceSave" disabled>Save &amp; publish</button><button type="button" id="maintenanceGoLive" disabled>Go live now</button><button type="button" id="maintenanceReload">Reload saved settings</button></div>
+        <p id="maintenanceAdminStatus" class="hq-small" role="status"></p>
+      </form>
+    </section>
+
     <section class="admin-card" id="headquarters">
       <h2>⚙️ Doll HQ Shortcuts</h2>
       <p>Your shortcuts to the Baddie universe, both as an admin and as a reader. 💗</p>
@@ -1631,7 +1666,7 @@ function hqLabelRole(value) {
 
   <section class="admin-card" id="discordRewardsDesk">
     <div class="tbb-wallet-header">
-      <div><h2>Discord Hub &amp; Rewards</h2><p>The Book Fairy &middot; Website wallet integration</p></div>
+      <div><h2>Discord Hub &amp; Rewards</h2><p>Announcements, economy and badge synchronization</p></div>
       <a href="#controlRoom" class="tbb-wallet-action">Back to Control Room</a>
     </div>
     <div class="tbb-wallet">
@@ -1651,7 +1686,17 @@ function hqLabelRole(value) {
         <div class="tbb-wallet-tile"><span>Last received</span><strong id="archivistDeskLast">—</strong></div>
       </div>
       <p id="archivistDeskStatus" role="status">Checking sync status…</p>
-      <p class="tbb-wallet-meta">The Archivist is independently connected. Badge claims and approvals remain in Discord.</p>
+      <p class="tbb-wallet-meta">The Archivist uses its own integration. Badge claims and approvals remain in Discord.</p>
+    </div>
+    <div class="tbb-wallet">
+      <div class="tbb-wallet-header"><div><h3>The Baddie Post™ — Announcement Sync</h3><p>Automatically publish new readable announcements from #bookshelf-updates.</p></div><button type="button" class="tbb-wallet-action" id="announcementDeskRefresh">Refresh status</button></div>
+      <div class="tbb-wallet-grid">
+        <div class="tbb-wallet-tile"><span>Imported announcements</span><strong id="announcementDeskCount">—</strong></div>
+        <div class="tbb-wallet-tile"><span>Last import received</span><strong id="announcementDeskLast">—</strong></div>
+      </div>
+      <p id="announcementDeskStatus" role="status">Checking import status…</p>
+      <p class="tbb-wallet-meta">Imports are receipts, not bot uptime. The relay does not repost archived announcements or synchronize later edits.</p>
+      <div class="hq-actions"><a href="#baddiePost">Open The Baddie Post</a><a href="https://discord.com/channels/1353176666171641917/1452474198474625055" target="_blank" rel="noopener noreferrer">Open #bookshelf-updates</a></div>
     </div>
     <p><a href="discord-hub.html">Other Discord settings</a></p>
   </section>
@@ -3584,6 +3629,7 @@ async function hqLoadEmojis() {
     function loadWorkspacePanel(id) {
       const loaders = {
         controlRoom:()=>hqLoadDashboard(),
+        maintenanceControl:()=>import('./js/maintenance-admin.js').then(m=>m.mountMaintenanceControl()),
         memberships:()=>loadMembers(),
         libraryManagement:()=>loadStats(),
         audiobookStudio:()=>getAudioEditor().load(),
@@ -3598,7 +3644,7 @@ async function hqLoadEmojis() {
         baddiePost:async()=>{await Promise.all([postLoadAnnouncements(),postLoadRecipients()]);await postLoadSentMail();},
         emojiVault:()=>hqLoadEmojis(),
         teamStudio:()=>import('./js/team-studio.js').then(m=>m.initTeamStudio()),
-        discordRewardsDesk:()=>Promise.all([import('./js/discord-rewards.js').then(m=>m.mountRewardDesk()),import('./js/archivist-wallet.js').then(m=>m.mountArchivistDesk())]),
+        discordRewardsDesk:()=>Promise.all([import('./js/discord-rewards.js').then(m=>m.mountRewardDesk()),import('./js/archivist-wallet.js').then(m=>m.mountArchivistDesk()),import('./js/announcement-sync-desk.js').then(m=>m.mountAnnouncementDesk())]),
         homepageStudio:()=>{homepageEditor ||= mountHomepageEditor(); return Promise.all([homepageEditor.load(),import('./js/monthly-book.js').then(m=>m.initMonthlyBookStudio()),import('./js/monthly-activity-themes.js').then(m=>m.mountMonthlyThemeStudio())]);}
       };
       if(loaders[id]) return safeLoad(loaders[id]);

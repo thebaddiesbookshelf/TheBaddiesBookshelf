@@ -11,7 +11,7 @@
     content="Explore upcoming and featured events from The Baddies Bookshelf, including readathons, book chats, seasonal programming, and community highlights."
   />
 
-  <link rel="icon" href="images/favicon.png" />
+
   <link rel="stylesheet" href="/css/events.css" />
   <link rel="stylesheet" href="/css/styles.css" />
 
@@ -26,7 +26,7 @@
   />
 <link rel="stylesheet" href="css/site-navigation.css">
 <script type="module" src="js/site-navigation.js"></script>
-</head>
+<link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script></head>
 
 <body>
 <tbb-site-nav></tbb-site-nav>
@@ -49,7 +49,7 @@
         <li><a href="communitygallery.html">Community Gallery</a></li>
         <li><a href="joinus.html">Join Us</a></li>
       </ul>
-      
+
 <div class="nav-right">
     <a
         href="https://the-baddies-newsletter.beehiiv.com/"
@@ -59,7 +59,7 @@
     >
         Subscribe
     </a>
-</div>      
+</div>
     </nav>
   </header>
 <main class="events-page">
@@ -444,11 +444,11 @@
                 <h2>Haunted Hollow</h2>
 
                 <p>
-                    The path into Haunted Hollow is officially open! 
-                    Spend October wandering through eerie reads, 
-                    strange happenings, spooky challenges, and a few 
-                    things that might be better left undiscovered. 
-                    Keep your lantern close, baddie — you never know 
+                    The path into Haunted Hollow is officially open!
+                    Spend October wandering through eerie reads,
+                    strange happenings, spooky challenges, and a few
+                    things that might be better left undiscovered.
+                    Keep your lantern close, baddie — you never know
                     what’s waiting around the next corner!
                 </p>
 
@@ -888,7 +888,7 @@
     window.addEventListener('mousemove', (e) => {
         mouse.x = e.clientX;
         mouse.y = e.clientY;
-        
+
         // Generate a cluster of pink and gold glitter dust specifications per move
         for (let i = 0; i < 3; i++) {
             particles.push(new GlitterParticle(mouse.x, mouse.y));
@@ -900,18 +900,18 @@
         constructor(x, y) {
             this.x = x;
             this.y = y;
-            
+
             // Random small sizes for high-end micro-glitter look
-            this.size = Math.random() * 3 + 1.5; 
-            
+            this.size = Math.random() * 3 + 1.5;
+
             // Speed and floating directional drift vectors
             this.speedX = (Math.random() - 0.5) * 2;
             this.speedY = Math.random() * 1.5 + 0.5; // Glides smoothly down
-            
+
             // Alternates colors between Bratzy Neon Pink and Bright Luxury Gold
             const colors = ['#ff1493', '#ff69b4', '#ffd700', '#ffea70', '#ffffff'];
             this.color = colors[Math.floor(Math.random() * colors.length)];
-            
+
             // Lifespan fade alpha tracking
             this.alpha = 1;
             this.decay = Math.random() * 0.02 + 0.015;
@@ -928,7 +928,7 @@
             ctx.globalAlpha = this.alpha;
             ctx.fillStyle = this.color;
             ctx.beginPath();
-            
+
             // Renders clean circular micro-shimmers instead of characters
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
             ctx.fill();
@@ -939,11 +939,11 @@
     // Continuously running animation frame cycle loop
     function animate() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
+
         for (let i = 0; i < particles.length; i++) {
             particles[i].update();
             particles[i].draw();
-            
+
             // Remove dead elements to save system memory
             if (particles[i].alpha <= 0) {
                 particles.splice(i, 1);

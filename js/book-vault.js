@@ -1,6 +1,7 @@
 import {db,requireAccess} from './auth.js';
-import {GENRES,genreKeys,isAdult,ebookUrl,bookCanListen,filterBooks,orderSeries,buildTiles,AUDIO_TABLE,AUDIO_BUCKET} from './vault-model.js';
+import {GENRES,genreKeys,isAdult,ebookUrl,bookCanListen,filterBooks,orderSeries,buildTiles,AUDIO_TABLE,AUDIO_BUCKET,AUDIO_REDIRECT_TABLE,safeAudioUrl} from './vault-model.js';
 import {createVaultPlayer} from './vault-player.js';
+import {openSitewideListening} from './vault-listening-link.js';
 import {DETAILS,TAGS,LINKS,GENRE_MAP,paintTag,tagLabel,tagValue,resolveTagFilter,tagKind,matchesTagFilters} from './vault-tags-model.js';
 
 const $=id=>document.getElementById(id);
@@ -54,9 +55,13 @@ function formatActions(book,actions,{fromDetails=false}={}){
     const link=el('a','vault-secondary','Open eBook');
     link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','Open eBook: '+book.title);actions.append(link);
   }
-  if(audio){
-    const listen=btn('▶ Listen','vault-primary',()=>{if(fromDetails)$('vault-book-details').close();player.open(book,tracks.get(String(book.id)),cover(book));});
+  if(audio&&(tracks.get(String(book.id))||[]).length){
+    const listen=btn('▶ Listen','vault-primary',()=>{if(fromDetails)$('vault-book-details').close();openSitewideListening(book.id);});
     listen.setAttribute('aria-label','Listen to '+book.title);actions.append(listen);
+  }
+  const redirect=safeAudioUrl(book.audio_redirect_url);
+  if(redirect){
+    const link=el('a','vault-secondary','Open external audiobook');link.href=redirect;link.target='_blank';link.rel='noopener noreferrer';actions.append(link);
   }
 }
 async function openDetails(book){
@@ -192,7 +197,7 @@ try {
     }
     player=createVaultPlayer(access.user.id);
     try{
-      const rows=await fetchAll(AUDIO_TABLE,'id,book_id,track_no,label,storage_path');
+      const rows=await fetchAll(AUDIO_TABLE,'id,book_id,track_no,label,storage_path,external_url').catch(()=>fetchAll(AUDIO_TABLE,'id,book_id,track_no,label,storage_path'));
       const visible=new Set(books.map(b=>String(b.id)));
       for(const row of rows){
         const id=String(row.book_id);if(!visible.has(id))continue;
@@ -205,6 +210,11 @@ try {
       for(const opt of $('vault-format').options)if(['audio','both'].includes(opt.value))opt.disabled=true;
       console.warn('Audiobook catalog unavailable:',error.message);
     }
+    try{
+      const redirects=await fetchAll(AUDIO_REDIRECT_TABLE,'book_id,listening_url','book_id');
+      const byBook=new Map(redirects.map(row=>[String(row.book_id),safeAudioUrl(row.listening_url)]));
+      for(const book of books)book.audio_redirect_url=byBook.get(String(book.id))||null;
+    }catch(error){console.warn('External audiobook listening pages unavailable:',error.message);}
     try {
       const tagColumns='id,name,emoji,background_start,background_end,text_color,adult_only,active';
       let typedTags=true;

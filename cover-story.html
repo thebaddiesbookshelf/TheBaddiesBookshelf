@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#160b19">
   <title>Cover Story™ | The Baddies Bookshelf</title>
-  <link rel="icon" href="favicon.ico">
+
 
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
@@ -368,7 +368,7 @@
       .topbar { justify-content: center; }
       .composer, .post { padding: 16px; }
     }
-    
+
 /* =========================================
    COVER STORY™ — PHOTO PUBLISHING
    ========================================= */
@@ -434,7 +434,7 @@
 <link rel="stylesheet" href="css/storyline-page.css">
 <script src="js/social-bridge.js"></script>
 <link rel="stylesheet" href="css/tbb-role-badges.css">
-</head>
+<link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script></head>
 
 <body data-social-feature="cover-story">
 <tbb-site-nav></tbb-site-nav>
@@ -684,7 +684,7 @@ import {fetchRoleBadges,renderSocialRoles} from './js/tbb-role-badges.js';
       });
     }
 
-    
+
 // =========================================
 // COVER STORY™ — PHOTO SELECTION
 // =========================================
@@ -826,7 +826,7 @@ async function publishPhotoStory(body, visibility) {
     // COMPOSER
     // -------------------------------------------------
 
-    
+
 function setPostType(type) {
   postType = type;
 
@@ -873,7 +873,7 @@ function setPostType(type) {
       holder.append(input);
     }
 
-    
+
     function resetComposer() {
     $('composer').reset();
 
@@ -948,7 +948,7 @@ function setPostType(type) {
       submit.disabled = true;
 
       try {
-        
+
         if (postType === 'image') {
         await publishPhotoStory(body, visibility);
         } else {
@@ -1396,7 +1396,7 @@ function setPostType(type) {
     // IMAGE DISPLAY
     // -------------------------------------------------
 
-    
+
 async function renderMedia(postId, container) {
   container.replaceChildren();
 
@@ -1825,4 +1825,3 @@ item.append(replyButton);
 <script src="js/storyline-page.js" defer></script>
 </body>
 </html>
-
