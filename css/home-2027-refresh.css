@@ -1,0 +1,54 @@
+/* January homepage showcase: user supplied storybook palette on the existing black canvas. */
+.monthly-theme-section .monthly-theme-card.january-storybook{
+  --story-cream:#f5e8d0;--story-gold:#c9ab75;--story-blue:#a6bbce;--story-sage:#bec1ab;--story-ivory:#fffff0;--story-brown:#705c49;
+  background:radial-gradient(ellipse at 12% 100%,#a6bbce12,transparent 44%),radial-gradient(ellipse at 85% 10%,#bec1ab16,transparent 45%),#030304;
+  border:1px solid var(--story-gold);box-shadow:inset 0 0 0 5px #c9ab7510,0 12px 32px #0007;
+  padding:clamp(32px,5vw,65px) clamp(20px,7vw,100px);min-height:360px;
+}
+.monthly-theme-section .monthly-theme-card.january-storybook::before{opacity:.12;background-image:radial-gradient(circle,#e9d7ae 1px,transparent 1.7px);background-size:43px 43px;pointer-events:none}
+.monthly-theme-section .january-storybook .monthly-theme-content{max-width:760px;min-width:0;width:100%}
+.monthly-theme-section .january-storybook .theme-month{background:#1e1c17;border:1px solid var(--story-gold);color:var(--story-cream);box-shadow:none}
+.monthly-theme-section .january-storybook .theme-label{color:var(--story-sage)}
+.monthly-theme-section .january-storybook .monthly-theme-content h2{color:var(--story-cream);font-family:"Playfair Display",Georgia,serif;text-shadow:0 2px 14px #c9ab7525;line-height:1.15;overflow-wrap:anywhere}
+.monthly-theme-section .january-storybook .monthly-theme-content p{color:var(--story-ivory);font-size:clamp(.94rem,1.5vw,1.04rem);line-height:1.75}
+.monthly-theme-section .january-storybook .monthly-theme-content .btn{background:linear-gradient(135deg,var(--story-cream),var(--story-gold));border:1px solid var(--story-gold);color:#362917;box-shadow:0 3px 14px #c9ab7525;text-shadow:none}
+.monthly-theme-section .january-storybook .monthly-theme-content .btn:hover{background:var(--story-ivory);color:#362917}
+.monthly-theme-section .january-storybook .monthly-theme-decoration{color:var(--story-gold);opacity:.8;text-shadow:none;pointer-events:none;gap:12px;bottom:24px}
+.monthly-theme-section .january-storybook .monthly-theme-decoration i:nth-child(2){color:var(--story-sage)}
+.monthly-theme-section .january-storybook .monthly-theme-decoration i:nth-child(3){color:var(--story-blue)}
+.monthly-theme-section .january-storybook .theme-decoration-left{left:clamp(15px,3vw,42px)}
+.monthly-theme-section .january-storybook .theme-decoration-right{right:clamp(15px,3vw,42px)}
+.monthly-theme-section .january-storybook #monthlyThemeArtwork{max-width:min(100%,680px);max-height:440px;height:auto;object-fit:contain;margin:18px auto;border:1px solid #c9ab7577;border-radius:12px}
+.monthly-theme-section .january-storybook #monthlyThemeArtwork[hidden]{display:none!important}
+/* Nine annual groups, keeping both title and author editions within the A–Z group. */
+.challenge-panel .challenge-grid.annual-2027-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;align-items:start;margin:14px 0}
+.challenge-panel .annual-2027-grid .challenge-badge{min-width:0;padding:4px 2px;gap:8px}
+.challenge-panel .annual-2027-grid .challenge-icon{width:64px;height:76px;max-width:100%;border-radius:20px 20px 10px 10px}
+.challenge-panel .annual-2027-grid .challenge-icon i{font-size:1.7rem}
+.challenge-panel .annual-2027-grid .challenge-badge span{font-size:.72rem;line-height:1.4;overflow-wrap:anywhere}
+.challenge-panel .annual-2027-grid .challenge-badge:focus-visible{outline:2px solid #ffb6df;outline-offset:3px;border-radius:8px}
+/* Public Reading Challenges page: feature cards reuse the original site's design. */
+.challenges-page .tbb-featured-2027 .annual-card{min-height:400px}
+.challenges-page .tbb-featured-2027 .annual-card-content{padding:clamp(26px,5vw,55px)}
+.challenges-page .tbb-featured-2027 .annual-card-art{min-height:220px}
+.challenges-page .tbb-featured-2027 .annual-badge{position:static;align-self:flex-start;margin-bottom:18px}
+.challenges-page .tbb-featured-2027 .annual-card-content h3,.challenges-page .tbb-featured-2027 .current-challenge-copy h2{overflow-wrap:anywhere}
+.challenges-page .tbb-featured-2027 .challenge-meta{margin:8px 0 14px}
+.challenges-page .tbb-featured-2027 .annual-features{display:flex;flex-wrap:wrap;gap:9px}
+.challenges-page .tbb-featured-2027 .featured-program-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:13px}
+.challenges-page .tbb-featured-2027 .featured-program-links a{margin:0}
+.challenges-page .annual-collection-2027 .challenge-card{min-height:300px;min-width:0}
+.challenges-page .annual-collection-2027 .challenge-card-footer{flex-wrap:wrap;align-items:center;gap:8px}
+.challenges-page .annual-collection-2027 .challenge-card-footer .annual-track-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.challenges-page .annual-collection-2027 .challenge-card h3{overflow-wrap:anywhere}
+@media(max-width:850px){
+  .monthly-theme-section .monthly-theme-card.january-storybook{padding-bottom:92px}
+  .monthly-theme-section .january-storybook .monthly-theme-decoration{bottom:16px;gap:8px}
+  .challenges-page .tbb-featured-2027 .annual-card-art{min-height:180px}
+}
+@media(max-width:450px){
+  .monthly-theme-section .january-storybook .monthly-theme-decoration i{font-size:1.7rem!important}
+  .monthly-theme-section .january-storybook .monthly-theme-content h2{font-size:clamp(2rem,10vw,3rem)}
+  .challenge-panel .annual-2027-grid .challenge-icon{width:54px;height:64px}
+  .challenge-panel .annual-2027-grid .challenge-badge span{font-size:.65rem}
+}

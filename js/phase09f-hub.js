@@ -1,6 +1,7 @@
 
 import { db, requireAccess } from './auth.js';
 import { mountActivityNav, dateCentral, safeURL } from './phase09f-subnav.js';
+import { showMonthlyHubTheme } from './monthly-activity-themes.js';
 import { CARD_GROUPS, TRACKS, progress, activityIcon, TRACKER } from './phase09f-model.js';
 import { getAnnual, joinTrack } from './phase09f-data.js';
 
@@ -508,6 +509,8 @@ function render() {
                 : tab === 'monthly'
                     ? 'Choose your monthly adventure.'
                     : 'Your next bookish adventure awaits.';
+
+    if(tab==='monthly')void showMonthlyHubTheme($('hubCaption'));
 
     // ANNUAL ACTIVITIES TAB
 

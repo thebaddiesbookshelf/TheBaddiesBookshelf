@@ -1,3 +1,4 @@
+import { applyBoardTheme } from './monthly-activity-themes.js';
 // One reusable sub-navigation. Main <tbb-site-nav> and its implementation are untouched.
 export function mountActivityNav(target, active='hub'){
   if(!target)return;
@@ -17,8 +18,7 @@ export function dateCentral(){
 }
 export function safeURL(value){try{if(!value)return '';const u=new URL(value,location.href);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 export function activityTheme(month){
- const m=String(month).slice(5,7);
- document.body.classList.toggle('theme-celestial',m==='02');
- // January is the approved detailed treatment; later months keep the neutral storybook shell until HQ supplies themes.
- return m==='01'?'Once Upon a New Year':m==='02'?'Written in the Stars':'Monthly reading challenge';
+ const fallback=String(month).slice(0,7)==='2027-01'?'Once Upon a New Year':'Monthly reading challenge';
+ document.body.classList.remove('theme-celestial');
+ return applyBoardTheme(month,document.getElementById('themeTitle'),fallback);
 }

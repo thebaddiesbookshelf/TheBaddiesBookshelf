@@ -663,7 +663,7 @@ function hqLabelRole(value) {
 </style>
 <link rel="stylesheet" href="css/team-studio.css">
 <link rel="stylesheet" href="css/monthly-book.css">
-</head>
+<link rel="stylesheet" href="css/monthly-activity-themes.css"></head>
 
 <body data-tbb-workspace="admin">
 <tbb-site-nav></tbb-site-nav>
@@ -1544,6 +1544,29 @@ function hqLabelRole(value) {
         <div class="hq-actions"><button id="saveHomepageContent" type="submit" disabled>Save homepage changes</button><button id="refreshHomepageContent" type="button">Reload saved content</button></div>
         <p id="homepageContentStatus" class="hq-small" role="status"></p>
       </form>
+<details class="monthly-theme-studio" id="monthlyThemeStudio" open>
+  <summary>Monthly Activity Theme Studio™</summary>
+  <p>Plan themes in advance. Published themes become visible at midnight Central time on the first day of their month. Drafts stay private.</p>
+  <form id="monthlyThemeForm" class="hq-form">
+    <label>Month<input type="month" name="month" required></label>
+    <button id="monthlyThemeLoad" type="button">Load saved month</button>
+    <label>Theme title<input name="title" required maxlength="80"></label>
+    <label>Homepage theme description<textarea name="description" maxlength="800" rows="4" placeholder="Optional introduction to this month's theme"></textarea></label>
+    <label>Theme artwork image URL (optional)<input type="url" name="image_url" maxlength="2000" placeholder="https://..."></label>
+    <p class="hq-small">Paste a direct, publicly accessible HTTPS image link. Leave blank to remove the artwork.</p>
+    <label>Activity palette<select name="palette">
+      <option value="pink-gold">Pink &amp; gold</option><option value="celestial">Celestial violet</option>
+      <option value="rose">Rose romance</option><option value="blue">Icy blue</option>
+      <option value="mint">Mint garden</option><option value="peach">Peach glow</option>
+    </select></label>
+    <div class="monthly-theme-preview" data-month-theme="pink-gold" id="monthlyThemePreview"><strong>Your monthly theme</strong><span>Theme preview</span><img id="monthlyThemeImagePreview" alt="Theme artwork preview" hidden></div>
+    <p id="monthlyThemeImageStatus" class="hq-small" role="status"></p>
+    <label class="theme-publish"><input type="checkbox" name="published"> Publish / schedule this month</label>
+    <div class="hq-actions"><button id="monthlyThemeSave" type="submit" disabled>Save theme</button></div>
+    <p id="monthlyThemeStatus" class="hq-small" role="status"></p>
+  </form>
+  <p class="hq-small">The Activity Hub chrome stays the same. Theme scheduling does not create new Bingo boards, change prompts, or alter scores.</p>
+</details>
 <details class="bom-studio" id="bomStudio" open>
     <summary>Book of the Month Studio™</summary>
     <p>Select a month to edit its book. Publishing a new selection replaces the featured book on Home; prior months remain saved here.</p>
@@ -3576,7 +3599,7 @@ async function hqLoadEmojis() {
         emojiVault:()=>hqLoadEmojis(),
         teamStudio:()=>import('./js/team-studio.js').then(m=>m.initTeamStudio()),
         discordRewardsDesk:()=>Promise.all([import('./js/discord-rewards.js').then(m=>m.mountRewardDesk()),import('./js/archivist-wallet.js').then(m=>m.mountArchivistDesk())]),
-        homepageStudio:()=>{homepageEditor ||= mountHomepageEditor(); return Promise.all([homepageEditor.load(),import('./js/monthly-book.js').then(m=>m.initMonthlyBookStudio())]);}
+        homepageStudio:()=>{homepageEditor ||= mountHomepageEditor(); return Promise.all([homepageEditor.load(),import('./js/monthly-book.js').then(m=>m.initMonthlyBookStudio()),import('./js/monthly-activity-themes.js').then(m=>m.mountMonthlyThemeStudio())]);}
       };
       if(loaders[id]) return safeLoad(loaders[id]);
     }

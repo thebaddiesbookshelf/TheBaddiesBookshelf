@@ -1,4 +1,5 @@
 import { db, getAccess } from './auth.js';
+import { centralMonth, getScheduledTheme, monthLabel, showThemeArtwork } from './monthly-activity-themes.js';
 
 const fields = {
   hero_description: '.hero-description',
@@ -21,6 +22,21 @@ async function renderHomepage() {
     for(const [key,selector] of Object.entries(fields)) {
       const el=document.querySelector(selector);
       if(el && typeof row[key]==='string' && row[key].trim()) el.textContent=row[key];
+    }
+    if(document.querySelector('.monthly-theme-content')){
+      const month=centralMonth(),theme=month<'2027-01-01'?null:await getScheduledTheme(month);
+      if(theme&&month===centralMonth()){
+        document.querySelector('.monthly-theme-card')?.classList.toggle('january-storybook',month==='2027-01-01');
+        const target=document.querySelector('.monthly-theme-content h2'),date=document.querySelector('.monthly-theme-content .theme-month'),description=document.querySelector('.monthly-theme-content p');
+        const sameTitle=target?.textContent.trim().toLowerCase()===theme.title.trim().toLowerCase();
+        if(target)target.textContent=theme.title;
+        if(date)date.textContent=monthLabel(month);
+        if(description){if(theme.description)description.textContent=theme.description;else if(!sameTitle)description.textContent='';}
+        const content=document.querySelector('.monthly-theme-content');
+        let artwork=document.getElementById('monthlyThemeArtwork');
+        if(!artwork){artwork=document.createElement('img');artwork.id='monthlyThemeArtwork';artwork.alt='';artwork.hidden=true;if(target)target.after(artwork);else content.prepend(artwork);}
+        showThemeArtwork(artwork,theme.image_url);
+      }
     }
   } catch { /* The original homepage remains available. */ }
 }
