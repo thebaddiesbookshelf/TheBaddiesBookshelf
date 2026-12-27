@@ -1,4 +1,5 @@
 import {db} from './auth.js';
+import {mountTeamBadgeLink} from './team-badge-link.js?v=20261226a';
 import {$,el,button,founder,color,safeUrl,query,artworkUrl,art,badges,teamCard,pager,renderIntro,fields,bucket} from './team-shared.js';
 let mounted=false,busy=false,selected=null,memberRows=[],depts=[],page=0,previewUrl=null,editSerial=0,loading=false;
 const jaiyah={
@@ -27,7 +28,7 @@ function renderDeptSelect(){const select=$('teamDeptSelect');const old=select.va
 function fillDept(){const d=depts.find(x=>x.department_key===$('teamDeptSelect').value);if(!d)return;$('teamDeptName').value=d.label;$('teamDeptTag').value=d.tagline;$('teamDeptDescription').value=d.description;$('teamDeptColor').value=color(d.color);$('teamDeptPublic').checked=d.show_public!==false;}
 async function load(){if(loading)return;loading=true;status('Loading Team Studio…');try{[depts,memberRows]=await Promise.all([query(db.from('tbb_team_departments').select('*').order('display_order')),query(db.from('tbb_team_members').select('*').order('display_order').order('display_name'))]);depts=depts||[];memberRows=memberRows||[];await Promise.all(memberRows.map(async m=>{m.artUrl=await artworkUrl(m.artwork_path);}));renderList();renderDeptSelect();status('');}catch(e){status(e.message,true);}finally{loading=false;}}
 function setArt(){const f=$('teamArtwork').files?.[0];releaseUrl();if(f){if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>10485760){$('teamArtwork').value='';status('Use a PNG, JPEG or WebP image no larger than 10 MB.',true);}else previewUrl=URL.createObjectURL(f);} $('teamArtworkPreview').replaceChildren(art(previewUrl||selected?.artUrl,$('teamName').value||'Team member'));}
-async function edit(m=null){if(busy)return;const serial=++editSerial;selected=m;releaseUrl();$('teamArtwork').value='';$('teamName').value=m?.display_name||'';$('teamOrder').value=m?.display_order??100;$('teamAccent').value=color(m?.accent_color);$('teamUseAccent').checked=Boolean(m?.accent_color);$('teamPublished').checked=m?.published??false;$('teamUnpublish').hidden=!m?.published;$('teamStudioEditorTitle').textContent=m?'Edit '+m.display_name:'New Team Member';$('teamPrefillJaiyah').hidden=m?.display_name!=='Jaiyah';renderPositions(m?.departments||[]);fillIntro(null);setArt();tab('teamStudioEdit');status('');
+async function edit(m=null){if(busy)return;const serial=++editSerial;selected=m;releaseUrl();$('teamArtwork').value='';$('teamName').value=m?.display_name||'';$('teamOrder').value=m?.display_order??100;$('teamAccent').value=color(m?.accent_color);$('teamUseAccent').checked=Boolean(m?.accent_color);$('teamPublished').checked=m?.published??false;$('teamUnpublish').hidden=!m?.published;$('teamStudioEditorTitle').textContent=m?'Edit '+m.display_name:'New Team Member';$('teamPrefillJaiyah').hidden=m?.display_name!=='Jaiyah';renderPositions(m?.departments||[]);fillIntro(null);setArt();tab('teamStudioEdit');status('');void mountTeamBadgeLink(m?.id);
  if(m){setBusy(true);try{const intro=await query(db.from('tbb_team_introductions').select('*').eq('member_id',m.id).maybeSingle());if(serial===editSerial)fillIntro(intro);}catch(e){status('Could not load introduction: '+e.message,true);setBusy(false);tab('teamStudioList');return;}finally{setBusy(false);}}
 }
 function formRow(){const label=$('teamName').value.trim();const positions=[...$('teamPositions').querySelectorAll('input:checked')].map(x=>x.value);return {display_name:label,departments:positions,display_order:Number($('teamOrder').value),accent_color:$('teamUseAccent').checked?color($('teamAccent').value):null,published:$('teamPublished').checked};}
@@ -39,7 +40,7 @@ async function save(e){e.preventDefault();if(busy)return;const row=formRow(),int
   await query(db.from('tbb_team_introductions').upsert({member_id:id,...intro},{onConflict:'member_id'}));
   const updated=await query(db.from('tbb_team_members').update({...row,artwork_path:artPath}).eq('id',id).select('*').single());
   selected=updated;selected.artUrl=await artworkUrl(updated.artwork_path);$('teamArtwork').value='';releaseUrl();setArt();$('teamUnpublish').hidden=!row.published;
-  await load();status(row.published?'Published team listing saved.':'Draft saved.');
+  await load();status(row.published?'Published team listing saved.':'Draft saved.');void mountTeamBadgeLink(id);
  }catch(err){status('Save could not finish: '+err.message+'. Previously saved drafts or intro changes may remain. Retry after checking the listing.',true);}
  finally{setBusy(false);}
 }

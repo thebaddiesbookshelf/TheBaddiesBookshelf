@@ -1577,7 +1577,7 @@ function hqLabelRole(value) {
         <h3 id="teamStudioEditorTitle">New Team Member</h3>
         <label for="teamName">Display name</label><input id="teamName" required maxlength="100">
         <label>Website departments</label><div id="teamPositions" class="team-checks"></div>
-        <p>These control the public team listing only. Assign account roles separately through Role Desk.</p>
+        <p>Public departments also display as badges on a linked account. Assign permission-bearing account roles separately through Role Desk.</p>
         <div class="team-intro-grid"><div><label for="teamOrder">Display order</label><input id="teamOrder" type="number" min="0" max="99999" value="100" required></div><div><label for="teamAccent">Personal accent color</label><input id="teamAccent" type="color" value="#f49ac2"><label class="team-check"><input id="teamUseAccent" type="checkbox">Use personal accent</label></div></div>
         <label for="teamArtwork">Original team graphic (PNG, JPEG, WebP; up to 10 MB)</label>
         <div id="teamArtworkPreview"></div><input id="teamArtwork" type="file" accept="image/png,image/jpeg,image/webp">
@@ -1602,7 +1602,7 @@ function hqLabelRole(value) {
         <label for="teamDeptColor">Department color</label><input id="teamDeptColor" type="color">
         <label class="team-check"><input id="teamDeptPublic" type="checkbox">Show in public directory</label>
         <div class="team-editor-actions"><button type="submit" class="team-primary">Save Department</button></div>
-        <p>Changes here affect directory presentation, not permissions or assigned Role Desk badges.</p>
+        <p>Public department names and colors also update linked display badges; permissions and Role Desk grants are unchanged.</p>
       </form>
     </div>
     <dialog id="teamStudioPreviewDialog" class="team-dialog" aria-labelledby="teamStudioPreviewTitle">
@@ -3609,7 +3609,7 @@ async function hqLoadEmojis() {
         staffDesk:()=>import('./js/hq-staff-desk.js').then(m=>m.loadStaffDesk()),
         baddiePost:async()=>{await Promise.all([postLoadAnnouncements(),postLoadRecipients()]);await postLoadSentMail();},
         emojiVault:()=>hqLoadEmojis(),
-        teamStudio:()=>import('./js/team-studio.js').then(m=>m.initTeamStudio()),
+        teamStudio:()=>import('./js/team-studio.js?v=20261226a').then(m=>m.initTeamStudio()),
         discordRewardsDesk:()=>Promise.all([import('./js/discord-rewards.js').then(m=>m.mountRewardDesk()),import('./js/archivist-wallet.js').then(m=>m.mountArchivistDesk())]),
         homepageStudio:()=>{homepageEditor ||= mountHomepageEditor(); return Promise.all([homepageEditor.load(),import('./js/monthly-book.js').then(m=>m.initMonthlyBookStudio()),import('./js/monthly-activity-themes.js').then(m=>m.mountMonthlyThemeStudio())]);}
       };
