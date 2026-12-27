@@ -1,4 +1,5 @@
 import { db } from './auth.js';
+import {syncStatus,snapshotStale} from './bot-sync-health.js';
 const byId = id => document.getElementById(id);
 const fmt = n => Number.isSafeInteger(n) && n >= 0 ? n.toLocaleString('en-US') : '—';
 const date = v => v ? new Date(v).toLocaleString() : '—';
@@ -38,7 +39,7 @@ export function mountRewardWallet(userId) {
       else {
         for (const key of ['bookmarks','charms','trinkets']) byId('reward-'+key).textContent = fmt(data.wallet[key]);
         byId('rewardLastReceived').textContent = date(data.wallet.synced_at);
-        status.textContent = 'Last received balance from The Book Fairy.';
+        status.textContent = snapshotStale(data.wallet.synced_at) ? 'Showing your last saved balances — awaiting a fresh sync.' : 'Last received balance from The Book Fairy.';
       }
     } catch {
       if (!stopped && token === epoch) {
@@ -89,7 +90,7 @@ export function mountRewardDesk() {
       byId('rewardDeskLinked').textContent = fmt(data.linked);
       byId('rewardDeskSynced').textContent = fmt(data.synced);
       byId('rewardDeskLast').textContent = date(data.last_received);
-      status.textContent = data.last_received ? 'Verified snapshots received. This is not a bot uptime indicator.' : 'Awaiting first verified snapshot from The Book Fairy.';
+      status.textContent = syncStatus(data,'The Book Fairy');
     } catch {
       for(const id of ['rewardDeskLinked','rewardDeskSynced','rewardDeskLast']) byId(id).textContent = '—';
       status.textContent = 'Sync status unavailable. Confirm the database migration and your admin access.';

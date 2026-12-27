@@ -49,7 +49,7 @@ function resetReadingShare(id){
   const box=$(id),hint=$(id+'Hint');if(!box)return;
   const audience=readingAudience(readingShareSettings),enabled=readingShareLoaded&&audience&&readingShareSettings?.reading_story_mode!=='off';
   box.checked=Boolean(enabled);box.disabled=!enabled;
-  if(hint)hint.textContent=enabled?'Posts to Cover Story and your timeline using your privacy settings. Uncheck to save without posting. Your Reading tab follows your Bookshelf privacy separately.':
+  if(hint)hint.textContent=enabled?'Posts your book details and available cover to Cover Story and your timeline using your privacy settings. Uncheck to save without posting. Your Reading tab follows your Bookshelf privacy separately.':
     readingShareSettings?.reading_story_mode==='off'?'Sharing is off in your Vanity privacy settings.':'Sharing preferences could not be verified. Your book can still be saved privately.';
 }
 async function refreshReadingSharing(){

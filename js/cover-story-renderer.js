@@ -1,4 +1,6 @@
 import {fetchRoleBadges,renderSocialRoles} from './tbb-role-badges.js';
+import {bindCommentCount,updateCommentCount,addReactionViewer,storyReactionGroups} from './social-engagement.js';
+import {renderReadingCard,readingEditText,readingEditedBody} from './reading-card.js';
 
 /* ============================================
    TBB — COVER STORY™ SHARED RENDERER
@@ -349,6 +351,7 @@ export function createCoverStoryRenderer({
 
       area.append(button);
     }
+    if(reactions.length) addReactionViewer(area,()=>storyReactionGroups(db,postId,COVER_STORY_REACTIONS),profilesFor);
   }
 
   async function reportContent(type, id) {
@@ -403,10 +406,10 @@ export function createCoverStoryRenderer({
       el("p", "muted", "Loading comments…")
     );
 
-    const { data, error } = await db
+    const { data, error, count } = await db
       .from("tbb_post_comments")
       .select(
-        "id,author_id,parent_comment_id,body,created_at"
+        "id,author_id,parent_comment_id,body,created_at",{count:"exact"}
       )
       .eq("post_id", postId)
       .eq("moderation_status", "active")
@@ -418,6 +421,7 @@ export function createCoverStoryRenderer({
     area.replaceChildren();
 
     const comments = data || [];
+    updateCommentCount(area,count);
     const profiles = await profilesFor(
       comments.map(comment => comment.author_id)
     );
@@ -600,7 +604,9 @@ export function createCoverStoryRenderer({
     card.append(header);
 
     if (post.body) {
-      card.append(el("div", "postbody", post.body));
+      const readingCard = renderReadingCard(post,db,user);
+      card.append(readingCard || el("div", "postbody", post.body));
+      if(readingCard)card.querySelector(".posttype").textContent="✧ READING UPDATE";
     }
 
     if (post.post_type === "image") {
@@ -620,8 +626,7 @@ export function createCoverStoryRenderer({
     const comments = el("div", "comments");
     comments.hidden = true;
 
-    actions.append(
-      actionButton("💬 Comments", async () => {
+    const commentButton = actionButton("💬 Comments", async () => {
         comments.hidden = !comments.hidden;
 
         if (!comments.hidden) {
@@ -631,8 +636,9 @@ export function createCoverStoryRenderer({
             fail(error);
           }
         }
-      })
-    );
+      });
+    bindCommentCount(db,"tbb_post_comments",post.id,comments,commentButton);
+    actions.append(commentButton);
 
     if (post.author_id === user.id) {
       if (post.post_type === "text") {
@@ -640,12 +646,12 @@ export function createCoverStoryRenderer({
           actionButton("✏️ Edit", async () => {
             const updated = prompt(
               "Edit your Cover Story:",
-              post.body
+              readingEditText(post)
             );
 
             if (updated === null) return;
 
-            const body = updated.trim();
+            const body = readingEditedBody(post,updated.trim());
 
             if (!body || body.length > 5000) {
               return fail(new Error(

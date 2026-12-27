@@ -1,4 +1,5 @@
 import {db} from './auth.js';
+import {syncStatus,snapshotStale} from './bot-sync-health.js';
 const $=id=>document.getElementById(id);
 let mounted=false,deskMounted=false;
 const make=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
@@ -49,7 +50,7 @@ export function mountArchivist(userId){
       if(error)throw error;
       if(!data?.linked)render('Connect Discord in The Baddie Vault to receive your badges.');
       else if(!data.archive)render('Waiting for your first collection from The Archivist.');
-      else render(data.archive.badges.length?'Your earned badges and achievements.':'No earned badges in your collection yet.',data.archive);
+      else render(snapshotStale(data.archive.synced_at)?'Showing your last saved archive — awaiting a fresh sync.':data.archive.badges.length?'Your earned badges and achievements.':'No earned badges in your collection yet.',data.archive);
     }catch{if(!stopped&&token===epoch)render('Archives temporarily unavailable. Retrying automatically.');}
     finally{busy=false;if(pending&&!stopped){pending=false;schedule();}}
   }
@@ -77,7 +78,7 @@ export function mountArchivistDesk(){
       const {data,error}=await db.rpc('tbb_archivist_sync_status');if(error)throw error;
       $('archivistDeskSynced').textContent=Number.isSafeInteger(data.synced)?data.synced.toLocaleString():'—';
       $('archivistDeskLast').textContent=date(data.last_received);
-      $('archivistDeskStatus').textContent=data.last_received?'Verified badge snapshots received.':'Awaiting first verified badge snapshot.';
+      $('archivistDeskStatus').textContent=syncStatus(data,'The Archivist');
     }catch{$('archivistDeskSynced').textContent='—';$('archivistDeskLast').textContent='—';$('archivistDeskStatus').textContent='Status unavailable. Check the database migration.';}
     finally{busy=false;button.disabled=false;}
   }

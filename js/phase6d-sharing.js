@@ -1,4 +1,5 @@
 import {db} from './auth.js';
+import {readingCardBody} from './reading-card.js';
 let active=false;
 // Explicit consent for each post; uses the existing social publishing RPC and visibility policies.
 export async function offerStory(body,{bestiesOnly=false,expectedUserId=null}={}){
@@ -61,7 +62,7 @@ export async function readingStory(book,before,after,expectedUserId,{share=false
     if(!audience)return 'Reading record saved privately. Your sharing audience could not be verified.';
     if(settings.reading_story_mode==='off')return 'Reading record saved privately. Sharing is turned off in your Vanity.';
     const bookLine=String(book.title).trim().slice(0,500)+' — '+String(book.author||'Unknown author').trim().slice(0,300);
-    const body='My Library · '+lines.join(' · ')+'\n'+bookLine;
+    const body=readingCardBody('My Library · '+lines.join(' · ')+'\n'+bookLine,book);
     const {error:postError}=await db.rpc('tbb_publish_post',{p_type:'text',p_body:body,p_visibility:audience});
     if(postError)throw postError;
     return 'Reading record saved and shared to My Storyline™ / Cover Story™!';

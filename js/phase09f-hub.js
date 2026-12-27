@@ -4,6 +4,7 @@ import { mountActivityNav, dateCentral, safeURL } from './phase09f-subnav.js';
 import { showMonthlyHubTheme } from './monthly-activity-themes.js';
 import { CARD_GROUPS, TRACKS, progress, activityIcon, TRACKER } from './phase09f-model.js';
 import { getAnnual, joinTrack } from './phase09f-data.js';
+import {refreshLaunch,launchMode,launchMessage,watchLaunch,activityKey} from './activity-launch.js';
 
 const $ = id => document.getElementById(id);
 
@@ -217,8 +218,10 @@ function details(row) {
     }
 
     const u = rowLink(row);
+    const group=row.frequency==='every_two_months'?'bimonthly':row.frequency==='monthly'?'monthly':'annual';
+    const mode=launchMode(group,activityKey(row,kind(row)));
 
-    if (u) {
+    if (u && mode==='open') {
         d.append(
             link(
                 kind(row) === 'chain'
@@ -231,13 +234,13 @@ function details(row) {
         );
     } else {
         d.append(
-            el('p', 'Link not configured yet.', 'note9')
+            el('p', mode==='open'?'Link not configured yet.':launchMessage(group,activityKey(row,kind(row))), 'note9')
         );
     }
 
     const res = safeURL(row.resource_url);
 
-    if (res) {
+    if (res && mode==='open') {
         d.append(link('Resources', res, true));
     }
 
@@ -274,6 +277,10 @@ function portal(row) {
         'Open activity';
 
     const href = rowLink(row);
+    const group=row.frequency==='every_two_months'?'bimonthly':row.frequency==='monthly'?'monthly':'annual';
+    const mode=launchMode(group,activityKey(row,k));
+    if(mode!=='open')copy.append(el('p',mode==='preview'?'Read-only preview':'Opens soon','small'));
+    if(mode==='closed'){card.append(copy);return card;}
 
     if (href && ['bingo', 'dream', 'alphabet'].includes(k)) {
         copy.append(link(title, href));
@@ -382,7 +389,12 @@ function annualCard(group) {
                 'gloss secondary'
             );
 
+            const mode=launchMode('annual','annual:'+key);
+            if(mode!=='open')copy.append(el('p',mode==='preview'?'Read-only preview':'Participation closed','small'));
+            b.disabled=mode!=='open';
+            if(b.disabled)b.title=launchMessage('annual','annual:'+key);
             b.onclick = async () => {
+                if(launchMode('annual','annual:'+key)!=='open')return;
                 b.disabled = true;
 
                 try {
@@ -402,7 +414,7 @@ function annualCard(group) {
             line.append(b);
         }
 
-        line.append(
+        if(launchMode('annual','annual:'+key)!=='closed')line.append(
             link(
                 group.length === 2
                     ? 'Open ' + label
@@ -640,7 +652,8 @@ function render() {
                     : 'Open the published A–Z reading board.'
             );
 
-            c.append(
+            const mode=String(r.start_date||'').startsWith('2027')?launchMode('monthly','legacy:'+r.id):'open';
+            if(mode==='open')c.append(
                 link(
                     'Open published board',
                     (
@@ -653,6 +666,7 @@ function render() {
                 )
             );
 
+            if(mode!=='open')c.append(el('p',mode==='preview'?'Read-only preview · board participation is locked.':'Participation closed.','small'));
             $('legacyCards').append(c);
         }
     }
@@ -672,6 +686,8 @@ try {
         $('app').hidden = false;
         $('accessMessage').hidden = true;
         $('hqLink').hidden = !access.admin;
+        await refreshLaunch();
+        watchLaunch(tab==='monthly'?'monthly':tab==='bimonthly'?'bimonthly':'annual');
 
         calendar();
 
@@ -697,9 +713,9 @@ try {
             $('notice').textContent =
                 'Planning preview — published activities are unavailable.';
 
-        } else if (today < '2027-01-01') {
-            $('notice').textContent =
-                '2027 activities open in the new year.';
+        } else {
+            const group=tab==='monthly'?'monthly':tab==='bimonthly'?'bimonthly':'annual';
+            $('notice').textContent=launchMessage(group);
         }
 
         const old = await db

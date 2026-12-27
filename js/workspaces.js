@@ -85,7 +85,7 @@ const adminGroups = [
   { label:'Control Room', icon:'⌂', links:[['Overview','#controlRoom']] },
   { label:'Members', icon:'♙', links:[['Guest List','#memberships'],['Role Desk','#roleDesk'],['Staff Desk','#staffDesk'],['Team Studio','#teamStudio']] },
   { label:'Book Vault', icon:'▤', links:[['Library Management','#libraryManagement'],['Book Entry Studio','#bookEditor'],['Cover Closet','#coverCloset'],['Audiobook Studio','#audiobookStudio'],['Tag Studio','#tagStudio'],['CSV Import Studio','#csvImportStudio']] },
-  { label:'Activities', icon:'◈', links:[['Activities Studio','#activitiesStudio'],['Challenge Design Studio','#challengeDesignStudio'],['Fred’s Mission Control','#brlMissionControl']] },
+  { label:'Activities', icon:'◈', links:[['Activities Studio','#activitiesStudio'],['Activity Launch Controls','#activityLaunchDesk'],['Event Studio','#eventStudio'],['Challenge Design Studio','#challengeDesignStudio'],['Fred’s Mission Control','#brlMissionControl']] },
   { label:'Moderation', icon:'◫', links:[['Moderation Desk','#moderationSuite']] },
   { label:'Communications', icon:'✉', links:[['Baddie Post','#baddiePost'],['Pink Press','#pinkPressStudio']] },
   { label:'Creative Studio', icon:'✦', links:[['Emoji Vault','#emojiVault'],['Homepage Studio','#homepageStudio']] },

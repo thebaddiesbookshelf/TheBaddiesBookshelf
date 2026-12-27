@@ -753,7 +753,7 @@ input:focus,textarea:focus,button:focus-visible {
 <link rel="stylesheet" href="css/vanity-archives.css">
 <link rel="stylesheet" href="css/vanity-polish.css">
 <link rel="stylesheet" href="css/tbb-role-badges.css">
-<link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script></head>
+<link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script><link rel="stylesheet" href="css/baddie-post-studio.css"><link rel="stylesheet" href="css/event-studio.css"></head>
 <body data-tbb-workspace="vanity">
 <tbb-site-nav></tbb-site-nav>
 
@@ -1533,7 +1533,7 @@ input:focus,textarea:focus,button:focus-visible {
           <option value="auto">Share reading updates automatically (uncheck to skip)</option>
           <option value="off">Keep my reading updates private</option>
         </select>
-        <p class="muted">New reading updates share your book title, author and changed reading details when the sharing checkbox is selected. Your most private profile, Bookshelf and activity audience applies. Imports and previous books are not automatically posted.</p>
+        <p class="muted">New reading updates share your book title, author, available cover and changed reading details when the sharing checkbox is selected. Your most private profile, Bookshelf and activity audience applies. Imports and previous books are not automatically posted.</p>
       </div>
 
       <div class="field">
@@ -1689,6 +1689,7 @@ input:focus,textarea:focus,button:focus-visible {
 
 <script type="module">
 import { db, requireAccess, logout } from "./js/auth.js";
+import { renderPostBody, appendPostImage } from './js/baddie-post-render.js';
 import { mountVanityWorkspace } from "./js/workspaces.js";
 import { initializeDiscordLink } from "./js/discord-link.js";
 import { loadVanityDiary } from "./js/vanity-diary.js";
@@ -2575,66 +2576,31 @@ async function saveTheme() {
   }
 }
 
+let announcementLoading=false;
 async function loadAnnouncements() {
-  const container = $("announcements");
-
-  const { data,error } = await db
-    .from("tbb_post_announcements")
-    .select("id,title,body,is_pinned,published_at")
-    .eq("status","published")
-    .order("is_pinned",{ascending:false})
-    .order("published_at",{ascending:false})
-    .limit(10);
-
-  if (error) {
-    container.textContent = "Announcements couldn't be loaded.";
-    return;
-  }
-
-  container.replaceChildren();
-
-  if (!data?.length) {
-    container.textContent = "No announcements have been published yet.";
-    return;
-  }
-
-  for (const item of data) {
-    const article = document.createElement("article");
-    article.className = "announcement";
-
-    const title = document.createElement("h3");
-    title.textContent =
-      `${item.is_pinned ? "📌 " : ""}${item.title}`;
-
-    const body = document.createElement("p");
-    // Imported Discord posts carry a fixed, validated source link.
-    const source = String(item.body || "").match(/\n\nDiscord: (https:\/\/discord\.com\/channels\/1353176666171641917\/1452474198474625055\/[0-9]{17,20})$/);
-    body.textContent = source ? item.body.slice(0, source.index) : item.body;
-    if (source) {
-      const link = document.createElement("a");
-      link.href = source[1];
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "View original Discord announcement ↗";
-      link.style.display = "block";
-      link.style.marginTop = "8px";
-      body.append(link);
+  if(announcementLoading)return;
+  announcementLoading=true;
+  const container=$("announcements");
+  try {
+    const {data,error}=await db.from("tbb_post_announcements")
+      .select("id,title,body,body_format,image_url,image_path,is_pinned,published_at")
+      .eq("status","published").order("is_pinned",{ascending:false})
+      .order("published_at",{ascending:false}).limit(30);
+    if(error)throw error;
+    if(!data?.length){container.textContent="No announcements have been published yet.";return}
+    const list=document.createDocumentFragment();
+    for(const item of data){
+      const article=document.createElement("article");article.className="announcement";
+      const title=document.createElement("h3");title.textContent=(item.is_pinned?"📌 ":"")+item.title;article.append(title);
+      if(item.published_at){const time=document.createElement("time");time.dateTime=item.published_at;time.textContent=new Date(item.published_at).toLocaleDateString();article.append(time)}
+      article.append(renderPostBody(item.body,item.body_format));await appendPostImage(article,item,db).catch(()=>{});
+      list.append(article);
     }
-
-    article.append(title);
-
-    if (item.published_at) {
-      const time = document.createElement("time");
-      time.dateTime = item.published_at;
-      time.textContent =
-        new Date(item.published_at).toLocaleDateString();
-      article.append(time);
-    }
-
-    article.append(body);
-    container.append(article);
-  }
+    container.replaceChildren(list);
+  }catch{container.textContent="Announcements couldn't be loaded."}
+  finally{announcementLoading=false}
 }
+setInterval(()=>{if(currentUser&&!document.hidden&&$("baddiePost").getClientRects().length)void loadAnnouncements()},60000);
 
 // Phase 8: count only unread incoming messages in accepted conversations.
 // Supabase RLS must restrict reads to conversation participants.

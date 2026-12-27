@@ -663,7 +663,7 @@ function hqLabelRole(value) {
 </style>
 <link rel="stylesheet" href="css/team-studio.css">
 <link rel="stylesheet" href="css/monthly-book.css">
-<link rel="stylesheet" href="css/monthly-activity-themes.css"><link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"></head>
+<link rel="stylesheet" href="css/monthly-activity-themes.css"><link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><link rel="stylesheet" href="css/baddie-post-studio.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css"><link rel="stylesheet" href="css/event-studio.css"><link rel="stylesheet" href="css/hq-bubble-buttons.css"><link rel="stylesheet" href="css/baddie-post-editorial-layout.css"><link rel="stylesheet" href="css/events-grid-and-tags.css"></head>
 
 <body data-tbb-workspace="admin">
 <tbb-site-nav></tbb-site-nav>
@@ -1056,6 +1056,54 @@ function hqLabelRole(value) {
 
       <p id="importMessage" role="status"></p>
     </section>
+    <section class="admin-card" id="eventStudio">
+      <h2>✦ Event Studio™</h2><p>Manage event cards on Events and Home without editing site code.</p>
+      <div class="hq-toolbar"><label>Show<select id="eventStudioFilter"><option value="all">All cards</option><option value="upcoming">Upcoming</option><option value="past">Past highlights</option><option value="spotlight">Monthly spotlight</option><option value="draft">Drafts</option></select></label><button type="button" id="eventStudioRefresh">Refresh</button><button type="button" id="eventStudioRestore">Restore missing October cards</button></div>
+      <div id="eventStudioList" class="tbb-event-gallery" aria-live="polite"></div>
+      <div class="hq-actions"><button type="button" id="eventStudioNew">+ New event card</button></div>
+      <h3 id="eventStudioCurrent">New event</h3>
+      <form id="eventStudioForm" class="hq-form">
+      <div class="tbb-event-editor-grid"><div>
+        <label>Event title<input name="title" required maxlength="160"></label>
+        <label>Category<input name="category" required maxlength="100" placeholder="Readathon, Movie Night..."></label>
+        <label>Dates / month<input name="date_label" required maxlength="100" placeholder="January 1–7, 2027"></label>
+        <label>Description<textarea name="description" rows="5" required maxlength="3000"></textarea></label>
+        <label>Tags (comma-separated)<input name="tags" maxlength="400"></label>
+        <label>Event placement<select name="placement"><option value="upcoming">Upcoming &amp; Featured Events</option><option value="past">Past Highlights</option><option value="spotlight">Monthly Spotlight</option></select></label>
+        <label>Event image link or existing asset path<input name="image_url" maxlength="2048" placeholder="https://… or assets/images/…"></label>
+        <label>Or upload artwork (up to 10 MB)<input name="artwork" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+        <button type="button" id="eventStudioRemoveImage">Remove artwork</button>
+        <label>Button label<input name="button_label" maxlength="80" placeholder="View event"></label>
+        <label>Button link<input name="button_url" maxlength="2048" placeholder="https://… or events.html"></label>
+        <label>Event icon<select name="icon"><option value="calendar">Calendar</option><option value="book">Book</option><option value="movie">Movie</option><option value="focus">Focus</option><option value="heart">Heart</option><option value="sparkle">Star</option><option value="community">Community</option><option value="trophy">Trophy</option><option value="ghost">Ghost</option></select></label>
+        <label>Events page order (smaller first)<input name="sort_order" type="number" min="0" max="10000" value="10" required></label>
+        <label>Homepage order (smaller first)<input name="home_order" type="number" min="0" max="10000" value="10" required></label>
+        <label><input type="checkbox" name="is_featured"> Featured event</label>
+        <label><input type="checkbox" name="home_visible"> Also show on Homepage (upcoming events only)</label>
+        <label><input type="checkbox" name="published"> Published (visible to the public)</label>
+      </div><div><h3>Card preview</h3><div id="eventStudioPreview" class="tbb-event-preview"></div></div></div>
+      <div class="hq-actions"><button type="submit" id="eventStudioSave">Save event</button><button type="button" id="eventStudioClear">New / clear</button></div><p id="eventStudioStatus" role="status"></p>
+      </form>
+    </section>
+    <section class="admin-card" id="activityLaunchDesk">
+      <h2>✦ Activity Launch Controls</h2>
+      <p>Schedule: annual and bi-monthly previews open December 30 at midnight CST. Participation opens January 1 at midnight CST. Existing monthly previews stay read-only until launch.</p>
+      <label for="activityLaunchMode">Control all managed 2027 activities</label>
+      <select id="activityLaunchMode"><option value="auto">Automatic launch schedule</option><option value="open">Force open participation</option><option value="preview">Force read-only preview</option><option value="closed">Force close participation</option></select>
+      <div class="hq-actions"><button type="button" id="activityLaunchSave">Apply control</button><button type="button" id="activityLaunchRefresh">Refresh status</button></div>
+      <p id="activityLaunchStatus" role="status"></p><p id="activityLaunchResult" role="status"></p>
+      <div class="admin-card">
+        <h3>Individual activity controls</h3>
+        <p>Choose an activity and override its schedule. A global force mode takes priority; return global control to Automatic to use individual settings.</p>
+        <label for="individualActivityKey">Activity</label>
+        <select id="individualActivityKey"></select>
+        <label for="individualActivityMode">Individual mode</label>
+        <select id="individualActivityMode"><option value="auto">Follow global schedule</option><option value="open">Force open</option><option value="preview">Read-only preview</option><option value="closed">Force closed</option></select>
+        <div class="hq-actions"><button type="button" id="individualActivitySave">Save individual control</button></div>
+        <p id="individualActivityStatus" role="status"></p>
+      </div>
+      <p class="hq-small">Activity dates, valid reading dates and unpublished content remain protected. Discord signups and externally hosted activities must be controlled in Discord or their own site.</p>
+    </section>
     <section class="admin-card" id="activitiesStudio">
       <h2>🎲 The Activities Studio™</h2>
       <p><a href="annual-prompts-admin.html">Open 2027 Prompt Studio &amp; January Bingo settings →</a></p>
@@ -1402,37 +1450,53 @@ function hqLabelRole(value) {
 </section>
     <section class="admin-card" id="baddiePost">
       <h2>💌 The Baddie Post™</h2>
-      <p>Official TBB announcements and private admin-to-member Vanity™ mail. Members cannot message one another.</p>
-      <h3>📣 Announcement Studio</h3>
-      <div class="hq-actions"><a href="#discordRewardsDesk">View Discord announcement sync status</a></div>
+      <p>Official TBB announcements and private admin-to-member Vanity™ mail.</p>
+      <h3>The Baddie Post Studio™</h3>
+      <p class="hq-small">Write, preview, and publish your community announcements. Scheduling uses Central Time.</p>
+      <div class="tbb-post-editorial-layout"><aside class="tbb-post-library"><h3>Announcements</h3>
+      <button type="button" id="postNewAnnouncement">+ New announcement</button>
+      <div class="tbb-post-tabs" role="group" aria-label="Announcement status">
+        <button type="button" data-post-filter="all" aria-pressed="true">All</button><button type="button" data-post-filter="draft" aria-pressed="false">Drafts</button><button type="button" data-post-filter="scheduled" aria-pressed="false">Scheduled</button><button type="button" data-post-filter="published" aria-pressed="false">Published</button><button type="button" data-post-filter="archived" aria-pressed="false">Archived</button><button id="postAnnouncementRefresh" type="button">↻ Refresh</button>
+      </div>
+<div id="postAnnouncementList" aria-live="polite"></div></aside><div class="tbb-post-editorial-main">
       <form id="postAnnouncementForm" class="hq-form">
         <input id="postAnnouncementId" type="hidden">
+        <div class="tbb-post-compose"><div>
         <label for="postAnnouncementTitle"><strong>Announcement title</strong></label>
         <input id="postAnnouncementTitle" required maxlength="160" placeholder="What's the tea, Baddies?" style="width:100%">
-        <label for="postAnnouncementBody"><strong>Announcement</strong></label>
-        <textarea id="postAnnouncementBody" required maxlength="10000" rows="5" placeholder="Share your official update..."></textarea>
-        <div class="hq-form-grid">
-          <label><strong>Status</strong><select id="postAnnouncementStatus">
-            <option value="draft">Draft — admins only</option>
-            <option value="published">Published — approved members</option>
-            <option value="archived">Archived — admins only</option>
-          </select></label>
-          <label><strong>Pin announcement</strong><select id="postAnnouncementPinned">
-            <option value="false">No</option><option value="true">Yes</option>
-          </select></label>
+        <label for="postImageUrl"><strong>Announcement artwork — HTTPS link</strong></label><input id="postImageUrl" type="url" maxlength="2048" placeholder="https://…">
+        <label for="postImageFile">Or upload an image (up to 10 MB)</label><input type="file" id="postImageFile" accept="image/png,image/jpeg,image/webp,image/gif">
+        <button type="button" id="postImageRemove">Remove artwork</button><p id="postImageStatus" class="hq-small"></p>
+        <label for="postBodyFormat">Writing mode</label>
+        <select id="postBodyFormat"><option value="rich">Visual editor</option><option value="markdown">Discord Markdown</option><option value="plain">Plain text</option></select>
+        <label for="postAnnouncementBody"><strong>Announcement</strong></label><p class="hq-small">Paste Discord text or use the visual toolbar. Ctrl/⌘ + B, I, U; Ctrl/⌘ + Shift + X for strike; Ctrl/⌘ + [ or ] to outdent / indent.</p>
+                <div id="postMarkdownToolbar" class="tbb-post-toolbar" role="group" aria-label="Formatting toolbar">
+          <button type="button" data-post-format="bold" title="Bold"><strong>B</strong></button><button type="button" data-post-format="italic" title="Italic"><em>I</em></button><button type="button" data-post-format="underline" title="Underline"><u>U</u></button><button type="button" data-post-format="strike" title="Strikethrough"><s>S</s></button>
+          <button type="button" data-post-format="heading">Heading</button><button type="button" data-post-format="bullet">• List</button><button type="button" data-post-format="number">1. List</button><button type="button" data-post-format="quote">❝ Quote</button><button type="button" data-post-format="link">Link</button><button type="button" data-post-format="inline-image">Image link</button><button type="button" id="postIndent" title="Indent (Ctrl/Command + ])">⇥ Indent</button><button type="button" id="postOutdent" title="Outdent (Ctrl/Command + [)">⇤ Outdent</button>
         </div>
-        <button id="postAnnouncementSave" type="submit">💗 Save Announcement</button>
-        <button id="postAnnouncementClear" type="button">Clear Editor</button>
+        <div id="postVisualShell" class="tbb-post-visual-shell" hidden>
+          <div id="postVisualToolbar">
+            <span class="ql-formats"><select class="ql-font"><option selected></option><option value="serif"></option><option value="monospace"></option></select><select class="ql-size"><option value="small"></option><option selected></option><option value="large"></option><option value="huge"></option></select><select class="ql-header"><option selected></option><option value="1"></option><option value="2"></option><option value="3"></option></select></span>
+            <span class="ql-formats"><button class="ql-bold" type="button"></button><button class="ql-italic" type="button"></button><button class="ql-underline" type="button"></button><button class="ql-strike" type="button"></button></span>
+            <span class="ql-formats"><select class="ql-color"></select><select class="ql-background"></select><select class="ql-align"></select></span>
+            <span class="ql-formats"><button class="ql-blockquote" type="button"></button><button class="ql-list" value="ordered" type="button"></button><button class="ql-list" value="bullet" type="button"></button><button class="ql-indent" value="-1" type="button"></button><button class="ql-indent" value="+1" type="button"></button><button class="ql-link" type="button"></button><button class="ql-clean" type="button"></button></span>
+          </div><div id="postVisualEditor"></div>
+        </div>
+        <button type="button" id="postEmojiButton">💗 Emoji Keyboard</button>
+        <div id="postEmojiPanel" hidden><div id="postEmojiPicker"></div><div class="tbb-post-symbols" aria-label="Decorative symbols"><button type="button" data-post-symbol="୨୧">୨୧</button><button type="button" data-post-symbol="♡">♡</button><button type="button" data-post-symbol="✧">✧</button><button type="button" data-post-symbol="⋆">⋆</button><button type="button" data-post-symbol="❆">❆</button><button type="button" data-post-symbol="⁺">⁺</button></div><p class="hq-small">Also works with your device emoji keyboard.</p></div>
+        <textarea id="postAnnouncementBody" maxlength="10000" rows="10" placeholder="Paste your Discord announcement or write something new…"></textarea>
+        </div><div><div class="tbb-post-preview-bar"><strong>Live preview</strong><button id="postPreviewSize" type="button">Mobile preview</button></div><div id="postPreview" class="tbb-post-preview"></div></div></div>
+        <div class="hq-form-grid">
+          <label><strong>Publication</strong><select id="postAnnouncementStatus">
+            <option value="draft">Save draft — admins only</option><option value="scheduled">Schedule publication</option><option value="published">Publish now</option><option value="archived">Archive — admins only</option>
+          </select></label>
+          <label><strong>Pin announcement</strong><select id="postAnnouncementPinned"><option value="false">No</option><option value="true">Yes</option></select></label>
+        </div>
+        <div id="postScheduleFields" hidden><label for="postScheduleTime">Publication date and time (Central Time)</label><input id="postScheduleTime" type="datetime-local" step="60"><div id="postScheduleFold" hidden><label for="postScheduleChoice">Repeated local time</label><select id="postScheduleChoice"><option value="first">First occurrence (CDT)</option><option value="second">Second occurrence (CST)</option></select></div><p id="postScheduleHint" class="hq-small"></p><p class="hq-small">The scheduler checks every minute, even when you're offline.</p></div>
+        <button id="postAnnouncementSave" type="submit">Save Announcement</button><button id="postAnnouncementClear" type="button">Clear Editor</button>
         <p id="postAnnouncementStatusMessage" class="hq-small" role="status"></p>
       </form>
-      <div class="hq-toolbar">
-        <label><strong>Show announcements</strong><select id="postAnnouncementFilter">
-          <option value="all">All statuses</option><option value="draft">Drafts</option>
-          <option value="published">Published</option><option value="archived">Archived</option>
-        </select></label>
-        <button id="postAnnouncementRefresh" type="button">↻ Refresh Announcements</button>
-      </div>
-      <div id="postAnnouncementList" aria-live="polite"></div>
+      </div></div>
       <h3>✉️ Private Vanity Mail</h3>
       <p class="hq-small">Select one approved member. Mail is private to its recipient and website administrators.</p>
       <form id="postMailForm" class="hq-form">
@@ -1666,7 +1730,7 @@ function hqLabelRole(value) {
 
   <section class="admin-card" id="discordRewardsDesk">
     <div class="tbb-wallet-header">
-      <div><h2>Discord Hub &amp; Rewards</h2><p>Announcements, economy and badge synchronization</p></div>
+      <div><h2>Discord Hub &amp; Rewards</h2><p>Economy and badge synchronization</p></div>
       <a href="#controlRoom" class="tbb-wallet-action">Back to Control Room</a>
     </div>
     <div class="tbb-wallet">
@@ -1688,16 +1752,7 @@ function hqLabelRole(value) {
       <p id="archivistDeskStatus" role="status">Checking sync status…</p>
       <p class="tbb-wallet-meta">The Archivist uses its own integration. Badge claims and approvals remain in Discord.</p>
     </div>
-    <div class="tbb-wallet">
-      <div class="tbb-wallet-header"><div><h3>The Baddie Post™ — Announcement Sync</h3><p>Automatically publish new readable announcements from #bookshelf-updates.</p></div><button type="button" class="tbb-wallet-action" id="announcementDeskRefresh">Refresh status</button></div>
-      <div class="tbb-wallet-grid">
-        <div class="tbb-wallet-tile"><span>Imported announcements</span><strong id="announcementDeskCount">—</strong></div>
-        <div class="tbb-wallet-tile"><span>Last import received</span><strong id="announcementDeskLast">—</strong></div>
-      </div>
-      <p id="announcementDeskStatus" role="status">Checking import status…</p>
-      <p class="tbb-wallet-meta">Imports are receipts, not bot uptime. The relay does not repost archived announcements or synchronize later edits.</p>
-      <div class="hq-actions"><a href="#baddiePost">Open The Baddie Post</a><a href="https://discord.com/channels/1353176666171641917/1452474198474625055" target="_blank" rel="noopener noreferrer">Open #bookshelf-updates</a></div>
-    </div>
+    <div class="hq-actions"><a href="#baddiePost">Open The Baddie Post Studio</a></div>
     <p><a href="discord-hub.html">Other Discord settings</a></p>
   </section>
 </main>
@@ -1711,6 +1766,7 @@ function hqLabelRole(value) {
       message
     } from './js/auth.js';
     import { mountAdminWorkspace, revealEditor } from './js/workspaces.js';
+    import { createPostStudio } from './js/baddie-post-studio.js';
     import { mountHomepageEditor } from './js/homepage-content.js';
     import { mountAudiobookStudio } from './js/audiobook-studio.js';
     import { mountBookEntry, mountTagStudio } from './js/vault-editor.js';
@@ -3326,98 +3382,8 @@ async function hqLoadEmojis() {
       el.className = 'hq-small ' + (error ? 'error' : 'notice');
     };
     const postDate = value => value ? new Date(value).toLocaleString() : '—';
-    let postAnnouncementBusy = false;
     let postMailBusy = false;
     let postRecipients = new Map();
-
-    function postClearEditor() {
-      $('postAnnouncementForm').reset();
-      $('postAnnouncementId').value = '';
-      $('postAnnouncementSave').textContent = '💗 Save Announcement';
-      postNotice('postAnnouncementStatusMessage', 'Editor cleared.');
-    }
-
-    async function postLoadAnnouncements() {
-      const wrap = $('postAnnouncementList');
-      wrap.replaceChildren();
-      try {
-        let q = db.from('tbb_post_announcements')
-          .select('id,title,body,status,is_pinned,created_at,published_at,updated_at')
-          .order('created_at', { ascending: false }).limit(100);
-        const filter = $('postAnnouncementFilter').value;
-        if (filter !== 'all') q = q.eq('status', filter);
-        const { data, error } = await q;
-        if (error) throw error;
-        if (!data.length) wrap.append(postText('p', 'No announcements in this selection yet.', 'muted'));
-        for (const item of data) {
-          const card = document.createElement('article'); card.className = 'item';
-          card.append(
-            postText('h3', `${item.is_pinned ? '📌 ' : ''}${item.title}`),
-            postText('p', `${item.status.toUpperCase()} · Created ${postDate(item.created_at)}${item.published_at ? ' · Published ' + postDate(item.published_at) : ''}`, 'hq-small'),
-            postText('p', item.body)
-          );
-          const buttons = document.createElement('div'); buttons.className = 'hq-item-actions';
-          const edit = postText('button', '✏️ Edit'); edit.type = 'button';
-          edit.onclick = () => {
-            $('postAnnouncementId').value = item.id;
-            $('postAnnouncementTitle').value = item.title;
-            $('postAnnouncementBody').value = item.body;
-            $('postAnnouncementStatus').value = item.status;
-            $('postAnnouncementPinned').value = String(item.is_pinned);
-            $('postAnnouncementSave').textContent = '💗 Update Announcement';
-            revealEditor('postAnnouncementForm');
-            $('postAnnouncementForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
-          };
-          buttons.append(edit);
-          if (item.status !== 'archived') {
-            const archive = postText('button', '🗄️ Archive'); archive.type = 'button';
-            archive.onclick = async () => {
-              if (!confirm(`Archive “${item.title}”? It will no longer be visible to members.`)) return;
-              archive.disabled = true;
-              const { error } = await db.from('tbb_post_announcements')
-                .update({ status: 'archived' }).eq('id', item.id);
-              if (error) { postNotice('postAnnouncementStatusMessage', error.message, true); archive.disabled = false; return; }
-              if ($('postAnnouncementId').value === item.id) postClearEditor();
-              await postLoadAnnouncements();
-            };
-            buttons.append(archive);
-          }
-          card.append(buttons); wrap.append(card);
-        }
-      } catch (e) {
-        wrap.append(postText('p', e.message, 'error'));
-      }
-    }
-
-    async function postSaveAnnouncement(event) {
-      event.preventDefault();
-      if (postAnnouncementBusy || !adminUser) return;
-      const title = $('postAnnouncementTitle').value.trim();
-      const body = $('postAnnouncementBody').value.trim();
-      if (!title || !body) return postNotice('postAnnouncementStatusMessage', 'Title and announcement are required.', true);
-      postAnnouncementBusy = true;
-      $('postAnnouncementSave').disabled = true;
-      try {
-        const id = $('postAnnouncementId').value;
-        const fields = {
-          title, body,
-          status: $('postAnnouncementStatus').value,
-          is_pinned: $('postAnnouncementPinned').value === 'true'
-        };
-        const result = id
-          ? await db.from('tbb_post_announcements').update(fields).eq('id', id).select('id').single()
-          : await db.from('tbb_post_announcements').insert({ ...fields, created_by: adminUser.id }).select('id').single();
-        if (result.error) throw result.error;
-        postClearEditor();
-        postNotice('postAnnouncementStatusMessage', 'Announcement saved successfully! 💗');
-        await postLoadAnnouncements();
-      } catch (e) {
-        postNotice('postAnnouncementStatusMessage', e.message, true);
-      } finally {
-        postAnnouncementBusy = false;
-        $('postAnnouncementSave').disabled = false;
-      }
-    }
 
     async function postLoadRecipients() {
       const select = $('postMailRecipient');
@@ -3510,10 +3476,8 @@ async function hqLoadEmojis() {
       }
     }
 
-    $('postAnnouncementForm').addEventListener('submit', postSaveAnnouncement);
-    $('postAnnouncementClear').onclick = postClearEditor;
-    $('postAnnouncementFilter').onchange = postLoadAnnouncements;
-    $('postAnnouncementRefresh').onclick = postLoadAnnouncements;
+    const postStudio = createPostStudio({db,getUser:()=>adminUser,revealEditor});
+    const postLoadAnnouncements = ()=>postStudio.load();
     $('postMailForm').addEventListener('submit', postSendMail);
     $('postMailRefreshMembers').onclick = postLoadRecipients;
     $('postMailRefresh').onclick = postLoadSentMail;
@@ -3637,6 +3601,8 @@ async function hqLoadEmojis() {
         tagStudio:()=>{tagStudioEditor ||= mountTagStudio();return tagStudioEditor.load();},
         coverCloset:()=>Promise.all([loadCoverCounts(),loadCoverBooks()]),
         moderationSuite:()=>import('./js/hq-moderation-desk.js').then(m=>m.initModerationDesk({loadCommons:()=>safeLoad(hqLoadReports),loadHistory:()=>safeLoad(hqLoadModLog)})),
+        eventStudio:()=>import('./js/event-studio.js').then(m=>m.mountEventStudio()),
+        activityLaunchDesk:()=>import('./js/launch-controls-admin.js').then(m=>m.mountLaunchControls()),
         activitiesStudio:()=>activityLoad(),
         challengeDesignStudio:()=>loadChallengeCollection(),
         roleDesk:()=>Promise.all([roleLoadRequests(),roleLoadGrants(),import('./js/hq-role-management.js').then(m=>m.initRoleManagement())]),
@@ -3644,7 +3610,7 @@ async function hqLoadEmojis() {
         baddiePost:async()=>{await Promise.all([postLoadAnnouncements(),postLoadRecipients()]);await postLoadSentMail();},
         emojiVault:()=>hqLoadEmojis(),
         teamStudio:()=>import('./js/team-studio.js').then(m=>m.initTeamStudio()),
-        discordRewardsDesk:()=>Promise.all([import('./js/discord-rewards.js').then(m=>m.mountRewardDesk()),import('./js/archivist-wallet.js').then(m=>m.mountArchivistDesk()),import('./js/announcement-sync-desk.js').then(m=>m.mountAnnouncementDesk())]),
+        discordRewardsDesk:()=>Promise.all([import('./js/discord-rewards.js').then(m=>m.mountRewardDesk()),import('./js/archivist-wallet.js').then(m=>m.mountArchivistDesk())]),
         homepageStudio:()=>{homepageEditor ||= mountHomepageEditor(); return Promise.all([homepageEditor.load(),import('./js/monthly-book.js').then(m=>m.initMonthlyBookStudio()),import('./js/monthly-activity-themes.js').then(m=>m.mountMonthlyThemeStudio())]);}
       };
       if(loaders[id]) return safeLoad(loaders[id]);

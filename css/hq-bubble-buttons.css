@@ -1,0 +1,65 @@
+/* Activity Hub-inspired gloss, HQ content only. Global navigation stays untouched. */
+:root{
+  --hq-bubble-light:linear-gradient(180deg,#fff,#ffe5f3 49%,#ffc0e2 50%,#ffdcf0);
+  --hq-bubble-dark:linear-gradient(180deg,#ff6bba,#d3298c 49%,#a90061 50%,#e8389c);
+  --hq-bubble-ink:#76174c;
+  --hq-bubble-shadow:inset 0 1px 1px #ffffffa0,0 2px 5px #7f255366;
+}
+/* Main-content controls, not the sidebar, site header, editor toolbars or artwork previews. */
+:is(main,dialog) :is(button,input[type="submit"],input[type="button"],input[type="reset"],a.btn,a.button,a.gloss,a.team-button,a.challenge-studio-link,a.card-btn,.hq-actions a,.closet-actions a,[role="button"]):not(:where([hidden],nav *, .hq-sidebar *, .hq-nav *, .hq-workspace-nav *, .hq-workspace-context *, .topbar *, .ql-toolbar *, .ql-editor *, .tbb-post-rich *, .tbb-event-preview *)){
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  border:1px solid #eb98c7!important;
+  border-radius:999px!important;
+  background:var(--hq-bubble-light)!important;
+  color:var(--hq-bubble-ink)!important;
+  box-shadow:var(--hq-bubble-shadow)!important;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-weight:700;
+  line-height:1.22;
+  text-decoration:none!important;
+  text-shadow:none!important;
+  padding:9px 15px!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  white-space:normal;
+  max-width:100%;
+}
+/* Selected tabs stay dark; primary submit actions are visually distinct. */
+:is(main,dialog) :is(button,input[type="submit"],input[type="button"],input[type="reset"],a.btn,a.button,a.gloss,a.team-button,a.challenge-studio-link,a.card-btn,.hq-actions a,.closet-actions a,[role="button"]):is([aria-pressed="true"],[aria-selected="true"],[aria-current="page"],[aria-current="true"],[data-active="true"],.active,.selected,.is-active,.is-selected,.primary,.team-primary,[type="submit"],:active):not(:where([hidden],nav *, .hq-sidebar *, .hq-nav *, .hq-workspace-nav *, .hq-workspace-context *, .topbar *, .ql-toolbar *, .ql-editor *, .tbb-post-rich *, .tbb-event-preview *)){
+  background:var(--hq-bubble-dark)!important;
+  color:#fff!important;
+  border-color:#db4093!important;
+  text-shadow:0 1px 1px #720e44!important;
+}
+:is(main,dialog) :is(button,input[type="submit"],input[type="button"],input[type="reset"],a.btn,a.button,a.gloss,a.team-button,a.challenge-studio-link,a.card-btn,.hq-actions a,.closet-actions a,[role="button"]):not(:where([hidden],nav *, .hq-sidebar *, .hq-nav *, .hq-workspace-nav *, .hq-workspace-context *, .topbar *, .ql-toolbar *, .ql-editor *, .tbb-post-rich *, .tbb-event-preview *)):focus-visible{
+  outline:2px solid #ff83c4!important;
+  outline-offset:3px;
+}
+:is(main,dialog) :is(button,input[type="submit"],input[type="button"],input[type="reset"]):disabled:not(:where(nav *, .hq-sidebar *, .ql-toolbar *)){
+  opacity:.5;cursor:not-allowed;transform:none;
+}
+:is(main,dialog) input[type="file"]::file-selector-button{
+  border:1px solid #eb98c7;border-radius:999px;padding:7px 12px;
+  background:var(--hq-bubble-light);color:var(--hq-bubble-ink);font-weight:700;cursor:pointer;
+}
+/* Keep the three event actions compact on one line when space permits.
+   At narrow widths, wrap whole pills, never individual words. */
+#eventStudioList .hq-item-actions,#eventStudio .tbb-event-gallery .hq-item-actions{
+  display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center;justify-content:flex-start;
+}
+#eventStudioList .hq-item-actions button,#eventStudio .tbb-event-gallery .hq-item-actions button{
+  flex:0 0 auto!important;width:auto!important;min-width:max-content!important;max-width:100%;
+  white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;
+  padding:8px 10px!important;font-size:12px!important;line-height:1.2;margin:0!important;
+}
+/* Tabs and ordinary grouped actions wrap as complete pills, not broken words. */
+:is(main,dialog) :is(.hq-actions,.hq-item-actions,.tbb-post-tabs,.team-studio-tabs,.refine-tabs,.tbb-post-toolbar,.closet-actions,.closet-pager,.refine-pager){
+  flex-wrap:wrap;
+}
+@media(max-width:380px){
+  #eventStudioList .hq-item-actions button{padding:8px 9px!important;font-size:11.5px!important}
+}

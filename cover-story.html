@@ -434,7 +434,7 @@
 <link rel="stylesheet" href="css/storyline-page.css">
 <script src="js/social-bridge.js"></script>
 <link rel="stylesheet" href="css/tbb-role-badges.css">
-<link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script></head>
+<link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/reading-card.css"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script></head>
 
 <body data-social-feature="cover-story">
 <tbb-site-nav></tbb-site-nav>
@@ -620,6 +620,8 @@
 
   <script type="module">
 import {fetchRoleBadges,renderSocialRoles} from './js/tbb-role-badges.js';
+import {bindCommentCount,updateCommentCount,addReactionViewer,storyReactionGroups} from './js/social-engagement.js';
+import {renderReadingCard,readingEditText,readingEditedBody} from './js/reading-card.js';
 
     // Reuse the existing Phase 6 authentication and Supabase session.
     import { db, getAccess } from './js/auth.js';
@@ -1155,7 +1157,9 @@ function setPostType(type) {
         card.append(head);
 
         if (post.body) {
-          card.append(el('div', 'postbody', post.body));
+          const readingCard = renderReadingCard(post,db,user);
+          card.append(readingCard || el('div', 'postbody', post.body));
+          if(readingCard)card.querySelector('.posttype').textContent='✧ READING UPDATE';
         }
 
         if (post.post_type === 'poll') {
@@ -1194,6 +1198,7 @@ function setPostType(type) {
           }
         );
 
+        bindCommentCount(db,'tbb_post_comments',post.id,commentSection,commentButton);
         actions.append(commentButton);
 
         if (post.author_id === user.id) {
@@ -1203,12 +1208,12 @@ function setPostType(type) {
     button('✏️ Edit', 'btn ghost small', async () => {
       const updated = prompt(
         'Edit your Cover Story:',
-        post.body
+        readingEditText(post)
       );
 
       if (updated === null) return;
 
-      const body = updated.trim();
+      const body = readingEditedBody(post,updated.trim());
 
       if (!body || body.length > 5000) {
         return notice(
@@ -1519,6 +1524,7 @@ async function renderMedia(postId, container) {
         reactionButton.title = type;
         container.append(reactionButton);
       }
+      if(reactions.length) addReactionViewer(container,()=>storyReactionGroups(db,postId,REACTIONS),getProfiles);
     }
 
     // -------------------------------------------------
@@ -1530,9 +1536,9 @@ async function renderMedia(postId, container) {
         el('p', 'muted', 'Loading comments…')
       );
 
-      const { data, error } = await db
+      const { data, error, count } = await db
         .from('tbb_post_comments')
-        .select('id,author_id,parent_comment_id,body,created_at')
+        .select('id,author_id,parent_comment_id,body,created_at',{count:'exact'})
         .eq('post_id', postId)
         .eq('moderation_status', 'active')
         .order('created_at', { ascending: true })
@@ -1545,6 +1551,7 @@ async function renderMedia(postId, container) {
       container.replaceChildren();
 
       const comments = data || [];
+      updateCommentCount(container,count);
 
       const profiles = await getProfiles(
         comments.map(comment => comment.author_id)

@@ -1,0 +1,52 @@
+.tbb-post-rich{min-width:0;overflow-wrap:anywhere;line-height:1.65}
+.tbb-post-rich p{margin:.3em 0;white-space:pre-wrap}
+.tbb-post-rich h3,.tbb-post-rich h4,.tbb-post-rich h5{margin:1em 0 .25em;color:var(--accent,#f49ac2)}
+.tbb-post-rich ul,.tbb-post-rich ol{padding-inline-start:1.5em;margin:.35em 0}
+.tbb-post-rich blockquote{border-inline-start:3px solid #f49ac2;padding:.2em .8em;margin:.4em 0;background:#f49ac20d}
+.tbb-post-rich .tbb-post-gap{height:.55em}
+.tbb-post-rich a{color:#f49ac2;text-decoration:underline}
+.tbb-post-image,.tbb-post-rich img{display:block;max-width:100%;max-height:550px;object-fit:contain;border-radius:12px;margin:.8em auto}
+.tbb-post-compose{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+.tbb-post-compose>div{min-width:0}
+.tbb-post-toolbar,.tbb-post-tabs,.tbb-post-symbols{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tbb-post-toolbar button,.tbb-post-tabs button,.tbb-post-symbols button{width:auto!important;min-height:36px;padding:6px 10px!important;border-radius:9px;font-size:.85rem}
+.tbb-post-tabs button[aria-pressed=true]{background:#a73773;color:white;border-color:#f49ac2}
+.tbb-post-preview{width:100%;box-sizing:border-box;padding:16px;border:1px solid #784968;border-radius:14px;background:linear-gradient(140deg,#311e34,#201526);color:#fff1f8;min-height:170px}
+.tbb-post-preview h3{margin:0 0 8px;color:#ffcee7}
+.tbb-post-preview.tbb-post-mobile{max-width:360px;margin:0 auto}
+.tbb-post-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.tbb-post-preview-bar button{width:auto!important}
+.tbb-post-list-card{margin-bottom:10px}
+.tbb-post-list-card h3{color:#f49ac2;margin-top:0}
+.tbb-post-excerpt{white-space:pre-wrap;overflow-wrap:anywhere}
+#postEmojiPanel{border:1px solid #784968;border-radius:12px;padding:10px;margin:8px 0}
+#postEmojiPanel[hidden],#postScheduleFields[hidden],#postScheduleFold[hidden]{display:none!important}
+#postEmojiPicker emoji-picker{width:100%;max-width:420px;--background:#25192b;--border-color:#784968;--input-border-color:#784968;--input-font-color:#fff1f8;--button-hover-background:#633455}
+@media(max-width:850px){.tbb-post-compose{grid-template-columns:1fr}}
+
+.tbb-post-editorial-layout{display:grid;grid-template-columns:minmax(210px,.36fr) minmax(0,1fr);gap:20px;align-items:start}
+.tbb-post-library,.tbb-post-editorial-main{min-width:0}
+.tbb-post-library #postAnnouncementList{max-height:70vh;overflow:auto}
+.tbb-post-editorial-main .tbb-post-compose{grid-template-columns:1fr}
+.tbb-post-visual-shell{border:1px solid #805275;border-radius:14px;background:#170d1a;overflow:hidden;margin:10px 0}
+#postVisualToolbar{background:#f7c4e2;border:0;padding:10px 7px;color:#48203f}
+#postVisualToolbar .ql-stroke{stroke:#48203f}#postVisualToolbar .ql-fill{fill:#48203f}
+#postVisualToolbar .ql-picker{color:#48203f}#postVisualToolbar .ql-picker-options{background:#fff1f9}
+#postVisualToolbar button{width:28px!important;padding:3px 5px!important;border:0;background:transparent;min-height:24px!important}
+#postVisualEditor{border:0;color:#fff5fc}
+#postVisualEditor .ql-editor{min-height:340px;padding:20px;line-height:1.65}
+#postVisualEditor .ql-editor.ql-blank::before{color:#c9afc7}
+#postVisualShell[hidden],#postMarkdownToolbar[hidden],#postAnnouncementBody[hidden]{display:none!important}
+.tbb-post-rich .ql-font-serif{font-family:Georgia,serif}.tbb-post-rich .ql-font-monospace{font-family:monospace}
+.tbb-post-rich .ql-size-small{font-size:.75em}.tbb-post-rich .ql-size-large{font-size:1.5em}.tbb-post-rich .ql-size-huge{font-size:2.1em}
+.tbb-post-rich .ql-align-center{text-align:center}.tbb-post-rich .ql-align-right{text-align:right}.tbb-post-rich .ql-align-justify{text-align:justify}
+.tbb-post-rich .ql-indent-1{margin-inline-start:1.5em}
+.tbb-post-rich .ql-indent-2{margin-inline-start:3.0em}
+.tbb-post-rich .ql-indent-3{margin-inline-start:4.5em}
+.tbb-post-rich .ql-indent-4{margin-inline-start:6.0em}
+.tbb-post-rich .ql-indent-5{margin-inline-start:7.5em}
+.tbb-post-rich .ql-indent-6{margin-inline-start:9.0em}
+.tbb-post-rich .ql-indent-7{margin-inline-start:10.5em}
+.tbb-post-rich .ql-indent-8{margin-inline-start:12.0em}
+
+@media(max-width:850px){.tbb-post-editorial-layout{grid-template-columns:1fr}.tbb-post-library #postAnnouncementList{max-height:45vh}}

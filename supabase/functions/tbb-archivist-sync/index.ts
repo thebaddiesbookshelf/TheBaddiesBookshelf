@@ -29,6 +29,18 @@ Deno.serve(async req=>{
     raw+=decoder.decode();
     let body;try{body=JSON.parse(raw)}catch{return respond({error:'Invalid JSON'},400)}
     if(!body||typeof body!=='object'||Array.isArray(body)) return respond({error:'Invalid snapshot'},400);
+    if(body.operation==='heartbeat'){
+      const {guild_id,mode,state,delivered,unlinked,unchanged,failed}=body;
+      if(guild_id!=='1353176666171641917'||!['pilot','live'].includes(mode)||!['ok','degraded'].includes(state)
+        ||![delivered,unlinked,unchanged,failed].every(v=>Number.isInteger(v)&&v>=0&&v<=1000000))
+        return respond({error:'Invalid heartbeat'},400);
+      const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
+      const {data,error}=await client.rpc('tbb_bot_record_heartbeat',{
+        p_bot:'archivist',p_mode:mode,p_state:state,p_delivered:delivered,p_unlinked:unlinked,p_unchanged:unchanged,p_failed:failed
+      });
+      if(error)return respond({error:'Heartbeat could not be stored'},500);
+      return respond({status:data});
+    }
     const {guild_id,discord_id,badges,source_updated_at}=body;
     if(guild_id!=='1353176666171641917'||typeof discord_id!=='string'||!/^\d{17,20}$/.test(discord_id)
       || !Array.isArray(badges)||badges.length>500

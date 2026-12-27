@@ -534,6 +534,7 @@
     <script type="module">
         import { db } from './js/auth.js';
 import {fetchRoleBadges,renderSocialRoles} from './js/tbb-role-badges.js';
+import {bindCommentCount,updateCommentCount,addReactionViewer,commonsReactionGroups} from './js/social-engagement.js';
         const $ = id => document.getElementById(id);
         const ROOM = {
             baddie_central: { name: '💖 Baddie Central™', subtitle: 'The main lounge for verified adult Baddies.' },
@@ -634,6 +635,7 @@ import {fetchRoleBadges,renderSocialRoles} from './js/tbb-role-badges.js';
                 const b = button('', 'reaction' + (mine ? ' mine' : ''), () => react(targetType, targetId, emojiId, mine, list));
                 b.append(emojiImg(em), el('span', '', String(list.length))); b.title = em.name + (mine ? ' (remove reaction)' : ' (react)'); container.append(b);
             }
+            if(reactions.length) addReactionViewer(container,()=>commonsReactionGroups(db,targetType,targetId,emojis,emojiImg),getProfiles);
             const picker = el('div', 'emoji-picker'); picker.hidden = true;
             const add = button('♡ React', 'btn ghost small', () => { picker.hidden = !picker.hidden });
             container.append(add);
@@ -675,6 +677,7 @@ import {fetchRoleBadges,renderSocialRoles} from './js/tbb-role-badges.js';
                 });
                 card.append(open, section);
                 section.hidden = !openConversations.has(p.id);
+                bindCommentCount(db,'tbb_commons_comments',p.id,section,open);
                 feed.append(card);
                 if (!section.hidden) await loadComments(p.id, section);
             }
@@ -686,11 +689,12 @@ import {fetchRoleBadges,renderSocialRoles} from './js/tbb-role-badges.js';
             const cursor = wasFocused ? oldInput.selectionStart : null;
             section.hidden = false;
             if (section.dataset.loaded !== 'true') section.replaceChildren(el('div', 'muted', 'Loading comments…'));
-            const { data, error } = await db.from('tbb_commons_comments').select('id,author_id,body,created_at').eq('post_id', postId).eq('is_deleted', false).order('created_at', { ascending: true }).limit(100);
+            const { data, error, count } = await db.from('tbb_commons_comments').select('id,author_id,body,created_at',{count:'exact'}).eq('post_id', postId).eq('is_deleted', false).order('created_at', { ascending: true }).limit(100);
             if (error) { section.replaceChildren(); return err(error) }
             if (!section.isConnected || section.dataset.postId !== postId) return;
             section.replaceChildren(); section.dataset.loaded = 'true';
             const comments = data || [];
+            updateCommentCount(section,count);
             section.dataset.commentSignature = JSON.stringify(comments.map(c => [c.id, c.body, c.created_at]));
             const [profiles, reactions] = await Promise.all([getProfiles(comments.map(c => c.author_id)), getReactions(comments.map(c => c.id), 'comment')]);
             if (!comments.length) section.append(el('p', 'muted', 'No comments yet. Start the conversation!'));

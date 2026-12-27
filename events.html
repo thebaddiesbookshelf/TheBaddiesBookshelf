@@ -26,7 +26,7 @@
   />
 <link rel="stylesheet" href="css/site-navigation.css">
 <script type="module" src="js/site-navigation.js"></script>
-<link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script></head>
+<link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script><link rel="stylesheet" href="css/event-studio.css"><link rel="stylesheet" href="css/events-grid-and-tags.css"></head>
 
 <body>
 <tbb-site-nav></tbb-site-nav>
@@ -190,7 +190,7 @@
             getting into next.
         </p>
 
-        <div class="featured-events-grid">
+        <div class="featured-events-grid" id="tbbUpcomingCards">
 
             <!-- Main Featured Event -->
             <article class="event-card event-card-featured">
@@ -422,7 +422,7 @@
          MONTHLY EVENT SPOTLIGHT
     ======================================================= -->
 
-    <section class="event-spotlight-section">
+    <section class="event-spotlight-section" id="tbbEventSpotlight">
 
         <div class="event-spotlight">
 
@@ -595,7 +595,7 @@
             made TBB memories.
         </p>
 
-        <div class="highlights-grid">
+        <div class="highlights-grid" id="tbbPastCards">
 
             <article class="highlight-card">
 
@@ -959,5 +959,5 @@
 
     <script src="scripts.js"></script>
     <script src="js/back-to-top.js" defer></script>
-</body>
+<script type="module" src="js/event-cards.js"></script></body>
 </html>
