@@ -26,7 +26,9 @@
   />
 <link rel="stylesheet" href="css/site-navigation.css">
 <script type="module" src="js/site-navigation.js"></script>
-<link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script><link rel="stylesheet" href="css/event-studio.css"><link rel="stylesheet" href="css/events-grid-and-tags.css"></head>
+<link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script><link rel="stylesheet" href="css/event-studio.css"><link rel="stylesheet" href="css/events-grid-and-tags.css"><link rel="stylesheet" href="css/home-2027-refresh.css">
+<link rel="stylesheet" href="css/monthly-activity-themes.css">
+</head>
 
 <body>
 <tbb-site-nav></tbb-site-nav>
@@ -422,51 +424,44 @@
          MONTHLY EVENT SPOTLIGHT
     ======================================================= -->
 
-    <section class="event-spotlight-section" id="tbbEventSpotlight">
+    <section class="content-section monthly-theme-section" id="monthlyEventTheme">
 
-        <div class="event-spotlight">
+            <div class="monthly-theme-card january-storybook">
 
-            <div class="spotlight-decoration spotlight-left" aria-hidden="true">
-                <i class="fa-solid fa-ghost"></i>
-                <i class="fa-solid fa-skull"></i>
+                <div class="monthly-theme-decoration theme-decoration-left" aria-hidden="true">
+                    <i class="fa-solid fa-crown"></i>
+                    <i class="fa-solid fa-book-open"></i>
+                    <i class="fa-solid fa-feather-pointed"></i>
+                </div>
+
+                <div class="monthly-theme-content">
+
+                    <span class="theme-month">January 2027</span>
+
+                    <span class="theme-label">Current Monthly Theme</span>
+
+                    <h2>Once Upon a New Year</h2>
+
+                    <p>
+                        A fairytale beginning to a brand new year! Inspired by enchanted kingdoms, timeless storybooks and royal elegance, January embraces the magic of fresh starts, personal growth and writing our own stories!
+                    </p>
+
+                    <a href="activity-hub.html?tab=monthly" class="btn btn-primary">
+                        Explore this Month
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div class="monthly-theme-decoration theme-decoration-right" aria-hidden="true">
+                    <i class="fa-solid fa-scroll"></i>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
             </div>
 
-            <div class="spotlight-content">
-
-                <span class="spotlight-month">
-                    October
-                </span>
-
-                <span class="spotlight-label">
-                    Monthly Event Theme
-                </span>
-
-                <h2>Haunted Hollow</h2>
-
-                <p>
-                    The path into Haunted Hollow is officially open!
-                    Spend October wandering through eerie reads,
-                    strange happenings, spooky challenges, and a few
-                    things that might be better left undiscovered.
-                    Keep your lantern close, baddie — you never know
-                    what’s waiting around the next corner!
-                </p>
-
-                <a href="#" class="btn btn-primary">
-                    Enter the Hollow
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
-
-            </div>
-
-            <div class="spotlight-decoration spotlight-right" aria-hidden="true">
-                <i class="fa-solid fa-crow"></i>
-                <i class="fa-solid fa-moon"></i>
-            </div>
-
-        </div>
-
-    </section>
+        </section>
 
 
     <!-- ======================================================
@@ -959,5 +954,6 @@
 
     <script src="scripts.js"></script>
     <script src="js/back-to-top.js" defer></script>
+<script type="module" src="js/homepage-content.js"></script>
 <script type="module" src="js/event-cards.js"></script></body>
 </html>

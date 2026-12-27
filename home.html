@@ -63,7 +63,8 @@
 <link rel="stylesheet" href="css/site-navigation.css">
 <script type="module" src="js/site-navigation.js"></script>
 <link rel="stylesheet" href="css/monthly-book.css">
-<link rel="stylesheet" href="css/home-2027-refresh.css"><link rel="stylesheet" href="css/monthly-activity-themes.css"><link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script><link rel="stylesheet" href="css/event-studio.css"></head>
+<link rel="stylesheet" href="css/home-2027-refresh.css"><link rel="stylesheet" href="css/monthly-activity-themes.css"><link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script><link rel="stylesheet" href="css/event-studio.css"><link rel="stylesheet" href="css/home-shelf-studio.css?v=20261227">
+</head>
 
 <body>
 <tbb-site-nav></tbb-site-nav>
@@ -346,15 +347,296 @@
         </section>
 
         <!-- ======================================================
-             WHATS ON OUR SHELVES
+             MONTHLY FEATURES AND COMMUNITY
         ======================================================= -->
+
+        <section class="content-section monthly-theme-section">
+
+            <div class="monthly-theme-card january-storybook">
+
+                <div class="monthly-theme-decoration theme-decoration-left" aria-hidden="true">
+                    <i class="fa-solid fa-crown"></i>
+                    <i class="fa-solid fa-book-open"></i>
+                    <i class="fa-solid fa-feather-pointed"></i>
+                </div>
+
+                <div class="monthly-theme-content">
+
+                    <span class="theme-month">January 2027</span>
+
+                    <span class="theme-label">Current Monthly Theme</span>
+
+                    <h2>Once Upon a New Year</h2>
+
+                    <p>
+                        A fairytale beginning to a brand new year! Inspired by enchanted kingdoms, timeless storybooks and royal elegance, January embraces the magic of fresh starts, personal growth and writing our own stories!
+                    </p>
+
+                    <a href="activity-hub.html?tab=monthly" class="btn btn-primary">
+                        Explore this Month
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div class="monthly-theme-decoration theme-decoration-right" aria-hidden="true">
+                    <i class="fa-solid fa-scroll"></i>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+            </div>
+
+        </section>
 
         <section id="tbbMonthlyBook" class="tbb-bom-section" aria-labelledby="tbbBomTitle" hidden>
     <div class="tbb-bom-heading"><h2 id="tbbBomTitle">TBB Book of the Month™</h2></div>
     <div id="tbbBomContent"></div>
 </section>
 
-<section class="content-section currently-reading-section">
+        <section class="content-section events-preview-section">
+
+            <div class="section-heading">
+                <span class="heading-decoration">✧</span>
+                <h2>Upcoming &amp; Featured Events</h2>
+                <span class="heading-decoration">♡</span>
+            </div>
+
+            <div class="events-grid" id="tbbHomeEventCards">
+
+                <!-- Social Event -->
+                <article class="event-preview-card event-image-card">
+
+                    <div class="event-icon">
+                        <i class="fa-solid fa-ghost"></i>
+                    </div>
+
+                    <div class="event-card-content">
+                        <span class="event-type">Social Event</span>
+
+                        <h3>Ghost Hunters</h3>
+
+                        <p class="event-date">
+                            October 2nd – October 4th
+                        </p>
+
+                        <p>
+                            Form your crew, follow the clues, and
+                            work together to solve a series of haunting
+                            mysteries.
+                        </p>
+
+                        <a href="events.html" class="card-btn">
+                            Join the Hunt
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- Movie Night -->
+                <article class="event-preview-card icon-event-card">
+
+                    <div class="event-icon">
+                        <i class="fa-solid fa-clapperboard"></i>
+                    </div>
+
+                    <div class="event-card-content">
+                        <span class="event-type">Movie Night</span>
+
+                        <h3>Spooky Drive-In</h3>
+
+                        <p class="event-date">
+                            October 17th
+                        </p>
+
+                        <p>
+                            Grab your snacks and settle in
+                            for a spooky movie night with the
+                            baddies.
+                        </p>
+
+                        <a href="readingchallenges.html" class="card-btn">
+                            Save Your Seat
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- Productivity Event -->
+                <article class="event-preview-card icon-event-card">
+
+                    <div class="event-icon">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </div>
+
+                    <div class="event-card-content">
+                        <span class="event-type">Productivity Event</span>
+
+                        <h3>Get It Done</h3>
+
+                        <p class="event-date">October 20th</p>
+
+                        <p>
+                            Bring your goals, unfinished tasks,
+                            or current read and spend some
+                            focused time getting things done together.
+                        </p>
+
+                        <a href="events.html" class="card-btn">
+                            Get it Done
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- Featured Readathon -->
+                <article class="event-preview-card icon-event-card">
+
+                    <div class="event-icon broken-heart-icon">
+                        <i class="fa-solid fa-heart-circle-bolt"></i>
+                    </div>
+
+                    <div class="event-card-content">
+                        <span class="event-type">Featured Readathon</span>
+
+                        <h3>The Neighborhood Crawl</h3>
+
+                        <p class="event-date">October 24th - October 31st</p>
+
+                        <p>
+                            Grab your TBR and make your way through
+                            the neighborhood for a week of reading,
+                            challenges, and spooky surprises.
+                        </p>
+
+                        <a href="joinus.html" class="card-btn">
+                            Enter the Neighborhood
+                        </a>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="section-cta">
+                <a href="events.html" class="btn btn-outline">
+                    View All Events
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </section>
+
+        <section class="content-section challenge-shelf-section">
+
+            <div class="split-section">
+
+                <!-- Challenges -->
+                <div class="split-panel challenge-panel">
+
+                    <div class="panel-heading">
+                        <h2>Reading Challenges</h2>
+                        <span>✧</span>
+                    </div>
+
+                    <div class="challenge-grid annual-2027-grid">
+                        <a href="annual-tracker.html?track=recs" class="challenge-badge">
+                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-user-group"></i></div>
+                            <span>12 Recs From 12 Friends</span>
+                        </a>
+                        <a href="activity-hub.html?tab=annual" class="challenge-badge">
+                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-arrow-down-a-z"></i></div>
+                            <span>The A–Z Challenge</span>
+                        </a>
+                        <a href="annual-tracker.html?track=tropes" class="challenge-badge">
+                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-heart"></i></div>
+                            <span>Trope Trials</span>
+                        </a>
+                        <a href="annual-tracker.html?track=rainbow" class="challenge-badge">
+                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-rainbow"></i></div>
+                            <span>Read the Rainbow</span>
+                        </a>
+                        <a href="annual-tracker.html?track=borders" class="challenge-badge">
+                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-globe"></i></div>
+                            <span>Between Borders</span>
+                        </a>
+                        <a href="annual-tracker.html?track=27-prompts" class="challenge-badge">
+                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
+                            <span>27 in ’27</span>
+                        </a>
+                        <a href="annual-tracker.html?track=zodiac" class="challenge-badge">
+                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-moon"></i></div>
+                            <span>The Bookish Zodiac</span>
+                        </a>
+                        <a href="annual-tracker.html?track=owned" class="challenge-badge">
+                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></div>
+                            <span>Read What You Own</span>
+                        </a>
+                        <a href="annual-tracker.html?track=bucket" class="challenge-badge">
+                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-list-check"></i></div>
+                            <span>Bookish Bucket List</span>
+                        </a>
+                    </div>
+
+                    <a href="activity-hub.html" class="card-btn panel-btn">
+                        View All Challenges
+                    </a>
+
+                </div>
+
+                <!-- Shelf Goals -->
+                <div class="split-panel shelf-panel">
+
+                    <div class="panel-heading">
+                        <h2>Shelf Goals</h2>
+                        <span>✧</span>
+                    </div>
+
+                    <div class="book-shelf">
+
+                        <a href="library.html" class="shelf-book">
+                            <img
+                                src="assets/bookcovers/powerless.jpg"
+                                alt="Powerless by Lauren Roberts"
+                            >
+                        </a>
+
+                        <a href="library.html" class="shelf-book">
+                            <img
+                                src="assets/bookcovers/insatiable.jpg"
+                                alt="Insatiable by Leigh Rivers"
+                            >
+                        </a>
+
+                        <a href="library.html" class="shelf-book">
+                            <img
+                                src="assets/bookcovers/loveredesigned.jpg"
+                                alt="Love Redesigned by Lauren Asher"
+                            >
+                        </a>
+
+                        <a href="library.html" class="shelf-book">
+                            <img
+                                src="assets/bookcovers/throneofglass.jpg"
+                                alt="Throne of Glass"
+                            >
+                        </a>
+
+                        <span class="shelf-line" aria-hidden="true"></span>
+
+                    </div>
+
+                    <a href="library.html" class="card-btn panel-btn">
+                        Browse All Books
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="content-section currently-reading-section">
 
             <div class="section-heading">
                 <span class="heading-decoration">✦</span>
@@ -372,7 +654,7 @@
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
 
-                <div class="reading-grid">
+                <div class="reading-grid" id="homeShelfCards">
 
                     <!-- Baddie Book Chain Read -->
                     <article class="book-feature-card">
@@ -514,12 +796,6 @@
 
         </section>
 
-        <!-- ======================================================
-             UPCOMING EVENTS
-        ======================================================= -->
-
-
-        <!-- TBB 2.0 — Phase 7D navigation integration -->
         <section class="tbb-hub-section" id="tbb-2-hub" aria-labelledby="tbb-hub-title">
             <div class="tbb-hub-inner">
                 <div class="tbb-hub-heading">
@@ -550,143 +826,6 @@
                 <p class="tbb-hub-footnote">Already a member? Sign in to access member-only spaces. Editorial and moderation tools remain staff-restricted.</p>
             </div>
         </section>
-
-        <section class="content-section events-preview-section">
-
-            <div class="section-heading">
-                <span class="heading-decoration">✧</span>
-                <h2>Upcoming &amp; Featured Events</h2>
-                <span class="heading-decoration">♡</span>
-            </div>
-
-            <div class="events-grid" id="tbbHomeEventCards">
-
-                <!-- Social Event -->
-                <article class="event-preview-card event-image-card">
-
-                    <div class="event-icon">
-                        <i class="fa-solid fa-ghost"></i>
-                    </div>
-
-                    <div class="event-card-content">
-                        <span class="event-type">Social Event</span>
-
-                        <h3>Ghost Hunters</h3>
-
-                        <p class="event-date">
-                            October 2nd – October 4th
-                        </p>
-
-                        <p>
-                            Form your crew, follow the clues, and
-                            work together to solve a series of haunting
-                            mysteries.
-                        </p>
-
-                        <a href="events.html" class="card-btn">
-                            Join the Hunt
-                        </a>
-                    </div>
-
-                </article>
-
-                <!-- Movie Night -->
-                <article class="event-preview-card icon-event-card">
-
-                    <div class="event-icon">
-                        <i class="fa-solid fa-clapperboard"></i>
-                    </div>
-
-                    <div class="event-card-content">
-                        <span class="event-type">Movie Night</span>
-
-                        <h3>Spooky Drive-In</h3>
-
-                        <p class="event-date">
-                            October 17th
-                        </p>
-
-                        <p>
-                            Grab your snacks and settle in
-                            for a spooky movie night with the
-                            baddies.
-                        </p>
-
-                        <a href="readingchallenges.html" class="card-btn">
-                            Save Your Seat
-                        </a>
-                    </div>
-
-                </article>
-
-                <!-- Productivity Event -->
-                <article class="event-preview-card icon-event-card">
-
-                    <div class="event-icon">
-                        <i class="fa-solid fa-stopwatch"></i>
-                    </div>
-
-                    <div class="event-card-content">
-                        <span class="event-type">Productivity Event</span>
-
-                        <h3>Get It Done</h3>
-
-                        <p class="event-date">October 20th</p>
-
-                        <p>
-                            Bring your goals, unfinished tasks,
-                            or current read and spend some
-                            focused time getting things done together.
-                        </p>
-
-                        <a href="events.html" class="card-btn">
-                            Get it Done
-                        </a>
-                    </div>
-
-                </article>
-
-                <!-- Featured Readathon -->
-                <article class="event-preview-card icon-event-card">
-
-                    <div class="event-icon broken-heart-icon">
-                        <i class="fa-solid fa-heart-circle-bolt"></i>
-                    </div>
-
-                    <div class="event-card-content">
-                        <span class="event-type">Featured Readathon</span>
-
-                        <h3>The Neighborhood Crawl</h3>
-
-                        <p class="event-date">October 24th - October 31st</p>
-
-                        <p>
-                            Grab your TBR and make your way through
-                            the neighborhood for a week of reading,
-                            challenges, and spooky surprises.
-                        </p>
-
-                        <a href="joinus.html" class="card-btn">
-                            Enter the Neighborhood
-                        </a>
-                    </div>
-
-                </article>
-
-            </div>
-
-            <div class="section-cta">
-                <a href="events.html" class="btn btn-outline">
-                    View All Events
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-
-        </section>
-
-        <!-- ======================================================
-             WHY READERS LOVE TBB
-        ======================================================= -->
 
         <section class="content-section benefits-section">
 
@@ -767,10 +906,6 @@
 
         </section>
 
-        <!-- ======================================================
-             READING VIBES
-        ======================================================= -->
-
         <section class="content-section reading-vibes-section">
 
             <div class="section-heading">
@@ -848,166 +983,6 @@
             </div>
 
         </section>
-
-        <!-- ======================================================
-             MONTHLY THEME
-        ======================================================= -->
-
-        <section class="content-section monthly-theme-section">
-
-            <div class="monthly-theme-card january-storybook">
-
-                <div class="monthly-theme-decoration theme-decoration-left" aria-hidden="true">
-                    <i class="fa-solid fa-crown"></i>
-                    <i class="fa-solid fa-book-open"></i>
-                    <i class="fa-solid fa-feather-pointed"></i>
-                </div>
-
-                <div class="monthly-theme-content">
-
-                    <span class="theme-month">January 2027</span>
-
-                    <span class="theme-label">Current Monthly Theme</span>
-
-                    <h2>Once Upon a New Year</h2>
-
-                    <p>
-                        A fairytale beginning to a brand new year! Inspired by enchanted kingdoms, timeless storybooks and royal elegance, January embraces the magic of fresh starts, personal growth and writing our own stories!
-                    </p>
-
-                    <a href="activity-hub.html?tab=monthly" class="btn btn-primary">
-                        Explore this Month
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-
-                </div>
-
-                <div class="monthly-theme-decoration theme-decoration-right" aria-hidden="true">
-                    <i class="fa-solid fa-scroll"></i>
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    <i class="fa-solid fa-star"></i>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ======================================================
-             CHALLENGES + SHELF GOALS
-        ======================================================= -->
-
-        <section class="content-section challenge-shelf-section">
-
-            <div class="split-section">
-
-                <!-- Challenges -->
-                <div class="split-panel challenge-panel">
-
-                    <div class="panel-heading">
-                        <h2>Reading Challenges</h2>
-                        <span>✧</span>
-                    </div>
-
-                    <div class="challenge-grid annual-2027-grid">
-                        <a href="annual-tracker.html?track=recs" class="challenge-badge">
-                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-user-group"></i></div>
-                            <span>12 Recs From 12 Friends</span>
-                        </a>
-                        <a href="activity-hub.html?tab=annual" class="challenge-badge">
-                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-arrow-down-a-z"></i></div>
-                            <span>The A–Z Challenge</span>
-                        </a>
-                        <a href="annual-tracker.html?track=tropes" class="challenge-badge">
-                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-heart"></i></div>
-                            <span>Trope Trials</span>
-                        </a>
-                        <a href="annual-tracker.html?track=rainbow" class="challenge-badge">
-                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-rainbow"></i></div>
-                            <span>Read the Rainbow</span>
-                        </a>
-                        <a href="annual-tracker.html?track=borders" class="challenge-badge">
-                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-globe"></i></div>
-                            <span>Between Borders</span>
-                        </a>
-                        <a href="annual-tracker.html?track=27-prompts" class="challenge-badge">
-                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
-                            <span>27 in ’27</span>
-                        </a>
-                        <a href="annual-tracker.html?track=zodiac" class="challenge-badge">
-                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-moon"></i></div>
-                            <span>The Bookish Zodiac</span>
-                        </a>
-                        <a href="annual-tracker.html?track=owned" class="challenge-badge">
-                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></div>
-                            <span>Read What You Own</span>
-                        </a>
-                        <a href="annual-tracker.html?track=bucket" class="challenge-badge">
-                            <div class="challenge-icon" aria-hidden="true"><i class="fa-solid fa-list-check"></i></div>
-                            <span>Bookish Bucket List</span>
-                        </a>
-                    </div>
-
-                    <a href="activity-hub.html" class="card-btn panel-btn">
-                        View All Challenges
-                    </a>
-
-                </div>
-
-                <!-- Shelf Goals -->
-                <div class="split-panel shelf-panel">
-
-                    <div class="panel-heading">
-                        <h2>Shelf Goals</h2>
-                        <span>✧</span>
-                    </div>
-
-                    <div class="book-shelf">
-
-                        <a href="library.html" class="shelf-book">
-                            <img
-                                src="assets/bookcovers/powerless.jpg"
-                                alt="Powerless by Lauren Roberts"
-                            >
-                        </a>
-
-                        <a href="library.html" class="shelf-book">
-                            <img
-                                src="assets/bookcovers/insatiable.jpg"
-                                alt="Insatiable by Leigh Rivers"
-                            >
-                        </a>
-
-                        <a href="library.html" class="shelf-book">
-                            <img
-                                src="assets/bookcovers/loveredesigned.jpg"
-                                alt="Love Redesigned by Lauren Asher"
-                            >
-                        </a>
-
-                        <a href="library.html" class="shelf-book">
-                            <img
-                                src="assets/bookcovers/throneofglass.jpg"
-                                alt="Throne of Glass"
-                            >
-                        </a>
-
-                        <span class="shelf-line" aria-hidden="true"></span>
-
-                    </div>
-
-                    <a href="library.html" class="card-btn panel-btn">
-                        Browse All Books
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ======================================================
-             COMMUNITY GALLERY
-        ======================================================= -->
 
         <section class="content-section gallery-section">
 
@@ -1427,5 +1402,6 @@
 
 <script type="module" src="js/homepage-content.js"></script>
 <script type="module" src="js/monthly-book.js"></script>
+<script type="module" src="js/home-shelf-studio.js?v=20261227"></script>
 <script type="module" src="js/event-cards.js"></script></body>
 </html>

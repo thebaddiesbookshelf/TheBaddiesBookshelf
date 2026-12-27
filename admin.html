@@ -663,7 +663,8 @@ function hqLabelRole(value) {
 </style>
 <link rel="stylesheet" href="css/team-studio.css">
 <link rel="stylesheet" href="css/monthly-book.css">
-<link rel="stylesheet" href="css/monthly-activity-themes.css"><link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><link rel="stylesheet" href="css/baddie-post-studio.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css"><link rel="stylesheet" href="css/event-studio.css"><link rel="stylesheet" href="css/hq-bubble-buttons.css"><link rel="stylesheet" href="css/baddie-post-editorial-layout.css"><link rel="stylesheet" href="css/events-grid-and-tags.css"></head>
+<link rel="stylesheet" href="css/monthly-activity-themes.css"><link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><link rel="stylesheet" href="css/baddie-post-studio.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css"><link rel="stylesheet" href="css/event-studio.css"><link rel="stylesheet" href="css/hq-bubble-buttons.css"><link rel="stylesheet" href="css/baddie-post-editorial-layout.css"><link rel="stylesheet" href="css/events-grid-and-tags.css"><link rel="stylesheet" href="css/home-shelf-studio.css?v=20261227">
+</head>
 
 <body data-tbb-workspace="admin">
 <tbb-site-nav></tbb-site-nav>
@@ -1057,8 +1058,8 @@ function hqLabelRole(value) {
       <p id="importMessage" role="status"></p>
     </section>
     <section class="admin-card" id="eventStudio">
-      <h2>✦ Event Studio™</h2><p>Manage event cards on Events and Home without editing site code.</p>
-      <div class="hq-toolbar"><label>Show<select id="eventStudioFilter"><option value="all">All cards</option><option value="upcoming">Upcoming</option><option value="past">Past highlights</option><option value="spotlight">Monthly spotlight</option><option value="draft">Drafts</option></select></label><button type="button" id="eventStudioRefresh">Refresh</button><button type="button" id="eventStudioRestore">Restore missing October cards</button></div>
+      <h2>✦ Event Studio™</h2><p>Manage upcoming and past event cards on Events and Home. The shared monthly theme now follows Homepage Studio; legacy spotlight records are retained but no longer displayed.</p>
+      <div class="hq-toolbar"><label>Show<select id="eventStudioFilter"><option value="all">All cards</option><option value="upcoming">Upcoming</option><option value="past">Past highlights</option><option value="spotlight">Legacy spotlight (not displayed)</option><option value="draft">Drafts</option></select></label><button type="button" id="eventStudioRefresh">Refresh</button><button type="button" id="eventStudioRestore">Restore missing October cards</button></div>
       <div id="eventStudioList" class="tbb-event-gallery" aria-live="polite"></div>
       <div class="hq-actions"><button type="button" id="eventStudioNew">+ New event card</button></div>
       <h3 id="eventStudioCurrent">New event</h3>
@@ -1069,7 +1070,7 @@ function hqLabelRole(value) {
         <label>Dates / month<input name="date_label" required maxlength="100" placeholder="January 1–7, 2027"></label>
         <label>Description<textarea name="description" rows="5" required maxlength="3000"></textarea></label>
         <label>Tags (comma-separated)<input name="tags" maxlength="400"></label>
-        <label>Event placement<select name="placement"><option value="upcoming">Upcoming &amp; Featured Events</option><option value="past">Past Highlights</option><option value="spotlight">Monthly Spotlight</option></select></label>
+        <label>Event placement<select name="placement"><option value="upcoming">Upcoming &amp; Featured Events</option><option value="past">Past Highlights</option><option value="spotlight">Legacy spotlight (not displayed)</option></select></label>
         <label>Event image link or existing asset path<input name="image_url" maxlength="2048" placeholder="https://… or assets/images/…"></label>
         <label>Or upload artwork (up to 10 MB)<input name="artwork" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
         <button type="button" id="eventStudioRemoveImage">Remove artwork</button>
@@ -1624,6 +1625,13 @@ function hqLabelRole(value) {
         <div class="hq-actions"><button id="saveHomepageContent" type="submit" disabled>Save homepage changes</button><button id="refreshHomepageContent" type="button">Reload saved content</button></div>
         <p id="homepageContentStatus" class="hq-small" role="status"></p>
       </form>
+<details class="monthly-theme-studio" id="homeShelfStudio" open>
+  <summary>What's on Our Shelves? Studio</summary>
+  <p>Replace the four homepage shelf cards. Keep the same layout or hide individual cards.</p>
+  <button type="button" id="homeShelfStudioReload">Reload saved cards</button>
+  <p id="homeShelfStudioStatus" class="hq-small" role="status"></p>
+  <div id="homeShelfStudioCards"></div>
+</details>
 <details class="monthly-theme-studio" id="monthlyThemeStudio" open>
   <summary>Monthly Activity Theme Studio™</summary>
   <p>Plan themes in advance. Published themes become visible at midnight Central time on the first day of their month. Drafts stay private.</p>
@@ -3611,7 +3619,7 @@ async function hqLoadEmojis() {
         emojiVault:()=>hqLoadEmojis(),
         teamStudio:()=>import('./js/team-studio.js?v=20261226a').then(m=>m.initTeamStudio()),
         discordRewardsDesk:()=>Promise.all([import('./js/discord-rewards.js').then(m=>m.mountRewardDesk()),import('./js/archivist-wallet.js').then(m=>m.mountArchivistDesk())]),
-        homepageStudio:()=>{homepageEditor ||= mountHomepageEditor(); return Promise.all([homepageEditor.load(),import('./js/monthly-book.js').then(m=>m.initMonthlyBookStudio()),import('./js/monthly-activity-themes.js').then(m=>m.mountMonthlyThemeStudio())]);}
+        homepageStudio:()=>{homepageEditor ||= mountHomepageEditor(); return Promise.all([homepageEditor.load(),import('./js/monthly-book.js').then(m=>m.initMonthlyBookStudio()),import('./js/monthly-activity-themes.js').then(m=>m.mountMonthlyThemeStudio()),import('./js/home-shelf-studio.js?v=20261227').then(m=>m.initHomeShelfStudio())]);}
       };
       if(loaders[id]) return safeLoad(loaders[id]);
     }
