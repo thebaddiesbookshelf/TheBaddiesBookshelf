@@ -78,7 +78,7 @@ function pager(container, page, total, size, changePage) {
 }
 
 async function loadRoles() {
-    roles = await rpc('tbb_rd_list_roles') || [];
+    roles = await rpc('tbb_rd_list_roles_verified') || [];
     renderCatalog();
     if (selected) renderSelected();
 }
@@ -174,7 +174,7 @@ async function searchMembers() {
     status('rdAssignStatus', 'Searching Baddies...');
 
     try {
-        const result = await rpc('tbb_rd_search_members', {
+        const result = await rpc('tbb_rd_search_members_verified', {
             p_search: $('rdSearch').value.trim()
         });
 
@@ -237,6 +237,9 @@ function renderSelected() {
     list.replaceChildren();
 
     const held = selected.role_keys || [];
+    const ageLabel = group => group === 'adult' ? 'Grown Baddie (18+)' : group === 'junior' ? 'Junior Baddie (17 & under)' : 'Not verified';
+    const declaration = selected.declared_age_group ? ageLabel(selected.declared_age_group) : 'Not provided';
+    list.append(el('p', 'Verified age role: ' + ageLabel(selected.verified_age_group) + ' · Signup declaration: ' + declaration, 'hq-small'));
 
     for (const key of held) {
         const role = roles.find(r => r.role_key === key);
@@ -245,7 +248,7 @@ function renderSelected() {
         const row = el('div', undefined, 'rd-role-row');
         row.append(badge(role));
 
-        if (!['founder', 'admin', 'adult', 'junior'].includes(key)) {
+        if (!['founder', 'admin'].includes(key)) {
             row.append(button('Remove Role', () => changeRole(key, false)));
         } else {
             row.append(el('small', 'Protected'));
@@ -259,7 +262,7 @@ function renderSelected() {
 
     for (const role of roles) {
         if (!role.active || held.includes(role.role_key)) continue;
-        if (['admin', 'adult', 'junior'].includes(role.role_key)) continue;
+        if (role.role_key === 'admin') continue;
 
         if (role.role_key === 'founder' &&
             (!held.includes('admin') || Number(role.member_count) > 0)) continue;
@@ -290,12 +293,19 @@ async function changeRole(key, add) {
         ? '\n\nFounder is exclusive and cannot be removed through this desk.'
         : '';
 
-    if (!confirm(`${action} ${role.label} for ${name}?${extra}`)) return;
+    if (key === 'adult' || key === 'junior') {
+        const message = add
+            ? key === 'adult'
+                ? 'Confirm that you have verified this Baddie is 18 or older. Do not rely on their signup declaration alone. This unlocks adult-only Commons and other age-restricted features.'
+                : 'Confirm that you have verified this Baddie belongs in the Junior age group. Adult-only Commons access will be blocked.'
+            : 'Removing this verified age role returns the account to unverified and blocks Commons access until reverified.';
+        if (!confirm(message + '\n\n' + action + ' ' + role.label + ' for ' + name + '? Existing optional lounge memberships will reset.')) return;
+    } else if (!confirm(`${action} ${role.label} for ${name}?${extra}`)) return;
 
     busy = true;
 
     try {
-        await rpc('tbb_rd_set_role', {
+        await rpc(['adult','junior'].includes(key) ? 'tbb_rd_set_age_role' : 'tbb_rd_set_role', {
             p_user_id: target,
             p_role_key: key,
             p_add: add,

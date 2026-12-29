@@ -1328,6 +1328,7 @@ function hqLabelRole(value) {
         <div id="rdMemberRoles"></div>
 
         <label>Add a role</label>
+        <p class="hq-small">Grown and Junior Baddie roles are verified age classifications. Assign only after confirming the member's age group. Changes also control Commons and other age-restricted features.</p>
         <select id="rdAssignRole"></select>
 
         <label>Administrative reason</label>
@@ -3613,7 +3614,7 @@ async function hqLoadEmojis() {
         activityLaunchDesk:()=>import('./js/launch-controls-admin.js').then(m=>m.mountLaunchControls()),
         activitiesStudio:()=>activityLoad(),
         challengeDesignStudio:()=>loadChallengeCollection(),
-        roleDesk:()=>Promise.all([roleLoadRequests(),roleLoadGrants(),import('./js/hq-role-management.js').then(m=>m.initRoleManagement())]),
+        roleDesk:()=>Promise.all([roleLoadRequests(),roleLoadGrants(),import('./js/hq-role-management.js?v=20261229age').then(m=>m.initRoleManagement())]),
         staffDesk:()=>import('./js/hq-staff-desk.js').then(m=>m.loadStaffDesk()),
         baddiePost:async()=>{await Promise.all([postLoadAnnouncements(),postLoadRecipients()]);await postLoadSentMail();},
         emojiVault:()=>hqLoadEmojis(),

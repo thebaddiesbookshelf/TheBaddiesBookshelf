@@ -538,7 +538,7 @@ import {bindCommentCount,updateCommentCount,addReactionViewer,commonsReactionGro
         const $ = id => document.getElementById(id);
         const ROOM = {
             baddie_central: { name: '💖 Baddie Central™', subtitle: 'The main lounge for verified adult Baddies.' },
-            junior_central: { name: '🎀 Junior Central™', subtitle: 'A protected space for our verified Junior Baddies.' },
+            junior_central: { name: '🎀 Junior Central™', subtitle: 'A junior-friendly lounge, automatic for verified Junior Baddies and optional for verified Grown Baddies.' },
             after_dark: { name: '🖤 After Dark™', subtitle: 'An optional adults-only corner of the Commons.' }
         };
         let user = null, age = 'unverified', active = null, joined = new Set(), emojis = [], posts = [], page = 0, hasMore = false;
@@ -548,6 +548,7 @@ import {bindCommentCount,updateCommentCount,addReactionViewer,commonsReactionGro
         let feedBusy = false;
         let roomVersion = 0;
         let refreshTimer = null;
+        let lastAccessCheck = 0;
         // Preserve expanded conversations and unsent replies when new posts arrive.
         const openConversations = new Set();
         function notice(text, error = false) { $('notice').textContent = text; $('notice').className = 'notice' + (error ? ' error' : ''); $('notice').hidden = false }
@@ -564,7 +565,7 @@ import {bindCommentCount,updateCommentCount,addReactionViewer,commonsReactionGro
                 if (age === 'junior' && id !== 'junior_central') continue;
                 const available = canSee(id);
                 const b = button(r.name, 'room' + (active === id ? ' active' : ''), () => { if (available) selectRoom(id); else if (optional(id)) join(id) });
-                const hint = el('small', '', available ? (active === id ? 'Viewing now' : 'Enter the lounge') : optional(id) ? 'Tap to opt in' : 'Unavailable');
+                const hint = el('small', '', available ? (active === id ? 'Viewing now' : 'Enter the Lounge') : optional(id) ? 'Enter the Lounge' : 'Unavailable');
                 b.append(hint); root.append(b);
             }
         }
@@ -720,6 +721,22 @@ import {bindCommentCount,updateCommentCount,addReactionViewer,commonsReactionGro
             refreshBusy = true;
             const current = active, version = roomVersion;
             try {
+                // Revalidate verified age periodically; database access remains authoritative.
+                if (Date.now() - lastAccessCheck >= 15000) {
+                    const {data: ageRow, error: ageError} = await db.from('tbb_member_age_groups').select('age_group').eq('user_id', user.id).maybeSingle();
+                    if (ageError) throw ageError;
+                    lastAccessCheck = Date.now();
+                    const nextAge = ageRow?.age_group || 'unverified';
+                    if (nextAge !== age) {
+                        roomVersion++;
+                        age = nextAge; active = null; posts = []; joined.clear();
+                        $('app').hidden = true;
+                        $('feed').replaceChildren(); $('rooms').replaceChildren(); $('postBody').value = '';
+                        // Reinitialize from authoritative access instead of preserving old lounge state.
+                        window.location.reload();
+                        return;
+                    }
+                }
                 // Include already-loaded pages so new posts do not discard older posts.
                 const { data, error } = await db.from('tbb_commons_posts')
                     .select('id,commons_id,author_id,body,is_pinned,created_at')
