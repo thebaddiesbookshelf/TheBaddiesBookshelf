@@ -636,7 +636,7 @@ async function loadChallenges() {
 
   if (result.error) throw result.error;
 
-  challenges = result.data || [];
+  challenges = (result.data || []).filter(c => !(/frost/i.test(c.title||'') && ((c.start_date||'').startsWith('2026-12') || (c.end_date||'').startsWith('2026-12') || (!c.start_date && !c.end_date))));
 
   const select = $('challengeSelect');
   select.replaceChildren();

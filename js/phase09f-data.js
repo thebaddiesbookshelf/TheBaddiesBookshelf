@@ -11,8 +11,10 @@ export async function getAnnual(user){
  pages(()=>db.from('tbb_annual_enrollment').select('*').eq('user_id',user.id).eq('edition',YEAR).order('track')),
  pages(()=>db.from('tbb_annual_prompt_config').select('slot,label,published').eq('edition',YEAR).order('slot'))
  ]);
+ const labelBySlot=Object.fromEntries(prompts.map(x=>[x.slot,x]));
+ const personalEntries=entries.map(e=>e.track==='27-prompts'&&!e.personal_text&&labelBySlot[e.slot]?.label?{...e,personal_text:labelBySlot[e.slot].label}:e);
  const owned=reads.filter(r=>r.owned_before).sort((a,b)=>a.finished_on.localeCompare(b.finished_on)||a.id.localeCompare(b.id)).slice(0,15).map((r,i)=>({track:'owned',slot:i+1,read_id:r.id,done:true}));
- return {reads,entries:[...entries.filter(e=>e.track!=='owned'),...owned],joined,prompts:Object.fromEntries(prompts.map(x=>[x.slot,x]))}
+ return {reads,entries:[...personalEntries.filter(e=>e.track!=='owned'),...owned],joined,prompts:labelBySlot}
 }
 export async function joinTrack(user,track,active){requireLaunchOpen('annual','annual:'+track);if(!TRACKS[track])throw Error('Unknown tracker');result(await db.from('tbb_annual_enrollment').upsert({user_id:user.id,edition:YEAR,track,active},{onConflict:'user_id,edition,track'}))}
 export async function saveEntry(user,track,slot,row){requireLaunchOpen('annual','annual:'+track);result(await db.from('tbb_annual_entries').upsert({user_id:user.id,edition:YEAR,track,slot,...row},{onConflict:'user_id,edition,track,slot'}))}

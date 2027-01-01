@@ -704,9 +704,7 @@ try {
         rows = preview
             ? planning
             : r.data.filter(x =>
-                !x.ends_on ||
-                x.ends_on >= today ||
-                kind(x) === 'alphabet'
+                (!x.ends_on || x.ends_on >= today || kind(x) === 'alphabet') && !(kind(x)==='bingo' && /frost/i.test(x.title||'') && ((x.starts_on||'').startsWith('2026-12') || (x.ends_on||'').startsWith('2026-12') || (!x.starts_on && !x.ends_on)))
             );
 
         if (preview) {
@@ -730,7 +728,7 @@ try {
 
         if (!old.error) {
             legacy = (old.data || []).filter(
-                r => !r.end_date || r.end_date >= today
+                r => (!r.end_date || r.end_date >= today) && !(r.challenge_type==='bingo' && /frost/i.test(r.title||'') && ((r.start_date||'').startsWith('2026-12') || (r.end_date||'').startsWith('2026-12') || (!r.start_date && !r.end_date)))
             );
         }
 

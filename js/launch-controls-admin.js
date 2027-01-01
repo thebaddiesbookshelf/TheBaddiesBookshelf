@@ -1,7 +1,7 @@
 import {db} from './auth.js';
 import {TRACKS} from './phase09f-model.js';
 const $=id=>document.getElementById(id);
-let mounted=false,settings,keys=[];
+let mounted=false,settings,keys=[],bingoReady=false;
 const staticKeys=[
  ...Object.entries(TRACKS).map(([k,v])=>['annual:'+k,v.name,'annual']),
  ['annual:log','Shared Reading Log','annual'],['annual:dreambook','Dreambook','annual'],
@@ -13,12 +13,13 @@ function current(){
  if(!item||!settings)return;
  $('individualActivityMode').value=settings.individual?.[key]||'auto';
  const effective=settings.override==='auto'?(settings.individual?.[key]||settings[item[2]]):settings[item[2]];
- $('individualActivityStatus').textContent=item[1]+': '+effective+(settings.override==='auto'?'':' (global override takes priority)');
+ $('individualActivityStatus').textContent=item[1]+': '+effective+(settings.override==='auto'?'':' (global override takes priority)')+(key==='monthly:bingo'&&!bingoReady?' · January Bingo setup update required in Supabase.':'');
 }
 async function load(){
  const {data,error}=await db.rpc('tbb_activity_launch_status');
- if(error||!data){$('activityLaunchResult').textContent=error?.message||'Launch settings unavailable';return}
+ if(error||!data){settings=null;$('activityLaunchResult').textContent=error?.message||'Launch settings unavailable';return}
  settings=data;$('activityLaunchMode').value=data.override;
+ const config=await db.from('tbb_january_bingo_config').select('published,free_center').eq('id',1).single();bingoReady=!config.error&&!!config.data?.published&&!!config.data?.free_center;
  $('activityLaunchStatus').textContent='Annual: '+data.annual+' · BiMonthly: '+data.bimonthly+' · Monthly: '+data.monthly;
  $('activityLaunchResult').textContent='Schedule: December 30, 2026 at 12:00 AM CST preview; January 1, 2027 at 12:00 AM CST participation.';
  const select=$('individualActivityKey'),selected=select.value;keys=[...staticKeys];
@@ -40,13 +41,13 @@ export async function mountLaunchControls(){
  $('activityLaunchSave').onclick=async()=>{
    const mode=$('activityLaunchMode').value;if(!confirm('Apply '+mode+' to all managed 2027 activities?'))return;
    const button=$('activityLaunchSave');button.disabled=true;
-   try{const {error}=await db.from('tbb_activity_launch').update({override:mode}).eq('id',1).select('id').single();if(error)throw error;await load();$('activityLaunchResult').textContent='Saved. '+$('activityLaunchResult').textContent}
+   try{const {error}=await db.from('tbb_activity_launch').update({override:mode}).eq('id',1).select('id').single();if(error)throw error;await load();if(settings?.override!==mode)throw Error('The requested global override could not be verified.');$('activityLaunchResult').textContent='Saved and verified. '+$('activityLaunchResult').textContent}
    catch(e){$('activityLaunchResult').textContent=e.message}finally{button.disabled=false}
  };
  $('individualActivitySave').onclick=async()=>{
    const key=$('individualActivityKey').value,mode=$('individualActivityMode').value;const button=$('individualActivitySave');
    button.disabled=true;
-   try{const result=mode==='auto'?await db.from('tbb_activity_overrides').delete().eq('activity_key',key):await db.from('tbb_activity_overrides').upsert({activity_key:key,override:mode},{onConflict:'activity_key'}).select('activity_key').single();if(result.error)throw result.error;await load();$('individualActivityStatus').textContent+=' · Saved'}catch(e){$('individualActivityStatus').textContent=e.message}finally{button.disabled=false}
+   try{const result=mode==='auto'?await db.from('tbb_activity_overrides').delete().eq('activity_key',key):await db.from('tbb_activity_overrides').upsert({activity_key:key,override:mode},{onConflict:'activity_key'}).select('activity_key').single();if(result.error)throw result.error;await load();if(!settings)throw Error('Saved request, but the current launch state could not be loaded.'); const group=keys.find(x=>x[0]===key)?.[2]; const effective=settings.override==='auto'?(settings.individual?.[key]||settings[group]):settings[group]; const verified=mode==='auto'?!settings.individual?.[key]:settings.individual?.[key]===mode; if(!verified)throw Error('The requested override could not be verified.'); $('individualActivityStatus').textContent+=' · Saved and verified'+(mode!=='auto'&&settings.override!=='auto'&&effective!==mode?' (global override takes priority)':'')}catch(e){$('individualActivityStatus').textContent=e.message}finally{button.disabled=false}
  };
  }
  return load();
