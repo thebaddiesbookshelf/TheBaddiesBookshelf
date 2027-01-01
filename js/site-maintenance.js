@@ -1,5 +1,5 @@
 import {db,getAccess} from './auth.js';
-import {MAINTENANCE_TABLE,FEATURES,DEFAULT_MESSAGE,pageFeature,isBlocked,describe} from './maintenance-model.js';
+import {MAINTENANCE_TABLE,FEATURES,DEFAULT_MESSAGE,pageFeature,isBlocked,describe} from './maintenance-model.js?v=20270101-retire';
 const page=location.pathname.split('/').pop()||'home.html';
 const feature=pageFeature(page),homeOrVanity=['home.html','member.html'].includes(page);
 const maintenancePage=page==='maintenance.html';

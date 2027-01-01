@@ -85,7 +85,7 @@ const adminGroups = [
   { label:'Control Room', icon:'⌂', links:[['Overview','#controlRoom']] },
   { label:'Members', icon:'♙', links:[['Guest List','#memberships'],['Role Desk','#roleDesk'],['Staff Desk','#staffDesk'],['Team Studio','#teamStudio']] },
   { label:'Book Vault', icon:'▤', links:[['Library Management','#libraryManagement'],['Book Entry Studio','#bookEditor'],['Cover Closet','#coverCloset'],['Audiobook Studio','#audiobookStudio'],['Tag Studio','#tagStudio'],['CSV Import Studio','#csvImportStudio']] },
-  { label:'Activities', icon:'◈', links:[['Activities Studio','#activitiesStudio'],['Activity Launch Controls','#activityLaunchDesk'],['Event Studio','#eventStudio'],['Challenge Design Studio','#challengeDesignStudio'],['Fred’s Mission Control','#brlMissionControl']] },
+  { label:'Activities', icon:'◈', links:[['Activities Studio','#activitiesStudio'],['Activity Launch Controls','#activityLaunchDesk'],['Event Studio','#eventStudio'],['Challenge Design Studio','#challengeDesignStudio']] },
   { label:'Moderation', icon:'◫', links:[['Moderation Desk','#moderationSuite']] },
   { label:'Communications', icon:'✉', links:[['Baddie Post','#baddiePost'],['Pink Press','#pinkPressStudio']] },
   { label:'Creative Studio', icon:'✦', links:[['Emoji Vault','#emojiVault'],['Homepage Studio','#homepageStudio']] },
@@ -303,18 +303,6 @@ function buildVanityOverview(campus) {
     new MutationObserver(syncLabel).observe(oldMailLink,{attributes:true,attributeFilter:['aria-label']});
     syncLabel();
   }
-  const league = shortcut('Baddie Reading League','Your season tools, all together.',[],'🏆');
-  const details = node('details','','vanity-league-links');
-  details.append(node('summary','Open Reading League'));
-  const leagueLinks = node('div','','vanity-league-grid');
-  for (const [label,href] of [
-    ['Reading Reports','brl-reading-reports.html'],
-    ['Live Scoreleader','brl-scoreleader.html'],
-    ['My Reading Casefile','brl-my-stats.html'],
-  ]) leagueLinks.append(anchor(label,href,'vanity-quick-link'));
-  details.append(leagueLinks);
-  league.querySelector('.vanity-tile-actions').remove();
-  league.append(details);
   const activity = shortcut('Activity Hub','Upcoming events and reading challenges.',[
     ['Explore activities','activity-hub.html'],['Request a role','role-requests.html'],
   ],'◈');
@@ -347,11 +335,7 @@ function buildVanityOverview(campus) {
   const pages=shortcut('Shared Pages','My diary, saved quotes and writing space.',[
     ['Between Her Pages','#vanityDiarySection'],['Words Worth Keeping','#vanityQuoteSection'],['Her Written World','#vanityWritingSection']
   ],'✧');
-  const legacy=byId('legacyTile');
-  const retired=Date.now()>=Date.parse('2027-01-01T18:00:00Z');
-  league.hidden=retired;
-  if(legacy)legacy.hidden=!retired;
-  grid.replaceChildren(wallet,mini,archives,bookshelf,social,activity,league,...(legacy?[legacy]:[]),pages,golden);
+  grid.replaceChildren(wallet,mini,archives,bookshelf,social,activity,pages,golden);
   campus.querySelector('h2').textContent = 'My Baddie Universe';
   return mini;
 }

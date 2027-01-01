@@ -314,19 +314,7 @@ body[data-tbb-workspace] :is(section, form, details) { scroll-margin-top:18px; }
 }
 .vanity-mini-avatar { display:grid; place-items:center; background:var(--alt); color:var(--light); font-size:25px; }
 .vanity-mini-identity div { min-width:0; overflow-wrap:anywhere; }
-.vanity-league-links { margin-top:auto; }
-.vanity-league-links summary {
-  padding:8px 10px;
-  border:1px solid #81506e;
-  border-radius:8px;
-  background:#3b273b;
-  font-size:13px;
-  color:#f6d8ed;
-  cursor:pointer;
-  font-weight:700;
-}
-.vanity-league-grid { display:grid; gap:6px; margin-top:8px; }
-.vanity-league-grid .vanity-quick-link { width:100%; }
+
 .vanity-quick-tile.golden-shelf-card {
   background:linear-gradient(145deg,#483047,#25192c);
   border-color:#b18d62;

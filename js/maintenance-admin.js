@@ -1,5 +1,5 @@
 import {db,getAccess} from './auth.js';
-import {MAINTENANCE_TABLE,FEATURES,DEFAULT_MESSAGE,statusLabel,describe} from './maintenance-model.js';
+import {MAINTENANCE_TABLE,FEATURES,DEFAULT_MESSAGE,statusLabel,describe} from './maintenance-model.js?v=20270101-retire';
 let mounted=false;
 export async function mountMaintenanceControl(){
   if(mounted)return;

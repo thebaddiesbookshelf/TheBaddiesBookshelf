@@ -5,13 +5,11 @@ import {updateSiteFooter,mountPinkBell} from './site-polish.js';
 
 // A single site-wide header. Shadow DOM keeps old page-specific styles from
 // changing the navigation; old controls stay in the DOM for their listeners.
-const brlRetired = Date.now() >= Date.parse('2027-01-01T18:00:00Z');
 const groups = [
   ['Activities', [
     ['Events', 'events.html'],
     ['Reading Challenges', 'readingchallenges.html'],
     ['Activity Hub', 'activity-hub.html'],
-    ...(brlRetired ? [] : [['Baddie Reading League', 'brl-scoreleader.html']]),
   ]],
   ['Community', [
     ['My Storyline™', 'my-storyline.html#cover-story'],
@@ -191,7 +189,6 @@ function mount(host) {
       ['My Bookshelf', 'bookshelf.html'],
       ['The Baddie Vault', 'member.html#discordConnection'],
       ['The Inner Circle™', 'inner-circle.html#besties'],
-      ...(brlRetired ? [] : [['My Reading Stats', 'brl-my-stats.html']]),
       ['Settings', 'member.html#profilePrivacy'],
       ...(access.golden ? [['Golden Shelf™', 'golden-shelf.html']] : []),
       ...(access.admin ? [['Doll Headquarters', 'admin.html']] : []),

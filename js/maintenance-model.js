@@ -4,7 +4,6 @@ export const FEATURES={
   bookshelf:{label:'Personal Bookshelf',pages:['bookshelf.html']},
   activities:{label:'Activities & reading challenges',pages:['activity-hub.html','activity-program.html','alphabet-affair.html','annual-tracker.html','az.html','bingo.html','dreambook.html','events.html','january-bingo-preview.html','readingchallenges.html']},
   social:{label:'Community & social spaces',pages:['baddie-directory.html','baddie-profile.html','commons.html','communitygallery.html','cover-story.html','friends.html','inner-circle.html','my-storyline.html','vanity-mail.html']},
-  brl:{label:'Baddie Reading League',pages:['brl-my-stats.html','brl-reading-reports.html','brl-scoreleader.html']},
   discord:{label:'Discord Hub',pages:['discord-hub.html']}
 };
 export const DEFAULT_MESSAGE='We are behind the shelf making a little magic happen. Some features may be temporarily unavailable.';

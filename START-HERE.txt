@@ -38,7 +38,7 @@ COMPLETED
 - Community Alphabet Affair
 - Activity classifications and descriptions
 - Dreambook implementation
-- Legacy Archive implementation
+- Retired legacy competition pages; archived database records retained
 - Discord account linking
 - Database migrations (14/14)
 - Targeted database security verification
@@ -68,7 +68,7 @@ DEFERRED OR SCHEDULED
 - Monthly activity visual redesigns pending mockup approval
 - Baddie Book Chain standalone website link
 - Remote push notification configuration
-- Baddie Reading League retirement scheduled for January 2, 2027
+- Former competition retired January 1, 2027; old links redirect to active pages
 
 PHASE 10E — THE ROYAL REVEAL
 

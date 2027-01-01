@@ -571,8 +571,8 @@
 
   </style>
 <link rel="stylesheet" href="css/site-navigation.css">
-<script type="module" src="js/site-navigation.js"></script>
-<link rel="stylesheet" href="css/workspaces.css">
+<script type="module" src="js/site-navigation.js?v=20270101-retire"></script>
+<link rel="stylesheet" href="css/workspaces.css?v=20270101-retire">
 <link rel="stylesheet" href="css/discord-rewards.css">
 <link rel="stylesheet" href="css/vanity-archives.css">
 <link rel="stylesheet" href="css/hq-moderation-desk.css">
@@ -678,42 +678,17 @@ function hqLabelRole(value) {
       <nav class="hq-nav" aria-label="Doll Headquarters sections">
         <a href="member.html">💋 My Vanity™</a>
         <a href="pink-press-studio.html">📰 Pink Press Studio™</a>
-        <a href="brl-admin.html">🐾 Fred's Mission Control™</a>
         <a href="#controlRoom">👑 Control Room</a><a href="#memberships">💗 Guest List</a>
         <a href="#moderationSuite">🛡️ Moderation Desk</a><a href="#staffDesk">🛡️ Staff Desk</a><a href="#coverCloset">📚
           Cover Closet</a>
         <a href="#activitiesStudio">🎲 Activities</a><a href="#roleDesk">💌 Role Desk</a><a href="#baddiePost">💌 Baddie
           Post</a>
       <a href="#challengeDesignStudio">🎨 Challenge Design Studio</a>
-        <a href="#emojiVault">💋 Emoji Vault</a><a href="#headquarters">⚙️ Headquarters</a><a href="#maintenanceControl">Site Maintenance</a><a id="legacyArchiveShortcut" href="legacy-archive.html" hidden>✦ Legacy Archive</a>
+        <a href="#emojiVault">💋 Emoji Vault</a><a href="#headquarters">⚙️ Headquarters</a><a href="#maintenanceControl">Site Maintenance</a>
       </nav>
     </header>
 
-    <!-- ==========================================
-     PHASE 11 — BADDIE READING LEAGUE
-     FRED'S MISSION CONTROL™
-     ========================================== -->
 
-<section class="admin-card" id="brlMissionControl">
-  <h2>🐾 Fred's Mission Control™ 🔎</h2>
-
-  <p>
-    Welcome to your Baddie Reading League headquarters!
-    Manage season 3, organize your Mystery Inc. crews,
-    assign Baddies, and oversee the competition.
-  </p>
-
-  <div class="hq-actions">
-    <a href="brl-admin.html">
-      🚐 Enter Fred's Mission Control™ →
-    </a>
-  </div>
-
-  <p class="hq-small">
-    Season 3: The Cozy Case Files ·
-    November 1 – December 30, 2026
-  </p>
-</section>
 
     <!-- PHASE 7 — PINK PRESS STUDIO™ ADMIN HQ SHORTCUT -->
     <section class="admin-card" id="pinkPressStudio" aria-labelledby="pinkPressStudioHeading">
@@ -1774,7 +1749,7 @@ function hqLabelRole(value) {
       $,
       message
     } from './js/auth.js';
-    import { mountAdminWorkspace, revealEditor } from './js/workspaces.js';
+    import { mountAdminWorkspace, revealEditor } from './js/workspaces.js?v=20270101-retire';
     import { createPostStudio } from './js/baddie-post-studio.js';
     import { mountHomepageEditor } from './js/homepage-content.js';
     import { mountAudiobookStudio } from './js/audiobook-studio.js';
@@ -3602,7 +3577,7 @@ async function hqLoadEmojis() {
     function loadWorkspacePanel(id) {
       const loaders = {
         controlRoom:()=>hqLoadDashboard(),
-        maintenanceControl:()=>import('./js/maintenance-admin.js').then(m=>m.mountMaintenanceControl()),
+        maintenanceControl:()=>import('./js/maintenance-admin.js?v=20270101-retire').then(m=>m.mountMaintenanceControl()),
         memberships:()=>loadMembers(),
         libraryManagement:()=>loadStats(),
         audiobookStudio:()=>getAudioEditor().load(),
@@ -3642,7 +3617,7 @@ async function hqLoadEmojis() {
     init();
   </script>
   <script src="js/back-to-top.js" defer></script>
-<script>if(Date.now()>=Date.parse("2027-01-01T18:00:00Z")){const archive=document.getElementById('legacyArchiveShortcut');if(archive)archive.hidden=false;}</script><style>#brlMissionControl[hidden],.hq-nav a[hidden]{display:none!important}</style><script>
+<style>.hq-nav a[hidden]{display:none!important}</style><script>
 document.addEventListener('DOMContentLoaded',()=>{
     for(const section of document.querySelectorAll('#roleDesk,#staffDesk')){
         const tabs=[...section.querySelectorAll('[data-refine-tab]')];

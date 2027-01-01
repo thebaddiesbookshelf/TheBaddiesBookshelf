@@ -19,6 +19,9 @@ def main():
     missing = changed = matched = 0
     for name, meta in sorted(inventory["files"].items()):
         path = root / name
+        if not path.is_file() and name in {"js/phase6-brl-workspace.js", "css/phase6-brl.css"}:
+            print("RETIRED ", name)
+            continue
         if not path.is_file():
             missing += 1
             print("MISSING ", name, "| expected from", meta["package"])
@@ -32,9 +35,9 @@ def main():
     cutoff_warning = False
     if nav.is_file():
         code = nav.read_text(encoding="utf-8", errors="replace")
-        if "2027-01-02T06:00:00Z" not in code or "legacy-archive.html" not in code:
+        if any(token in code.lower() for token in ("brl-retired", "brlretired", "brl-scoreleader.html", "brl-my-stats.html", "baddie reading league")):
             cutoff_warning = True
-            print("REVIEW: BRL cutoff/archive markers missing in current shared navigation.")
+            print("REVIEW: Retired competition navigation is still active.")
     print(f"Matched {matched}, missing {missing}, changed {changed}.")
     print("File consistency only; this does not validate functionality, authorization, SQL, or launch readiness.")
     print("Review intentional edits; do not overwrite them based solely on hashes.")

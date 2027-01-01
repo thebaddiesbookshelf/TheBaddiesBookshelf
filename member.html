@@ -747,13 +747,13 @@ input:focus,textarea:focus,button:focus-visible {
 /* END VANITY™ PROFILE PICTURE CROP EDITOR */
 </style>
 <link rel="stylesheet" href="css/site-navigation.css">
-<script type="module" src="js/site-navigation.js"></script>
-<link rel="stylesheet" href="css/workspaces.css">
+<script type="module" src="js/site-navigation.js?v=20270101-retire"></script>
+<link rel="stylesheet" href="css/workspaces.css?v=20270101-retire">
 <link rel="stylesheet" href="css/discord-rewards.css">
 <link rel="stylesheet" href="css/vanity-archives.css">
 <link rel="stylesheet" href="css/vanity-polish.css">
 <link rel="stylesheet" href="css/tbb-role-badges.css">
-<link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js"></script><link rel="stylesheet" href="css/baddie-post-studio.css"><link rel="stylesheet" href="css/event-studio.css"></head>
+<link rel="icon" type="image/png" href="assets/images/tbb-logo.png?v=2027"><link rel="stylesheet" href="css/site-maintenance.css"><script type="module" src="js/site-maintenance.js?v=20270101-retire"></script><link rel="stylesheet" href="css/baddie-post-studio.css"><link rel="stylesheet" href="css/event-studio.css"></head>
 <body data-tbb-workspace="vanity">
 <tbb-site-nav></tbb-site-nav>
 
@@ -1284,86 +1284,7 @@ input:focus,textarea:focus,button:focus-visible {
 
 <!-- END ACTIVITY HUB™ VANITY ENTRANCE -->
  
-<!-- ==========================================
-     PHASE 11 — BADDIE READING LEAGUE
-     READING REPORTS™ VANITY ENTRANCE
-     ========================================== -->
 
-<article class="panel dashboard-card">
-  <div class="symbol">🔎</div>
-
-  <h3>Reading Reports™</h3>
-
-  <p>
-    Every page is a clue, Baddie! 📚🐾
-    Submit your official Reading League book reports,
-    track your eligible pages, and help your crew
-    crack the case!
-  </p>
-
-  <div class="status">
-    <a href="brl-reading-reports.html">
-      Submit My Reading Report 🔎 →
-    </a>
-  </div>
-</article>
-
-<!-- END READING REPORTS™ VANITY ENTRANCE -->
-
-
-<!-- ==========================================
-     PHASE 11 — LIVE SCORELEADER™
-     VANITY DASHBOARD ENTRANCE
-     ========================================== -->
-
-<article class="panel dashboard-card">
-  <div class="symbol">🏆</div>
-
-  <h3>Live Scoreleader™</h3>
-
-  <p>
-    Two crews. One mystery. Every page counts! 🐾🔎
-    Follow the official Reading League standings,
-    uncover your crew's points, and see which
-    Baddies made Velma's Most Wanted™!
-  </p>
-
-  <div class="status">
-    <a href="brl-scoreleader.html">
-      View Live Standings 🏆 →
-    </a>
-  </div>
-</article>
-
-<!-- END SCORELEADER™ VANITY ENTRANCE -->
-
-
-<!-- ==========================================
-     PHASE 11.5 — MY READING CASE FILE™
-     VANITY DASHBOARD ENTRANCE
-     ========================================== -->
-
-<article class="panel dashboard-card">
-  <div class="symbol">🗂️</div>
-
-  <h3>My Reading Case File™</h3>
-
-  <p>
-    Baddie Reading League: Every book is evidence, and every page tells
-    your story! 🔎📚 Explore your personal Reading
-    League stats, review your submitted books,
-    and see exactly how many eligible pages
-    you've earned for your crew.
-  </p>
-
-  <div class="status">
-    <a href="brl-my-stats.html">
-      Open My Case File 🗂️ →
-    </a>
-  </div>
-</article>
-
-<!-- END MY READING CASE FILE™ VANITY ENTRANCE -->
 
     
     <article class="panel dashboard-card">
@@ -1403,7 +1324,6 @@ input:focus,textarea:focus,button:focus-visible {
       </div>
     </article>
 
-<article class="panel dashboard-card" id="legacyTile" hidden><div class="symbol">📜</div><h3>Legacy Archive</h3><p>Some chapters end, but their stories remain.</p><a href="legacy-archive.html">Explore the archive →</a></article>
   </div>
 </section>
 
@@ -1690,7 +1610,7 @@ input:focus,textarea:focus,button:focus-visible {
 <script type="module">
 import { db, requireAccess, logout } from "./js/auth.js";
 import { renderPostBody, appendPostImage } from './js/baddie-post-render.js';
-import { mountVanityWorkspace } from "./js/workspaces.js";
+import { mountVanityWorkspace } from "./js/workspaces.js?v=20270101-retire";
 import { initializeDiscordLink } from "./js/discord-link.js";
 import { loadVanityDiary } from "./js/vanity-diary.js";
 import { loadVanityQuotes } from "./js/vanity-quotes.js";
@@ -2775,6 +2695,6 @@ window.addEventListener("pagehide",releasePreviewUrl);
 init();
 </script>
 <script type="module" src="js/writing-reader-bootstrap.js"></script>
-<script>if(Date.now() >= Date.parse("2027-01-01T18:00:00Z")){document.getElementById("legacyTile").hidden=false;document.querySelectorAll('.dashboard-card').forEach(card=>{if(card.querySelector('a[href^="brl-"]'))card.hidden=true;});}</script><style>.dashboard-card[hidden]{display:none!important}</style></body>
+<style>.dashboard-card[hidden]{display:none!important}</style></body>
 </html>
 
