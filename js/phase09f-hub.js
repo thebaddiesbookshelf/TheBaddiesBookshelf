@@ -2,8 +2,8 @@
 import { db, requireAccess } from './auth.js';
 import { mountActivityNav, dateCentral, safeURL } from './phase09f-subnav.js';
 import { showMonthlyHubTheme } from './monthly-activity-themes.js';
-import { CARD_GROUPS, TRACKS, progress, activityIcon, TRACKER } from './phase09f-model.js';
-import { getAnnual, joinTrack } from './phase09f-data.js';
+import { CARD_GROUPS, TRACKS, progress, activityIcon, TRACKER } from './phase09f-model.js?v=20270101-personal27';
+import { getAnnual, joinTrack } from './phase09f-data.js?v=20270101-personal27';
 import {refreshLaunch,launchMode,launchMessage,watchLaunch,activityKey} from './activity-launch.js';
 
 const $ = id => document.getElementById(id);

@@ -1,5 +1,5 @@
 import {db} from './auth.js';
-import {YEAR,TRACKS,isEligibleDate} from './phase09f-model.js';
+import {YEAR,TRACKS,isEligibleDate} from './phase09f-model.js?v=20270101-personal27';
 import {dateCentral} from './phase09f-subnav.js';
 import {requireLaunchOpen} from './activity-launch.js';
 export function result(r){if(r.error)throw Error(r.error.message||String(r.error));return r.data}

@@ -1,0 +1,26 @@
+/* 27 in '27 personal prompt cards — scoped to the annual tracker. */
+.p9f .personal-prompt-board{grid-template-columns:minmax(0,1fr) minmax(280px,320px);gap:14px}
+.p9f .personal-prompt-board .prompt-grid{gap:9px}
+.p9f .personal-prompt-tile{min-height:118px;justify-content:flex-start;gap:5px;padding:11px;border-radius:14px}
+.p9f .personal-prompt-tile .personal-slot-number{font:800 10px/1.2 "Trebuchet MS",Arial,sans-serif;letter-spacing:.09em;color:#96345f}
+.p9f .personal-prompt-tile .personal-slot-title{font-size:15px;line-height:1.35}
+.p9f .personal-prompt-tile .personal-slot-state{margin-top:auto;align-self:flex-start;padding:3px 8px;border-radius:99px;background:#fff8fc;border:1px solid #e8a2c8;color:#7a2455;font-size:11px;font-weight:700}
+.p9f .personal-prompt-tile.completed{border-color:#5c9c77;background:linear-gradient(145deg,#f7fff9,#dcefe3)}
+.p9f .personal-prompt-tile.completed .personal-slot-state{border-color:#9ac4a9;color:#28633f;background:#f8fff9}
+.p9f .personal-prompt-tile.selected{outline:2px solid #b42b77;outline-offset:1px}
+.p9f .personal-prompt-board #selected{border:2px solid #e583b7;background:linear-gradient(155deg,#fffafd,#ffe3f1)}
+.p9f .personal-editor-status{display:inline-block;padding:4px 10px;border:1px solid #e4a7c7;border-radius:999px;background:#fff8fc;color:#88315e;font-size:12px;font-weight:700}
+.p9f .personal-editor-status.is-done{background:#e3f6e8;border-color:#9fc9ac;color:#28633f}
+.p9f .personal-prompt-form textarea{resize:vertical;min-height:104px;background:#fff;border:1px solid #e29ac0;line-height:1.4}
+.p9f .personal-prompt-form textarea:focus-visible{outline:2px solid #ad3473;outline-offset:2px}
+.p9f .personal-character-count{font-size:11px;text-align:right;margin-top:-7px;color:#885477}
+.p9f .personal-log-link{font-size:12px;text-decoration:underline;text-underline-offset:2px;color:#7c2b55}
+.p9f .personal-prompt-actions{display:grid;gap:8px;margin:14px 0 4px}
+.p9f .personal-prompt-actions .gloss{width:100%;justify-content:center}
+.p9f .personal-delete-button{font:700 12px/1.4 "Trebuchet MS",Arial,sans-serif;border:1px solid #e4a5bd;background:#fff9fb;color:#922e53;border-radius:999px;padding:8px 12px;cursor:pointer}
+.p9f .personal-editor-feedback{font-size:12px;color:#922e53;min-height:0}
+.p9f .personal-editor-feedback:empty{display:none}
+@media(min-width:900px) and (min-height:760px){.p9f .personal-prompt-board>.rail9{position:sticky;top:12px;align-self:start}}
+@media(max-width:1050px){.p9f .personal-prompt-board .prompt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.p9f .personal-prompt-board{grid-template-columns:1fr}.p9f .personal-prompt-board .rail9{grid-template-columns:1fr}.p9f .personal-prompt-board .prompt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.p9f .personal-prompt-tile{min-height:110px;padding:8px}}
+@media(max-width:420px){.p9f .personal-prompt-board .prompt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

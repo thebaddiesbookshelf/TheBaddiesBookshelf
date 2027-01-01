@@ -8,7 +8,7 @@ export const TRACKS={
  tropes:{name:'Trope Trials',size:35,goal:3,description:'Complete all seven tropes in any three realms. Complete all five for the Grand Conquest.',symbol:'♕',art:2},
  rainbow:{name:'Read the Rainbow',size:20,description:'Read books with covers corresponding to these twenty colors.',symbol:'❀',art:3},
  borders:{name:'Between Borders',size:20,description:'Explore 20 different countries through a setting or an author from that country.',symbol:'⊙',art:4},
- '27-prompts':{name:"27 in ’27",size:27,description:'Make 27 reading prompts your own, and link finished books from your Reading Log.',symbol:'27',art:5},
+ '27-prompts':{name:"27 in ’27",size:27,description:'Create 27 personal reading prompts, edit them anytime, and mark them complete as you go.',symbol:'27',art:5},
  zodiac:{name:'The Bookish Zodiac',size:12,description:'Read a book corresponding to each zodiac-inspired prompt.',symbol:'☾',art:6},
  owned:{name:'Read What You Own',size:15,description:'Finish at least 15 books you owned before January 1, 2027.',symbol:'▤',art:7},
  bucket:{name:'Bookish Bucket List',size:25,description:'Write 25 personal bookish goals and check them off as you achieve them.',symbol:'✓',art:8}
